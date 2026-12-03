@@ -1,0 +1,52 @@
+{
+  "_id": "blt9c43dbf550382",
+  "_key": "!items!blt9c43dbf550382",
+  "name": "Giant Strider Fire Plume",
+  "type": "loot",
+  "img": "icons/commodities/materials/feather-red.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Fire resistance.</p><p><em>Skin: Giant Strider (CR 1).</em></p>",
+      "chat": ""
+    },
+    "identifier": "giant-strider-fire-plume",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

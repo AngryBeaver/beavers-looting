@@ -1,0 +1,51 @@
+{
+  "_id": "blt2153cc9d8ce03",
+  "_key": "!items!blt2153cc9d8ce03",
+  "name": "Aberrant Eye",
+  "type": "loot",
+  "img": "icons/commodities/biological/eye-tentacle-green-orange.webp",
+  "folder": "blt5ee4c1bff5ff1",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Divination.</p><p><em>Draw Essence: gazer, gauth, death kiss, spectator, mindwitness, eye.</em></p>",
+      "chat": ""
+    },
+    "identifier": "aberrant-eye",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence"
+    }
+  }
+}

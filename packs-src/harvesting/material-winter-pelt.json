@@ -1,0 +1,51 @@
+{
+  "_id": "bltcb7b3bf1822ad",
+  "_key": "!items!bltcb7b3bf1822ad",
+  "name": "Winter Pelt",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-white.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cold-weather gear.</p><p><em>Skin: polar bear, winter wolf, mammoth, yeti.</em></p>",
+      "chat": ""
+    },
+    "identifier": "winter-pelt",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

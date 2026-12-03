@@ -1,0 +1,52 @@
+{
+  "_id": "blt33a37d2326d35",
+  "_key": "!items!blt33a37d2326d35",
+  "name": "Yeti Claw",
+  "type": "loot",
+  "img": "icons/commodities/claws/claws-white.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cold weapons, climbing gear.</p><p><em>Take Trophies: Yeti, Abominable Yeti (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "yeti-claw",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "blt0e78e2390521f",
+  "_key": "!items!blt0e78e2390521f",
+  "name": "Spinel",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-teardrop-pink.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1600,
+  "system": {
+    "description": {
+      "value": "<p>A spinel worth 500 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "spinel",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

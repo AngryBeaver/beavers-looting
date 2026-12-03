@@ -1,0 +1,52 @@
+{
+  "_id": "blt6de587d54ce26",
+  "_key": "!items!blt6de587d54ce26",
+  "name": "Rust Monster Antenna",
+  "type": "loot",
+  "img": "icons/commodities/biological/antenna-yellow.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Rust powder that eats metal.</p><p><em>Take Trophies: Rust Monster (CR 0.5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "rust-monster-antenna",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

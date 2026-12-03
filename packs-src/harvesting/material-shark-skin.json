@@ -1,0 +1,51 @@
+{
+  "_id": "bltba1fb574a98e0",
+  "_key": "!items!bltba1fb574a98e0",
+  "name": "Shark Skin",
+  "type": "loot",
+  "img": "icons/commodities/leather/scales-blue.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Grips and rasps.</p><p><em>Skin: shark.</em></p>",
+      "chat": ""
+    },
+    "identifier": "shark-skin",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

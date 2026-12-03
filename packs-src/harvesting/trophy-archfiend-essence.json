@@ -1,0 +1,52 @@
+{
+  "_id": "blt39bebec0e790e",
+  "_key": "!items!blt39bebec0e790e",
+  "name": "Archfiend Essence",
+  "type": "loot",
+  "img": "icons/magic/unholy/orb-swirling-pink.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>The power of a lord of the Lower Planes. Legendary crafting.</p><p><em>Draw Essence: Baphomet, Demogorgon, Fraz-Urb'luu, Graz'zt, Juiblex, Orcus, Yeenoghu, Zuggtmoy, Bael, Geryon, Hutijin, Moloch, Titivilus, Zariel (CR 26, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "archfiend-essence",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

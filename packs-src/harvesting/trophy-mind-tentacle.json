@@ -1,0 +1,52 @@
+{
+  "_id": "blt3efe7c2c7155d",
+  "_key": "!items!blt3efe7c2c7155d",
+  "name": "Mind Tentacle",
+  "type": "loot",
+  "img": "icons/commodities/biological/tentacle-thorned-green.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Psionics, mind blasts.</p><p><em>Take Trophies: Ulitharid, Mind Flayer, Alhoon, Illithid (CR 9).</em></p>",
+      "chat": ""
+    },
+    "identifier": "mind-tentacle",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

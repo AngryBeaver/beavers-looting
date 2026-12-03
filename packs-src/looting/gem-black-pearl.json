@@ -1,0 +1,47 @@
+{
+  "_id": "blt6f515bab43f2d",
+  "_key": "!items!blt6f515bab43f2d",
+  "name": "Black Pearl",
+  "type": "loot",
+  "img": "icons/commodities/gems/pearl-purple-dark.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1400,
+  "system": {
+    "description": {
+      "value": "<p>A black pearl worth 500 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "black-pearl",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

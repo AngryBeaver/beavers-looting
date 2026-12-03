@@ -1,0 +1,51 @@
+{
+  "_id": "blt87cfc9e40e6ca",
+  "_key": "!items!blt87cfc9e40e6ca",
+  "name": "Rotten Flesh",
+  "type": "loot",
+  "img": "icons/consumables/meat/steak-spoiled-yellow.webp",
+  "folder": "blt6c74b5d8daf77",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Bait for things you don't want to meet.</p><p><em>Butcher: zombie, ghoul, ghast, spawn of kyuss, witherling.</em></p>",
+      "chat": ""
+    },
+    "identifier": "rotten-flesh",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "butcher"
+    }
+  }
+}

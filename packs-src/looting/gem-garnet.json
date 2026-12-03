@@ -1,0 +1,47 @@
+{
+  "_id": "blt9095f8e8a41c9",
+  "_key": "!items!blt9095f8e8a41c9",
+  "name": "Garnet",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-navette-red.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1100,
+  "system": {
+    "description": {
+      "value": "<p>A garnet worth 100 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "garnet",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

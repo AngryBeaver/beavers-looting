@@ -1,0 +1,52 @@
+{
+  "_id": "blt06d04be3b2f27",
+  "_key": "!items!blt06d04be3b2f27",
+  "name": "Rakshasa's Reversed Hand",
+  "type": "loot",
+  "img": "icons/commodities/biological/hand-clawed-tan.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Curses, rites against magic.</p><p><em>Take Trophies: Rakshasa (CR 13).</em></p>",
+      "chat": ""
+    },
+    "identifier": "rakshasa-s-reversed-hand",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1250,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

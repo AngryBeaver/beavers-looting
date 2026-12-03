@@ -1,0 +1,47 @@
+{
+  "_id": "blt2080ff1e664a9",
+  "_key": "!items!blt2080ff1e664a9",
+  "name": "Signet Seal",
+  "type": "loot",
+  "img": "icons/commodities/treasure/token-gold-cross.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 600,
+  "system": {
+    "description": {
+      "value": "<p>The crest of a house that may still look for it.</p>",
+      "chat": ""
+    },
+    "identifier": "signet-seal",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "bltd7c00550ef59b",
+  "_key": "!items!bltd7c00550ef59b",
+  "name": "Sapphire",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-asscher-blue.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1900,
+  "system": {
+    "description": {
+      "value": "<p>A sapphire worth 1000 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "sapphire",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

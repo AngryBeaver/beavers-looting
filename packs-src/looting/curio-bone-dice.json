@@ -1,0 +1,47 @@
+{
+  "_id": "blt7afa3ab92dc0d",
+  "_key": "!items!blt7afa3ab92dc0d",
+  "name": "Bone Dice",
+  "type": "loot",
+  "img": "icons/sundries/gaming/dice-pair-white-green.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 300,
+  "system": {
+    "description": {
+      "value": "<p>Carved from a knuckle. They roll a six more often than they should.</p>",
+      "chat": ""
+    },
+    "identifier": "bone-dice",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

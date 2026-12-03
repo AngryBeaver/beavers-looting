@@ -1,0 +1,52 @@
+{
+  "_id": "blt0fa980b5d458a",
+  "_key": "!items!blt0fa980b5d458a",
+  "name": "Korred Hair",
+  "type": "loot",
+  "img": "icons/commodities/materials/hair-braid-gold.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Woven, it becomes a rope that moves.</p><p><em>Take Trophies: Korred (CR 7).</em></p>",
+      "chat": ""
+    },
+    "identifier": "korred-hair",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 250,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "bltd5b831951d7b2",
+  "_key": "!items!bltd5b831951d7b2",
+  "name": "Medusa's Serpent Lock",
+  "type": "loot",
+  "img": "icons/commodities/biological/tail-scaled-green.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Petrification, snake charming.</p><p><em>Take Trophies: Medusa (CR 6).</em></p>",
+      "chat": ""
+    },
+    "identifier": "medusa-s-serpent-lock",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "blt55b8ff2bf4f88",
+  "_key": "!items!blt55b8ff2bf4f88",
+  "name": "Copper Locket",
+  "type": "loot",
+  "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 200,
+  "system": {
+    "description": {
+      "value": "<p>It holds a faded portrait of someone.</p>",
+      "chat": ""
+    },
+    "identifier": "copper-locket",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

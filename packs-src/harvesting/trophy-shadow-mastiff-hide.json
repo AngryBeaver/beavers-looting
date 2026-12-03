@@ -1,0 +1,52 @@
+{
+  "_id": "blt187fa7c45efc0",
+  "_key": "!items!blt187fa7c45efc0",
+  "name": "Shadow Mastiff Hide",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cloaks that melt into the dark.</p><p><em>Skin: Shadow Mastiff (CR 2).</em></p>",
+      "chat": ""
+    },
+    "identifier": "shadow-mastiff-hide",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

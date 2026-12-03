@@ -1,0 +1,51 @@
+{
+  "_id": "blt6fbc47daf0172",
+  "_key": "!items!blt6fbc47daf0172",
+  "name": "Dragon Tooth",
+  "type": "loot",
+  "img": "icons/commodities/bones/tooth-spiked-brown.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Dragontooth daggers.</p><p><em>Take Trophies: dragon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dragon-tooth",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

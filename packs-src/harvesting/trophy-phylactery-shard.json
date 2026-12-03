@@ -1,0 +1,52 @@
+{
+  "_id": "blt1989efc61cf7c",
+  "_key": "!items!blt1989efc61cf7c",
+  "name": "Phylactery Shard",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-shattered-teal.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>What bound a dragon's soul. Legendary crafting.</p><p><em>Draw Essence: Dracolich (CR 17, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "phylactery-shard",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 6000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "beaversLooting": {
+    "missing": "Beaver's Looting: \"{name}\" is missing in the compendium {pack}.",
+    "noGM": "Beaver's Looting: no Gamemaster is online to mark the body; it can be searched or harvested again.",
+    "coins": {
+      "found": "{actor} searched {body} and found {amount} {currency}.",
+      "none": "{actor} searched {body}: no coins."
+    }
+  }
+}

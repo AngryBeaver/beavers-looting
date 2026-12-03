@@ -1,0 +1,51 @@
+{
+  "_id": "blt3d1bd19d0ffb5",
+  "_key": "!items!blt3d1bd19d0ffb5",
+  "name": "Scaly Hide",
+  "type": "loot",
+  "img": "icons/commodities/leather/scales-brown.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Scale armor and boots.</p><p><em>Skin: crocodile, lizard, snake, basilisk, behir, hydra, wyvern, guard drake, allosaurus, ankylosaurus, triceratops, tyrannosaurus, plesiosaurus, pteranodon, brontosaurus, deinonychus, dimetrodon, hadrosaurus, quetzalcoatlus, stegosaurus, velociraptor.</em></p>",
+      "chat": ""
+    },
+    "identifier": "scaly-hide",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

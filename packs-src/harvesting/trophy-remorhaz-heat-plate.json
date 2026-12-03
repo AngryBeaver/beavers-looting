@@ -1,0 +1,52 @@
+{
+  "_id": "bltd9484178e2e4b",
+  "_key": "!items!bltd9484178e2e4b",
+  "name": "Remorhaz Heat Plate",
+  "type": "loot",
+  "img": "icons/commodities/stone/ore-chunk-magma-brown.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Armor that keeps you warm, forge fire.</p><p><em>Skin: Remorhaz (CR 11).</em></p>",
+      "chat": ""
+    },
+    "identifier": "remorhaz-heat-plate",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 750,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

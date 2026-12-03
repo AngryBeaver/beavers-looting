@@ -1,0 +1,51 @@
+{
+  "_id": "blt4ca718ea9baba",
+  "_key": "!items!blt4ca718ea9baba",
+  "name": "Fish Fillet",
+  "type": "loot",
+  "img": "icons/consumables/meat/fillet-fish-pink-white.webp",
+  "folder": "blt6c74b5d8daf77",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Rations.</p><p><em>Butcher: shark, piranha, quipper, killer whale, seahorse, sea horse, dolphin, fish.</em></p>",
+      "chat": ""
+    },
+    "identifier": "fish-fillet",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "sp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "butcher"
+    }
+  }
+}

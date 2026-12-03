@@ -1,0 +1,51 @@
+{
+  "_id": "bltb0f9a33e4f9d7",
+  "_key": "!items!bltb0f9a33e4f9d7",
+  "name": "Celestial Feather",
+  "type": "loot",
+  "img": "icons/commodities/materials/feather-white-glowing-beams.webp",
+  "folder": "blt5ee4c1bff5ff1",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Healing, holy water, scrolls.</p><p><em>Draw Essence: deva, planetar, solar, giant eagle, giant owl.</em></p>",
+      "chat": ""
+    },
+    "identifier": "celestial-feather",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence"
+    }
+  }
+}

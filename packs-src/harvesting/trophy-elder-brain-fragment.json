@@ -1,0 +1,52 @@
+{
+  "_id": "blt28fbc41f8af29",
+  "_key": "!items!blt28fbc41f8af29",
+  "name": "Elder Brain Fragment",
+  "type": "loot",
+  "img": "icons/commodities/biological/organ-brain-pink-purple.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Telepathy, legendary crafting.</p><p><em>Draw Essence: Elder Brain (CR 14, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "elder-brain-fragment",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

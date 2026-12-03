@@ -1,0 +1,51 @@
+{
+  "_id": "blt020a264b661f0",
+  "_key": "!items!blt020a264b661f0",
+  "name": "Pincer",
+  "type": "loot",
+  "img": "icons/commodities/claws/claw-pincer-red.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Tools.</p><p><em>Take Trophies: crab, scorpion, chuul, tlincalli.</em></p>",
+      "chat": ""
+    },
+    "identifier": "pincer",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

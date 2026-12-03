@@ -1,0 +1,52 @@
+{
+  "_id": "blt4141becca77c9",
+  "_key": "!items!blt4141becca77c9",
+  "name": "Manticore Tail Spike",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-jagged-grey.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Darts and arrows.</p><p><em>Take Trophies: Manticore (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "manticore-tail-spike",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

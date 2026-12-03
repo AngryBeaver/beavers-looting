@@ -1,0 +1,51 @@
+{
+  "_id": "blt52d2fd5d65d77",
+  "_key": "!items!blt52d2fd5d65d77",
+  "name": "Dragon Scale (White)",
+  "type": "loot",
+  "img": "icons/commodities/leather/scales-white.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Armor that resists cold. Wyrmlings have none to spare; the older the dragon, the more scales.</p><p><em>Skin: white dragon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dragon-scale-white",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

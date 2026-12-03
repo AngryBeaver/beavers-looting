@@ -1,0 +1,52 @@
+{
+  "_id": "blt6ac65682b8944",
+  "_key": "!items!blt6ac65682b8944",
+  "name": "Sphinx Riddle Plume",
+  "type": "loot",
+  "img": "icons/commodities/materials/feather-stained-glass-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Legend lore and divination.</p><p><em>Skin: Sphinx, Androsphinx, Gynosphinx (CR 11, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "sphinx-riddle-plume",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

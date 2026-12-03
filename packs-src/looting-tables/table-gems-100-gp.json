@@ -1,0 +1,82 @@
+{
+  "_id": "bltd4c872885a1d8",
+  "_key": "!tables!bltd4c872885a1d8",
+  "name": "Gems (100 gp)",
+  "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+  "description": "<p>A random gem worth 100 gp.</p>",
+  "formula": "1d4",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "results": [
+    {
+      "_id": "bltdb8608f7971c5",
+      "_key": "!tables.results!bltd4c872885a1d8.bltdb8608f7971c5",
+      "type": "document",
+      "name": "Amber",
+      "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt2ca0f29bde03b",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt9bbe934e12ce4",
+      "_key": "!tables.results!bltd4c872885a1d8.blt9bbe934e12ce4",
+      "type": "document",
+      "name": "Amethyst",
+      "img": "icons/commodities/gems/gem-cut-faceted-princess-purple.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.bltf8d837c14a600",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltd7ff101d6728a",
+      "_key": "!tables.results!bltd4c872885a1d8.bltd7ff101d6728a",
+      "type": "document",
+      "name": "Garnet",
+      "img": "icons/commodities/gems/gem-faceted-navette-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt9095f8e8a41c9",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt521dc8bd196e9",
+      "_key": "!tables.results!bltd4c872885a1d8.blt521dc8bd196e9",
+      "type": "document",
+      "name": "Jade",
+      "img": "icons/commodities/gems/gem-cut-table-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt64030bd6ede8a",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ]
+}

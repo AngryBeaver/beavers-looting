@@ -1,0 +1,47 @@
+{
+  "_id": "bltd04d7575cc59d",
+  "_key": "!items!bltd04d7575cc59d",
+  "name": "Ivory Comb",
+  "type": "loot",
+  "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 500,
+  "system": {
+    "description": {
+      "value": "<p>Finely carved, missing two teeth.</p>",
+      "chat": ""
+    },
+    "identifier": "ivory-comb",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

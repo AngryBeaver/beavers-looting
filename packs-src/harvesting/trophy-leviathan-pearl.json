@@ -1,0 +1,52 @@
+{
+  "_id": "blt0d2c183895158",
+  "_key": "!items!blt0d2c183895158",
+  "name": "Leviathan Pearl",
+  "type": "loot",
+  "img": "icons/commodities/gems/pearl-water.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Tides, legendary crafting.</p><p><em>Draw Essence: Leviathan (CR 20, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "leviathan-pearl",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 12000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

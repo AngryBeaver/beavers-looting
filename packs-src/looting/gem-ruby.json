@@ -1,0 +1,47 @@
+{
+  "_id": "blt53d5b49b283e9",
+  "_key": "!items!blt53d5b49b283e9",
+  "name": "Ruby",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1800,
+  "system": {
+    "description": {
+      "value": "<p>A ruby worth 1000 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "ruby",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

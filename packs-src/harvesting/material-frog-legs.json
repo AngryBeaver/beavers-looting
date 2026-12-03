@@ -1,0 +1,51 @@
+{
+  "_id": "blt8d280efdef2a0",
+  "_key": "!items!blt8d280efdef2a0",
+  "name": "Frog Legs",
+  "type": "loot",
+  "img": "icons/consumables/meat/frog-leg-raw-green.webp",
+  "folder": "blt6c74b5d8daf77",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Swamp cuisine.</p><p><em>Butcher: frog, toad.</em></p>",
+      "chat": ""
+    },
+    "identifier": "frog-legs",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "sp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "butcher"
+    }
+  }
+}

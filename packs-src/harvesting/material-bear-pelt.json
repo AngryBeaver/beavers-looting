@@ -1,0 +1,51 @@
+{
+  "_id": "bltac0243f7a449e",
+  "_key": "!items!bltac0243f7a449e",
+  "name": "Bear Pelt",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-pelt-bear.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cloaks and rugs.</p><p><em>Skin: bear, owlbear.</em></p>",
+      "chat": ""
+    },
+    "identifier": "bear-pelt",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

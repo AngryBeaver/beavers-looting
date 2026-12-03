@@ -1,0 +1,52 @@
+{
+  "_id": "blt762d7c0679483",
+  "_key": "!items!blt762d7c0679483",
+  "name": "Cockatrice Beak",
+  "type": "loot",
+  "img": "icons/commodities/bones/beak-orange-green.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Antidote to petrification.</p><p><em>Take Trophies: Cockatrice (CR 0.5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "cockatrice-beak",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

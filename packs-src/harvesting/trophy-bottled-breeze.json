@@ -1,0 +1,52 @@
+{
+  "_id": "blt592a0b41a0e24",
+  "_key": "!items!blt592a0b41a0e24",
+  "name": "Bottled Breeze",
+  "type": "loot",
+  "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Wind and flying.</p><p><em>Draw Essence: Djinni (CR 11).</em></p>",
+      "chat": ""
+    },
+    "identifier": "bottled-breeze",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 750,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

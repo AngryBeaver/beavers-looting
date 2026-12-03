@@ -1,0 +1,52 @@
+{
+  "_id": "blt73f7150076da3",
+  "_key": "!items!blt73f7150076da3",
+  "name": "Imp Stinger",
+  "type": "loot",
+  "img": "icons/commodities/biological/stinger-insect-grey.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Poison, invisibility.</p><p><em>Extract Venom: Imp (CR 1).</em></p>",
+      "chat": ""
+    },
+    "identifier": "imp-stinger",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

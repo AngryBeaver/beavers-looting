@@ -1,0 +1,52 @@
+{
+  "_id": "bltaff62d8ee584c",
+  "_key": "!items!bltaff62d8ee584c",
+  "name": "Shadow Scale",
+  "type": "loot",
+  "img": "icons/commodities/metal/plating-metal-steel-purple.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Armor that drinks the light.</p><p><em>Skin: Shadow Dragon (CR 13).</em></p>",
+      "chat": ""
+    },
+    "identifier": "shadow-scale",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1250,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

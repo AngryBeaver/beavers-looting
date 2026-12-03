@@ -1,0 +1,133 @@
+{
+  "title": "{{title}}",
+  "description": "{{description}}",
+  "id": "{{name}}",
+  "version": "{{version}}",
+  "authors": [
+    {
+      "name": "angryBeaver",
+      "url": "https://github.com/angrybeaver"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "esmodules": "{{sources}}",
+  "styles": "{{css}}",
+  "socket": true,
+  "packs": [
+    {
+      "label": "Looting",
+      "name": "looting",
+      "path": "packs/looting",
+      "system": "dnd5e",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "label": "Loot Tables",
+      "name": "looting-tables",
+      "path": "packs/looting-tables",
+      "system": "dnd5e",
+      "type": "RollTable",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "label": "Harvesting",
+      "name": "harvesting",
+      "path": "packs/harvesting",
+      "system": "dnd5e",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Beaver's Looting",
+      "sorting": "m",
+      "packs": ["looting", "looting-tables", "harvesting"]
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/token-menu.png",
+      "caption": "Right-click a dead brown bear: butcher, skin or take trophies"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/search-window.png",
+      "caption": "Search the Body: the crafting window with the bandit filled in"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/chat-search.png",
+      "caption": "Coins, a gem and a curio; a bear's pelt, bones, fangs and claws"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/compendium-trophies.png",
+      "caption": "The trophies of 111 special monsters"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/compendium-looting.png",
+      "caption": "Gems and curios"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/AngryBeaver/beavers-looting/main/media/item-trophy.png",
+      "caption": "Every item has a price and a rarity"
+    }
+  ],
+  "url": "https://github.com/AngryBeaver/beavers-looting",
+  "readme": "https://github.com/AngryBeaver/beavers-looting#readme",
+  "manifest": "https://github.com/AngryBeaver/beavers-looting/releases/latest/download/module.json",
+  "download": "https://github.com/AngryBeaver/beavers-looting/releases/latest/download/beavers-looting.zip",
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "verified": "6.1.2"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "beavers-crafting",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-crafting/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "4.20.0"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "beavers-beyond-parser",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-beyond-parser/releases/latest/download/module.json",
+        "reason": "Imports the monsters of the D&D Beyond books you own (Volo's, Mordenkainen's, …): their trophies fit by name"
+      }
+    ]
+  },
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blt32ab7229f0925",
+  "_key": "!items!blt32ab7229f0925",
+  "name": "Shrieker Cap",
+  "type": "loot",
+  "img": "icons/consumables/mushrooms/campanulate-bell-shiny-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>It still shrieks when touched: an alarm.</p><p><em>Take Trophies: Shrieker (CR 0).</em></p>",
+      "chat": ""
+    },
+    "identifier": "shrieker-cap",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

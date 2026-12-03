@@ -1,0 +1,52 @@
+{
+  "_id": "blt0cdfab5825f44",
+  "_key": "!items!blt0cdfab5825f44",
+  "name": "Troll's Regrowing Hand",
+  "type": "loot",
+  "img": "icons/commodities/biological/hand-clawed-green.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Regeneration; keep it in a jar.</p><p><em>Take Trophies: Troll (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "troll-s-regrowing-hand",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

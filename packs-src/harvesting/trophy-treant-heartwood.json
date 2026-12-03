@@ -1,0 +1,52 @@
+{
+  "_id": "blt8115e854306af",
+  "_key": "!items!blt8115e854306af",
+  "name": "Treant Heartwood",
+  "type": "loot",
+  "img": "icons/commodities/wood/log-cut-walnut.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Staffs and druid foci.</p><p><em>Take Trophies: Treant (CR 9).</em></p>",
+      "chat": ""
+    },
+    "identifier": "treant-heartwood",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blta97cdf75ce5f2",
+  "_key": "!items!blta97cdf75ce5f2",
+  "name": "Mimic Adhesive",
+  "type": "loot",
+  "img": "icons/commodities/materials/slime-brown.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>A glue that almost never lets go.</p><p><em>Extract Venom: Mimic (CR 2).</em></p>",
+      "chat": ""
+    },
+    "identifier": "mimic-adhesive",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

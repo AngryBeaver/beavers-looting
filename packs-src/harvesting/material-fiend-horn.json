@@ -1,0 +1,51 @@
+{
+  "_id": "blta4f3110e2fef4",
+  "_key": "!items!blta4f3110e2fef4",
+  "name": "Fiend Horn",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-curved-black.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Warlock foci.</p><p><em>Take Trophies: horned devil, barbed devil, bone devil, ice devil, glabrezu, barghest, tanarukk, draegloth, abishai.</em></p>",
+      "chat": ""
+    },
+    "identifier": "fiend-horn",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "bltfd0346282480c",
+  "_key": "!items!bltfd0346282480c",
+  "name": "Agate",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-rough-oval-orange.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 100,
+  "system": {
+    "description": {
+      "value": "<p>A agate worth 10 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "agate",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

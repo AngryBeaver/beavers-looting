@@ -1,0 +1,52 @@
+{
+  "_id": "blt73f0d0cd0bac0",
+  "_key": "!items!blt73f0d0cd0bac0",
+  "name": "Frost Gland",
+  "type": "loot",
+  "img": "icons/magic/water/heart-ice-freeze.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cold weapons.</p><p><em>Extract Venom: Frost Salamander (CR 9).</em></p>",
+      "chat": ""
+    },
+    "identifier": "frost-gland",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "beavers-looting",
+  "title": "Beaver's Looting",
+  "version": "1.0.0",
+  "description": "<p>Search and harvest dead creatures (dnd5e): right-click a body next to you to search it for coins, gems and curios, or to butcher, skin and harvest it for meat, hides, venom, essences and the trophies of special monsters. Recipes for Beaver's Crafting.</p>",
+  "devDir": "c:/vtts/v14.368/Data/modules",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "node build.mjs build",
+    "watch": "node build.mjs watch",
+    "clean": "node build.mjs clean",
+    "devbuild": "node build.mjs dev",
+    "devwatch": "node build.mjs devwatch",
+    "release": "node build.mjs zip",
+    "generate": "node tools/generate.mjs"
+  },
+  "prettier": {
+    "tabWidth": 2,
+    "semi": true,
+    "quoteProps": "consistent",
+    "trailingComma": "all",
+    "printWidth": 120
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.1.0",
+    "archiver": "^7.0.1",
+    "esbuild": "^0.25.1"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blt582dec0550094",
+  "_key": "!items!blt582dec0550094",
+  "name": "Wail in a Bottle",
+  "type": "loot",
+  "img": "icons/commodities/materials/glass-orb-teal.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Let it out and everyone hears it.</p><p><em>Draw Essence: Banshee (CR 4).</em></p>",
+      "chat": ""
+    },
+    "identifier": "wail-in-a-bottle",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

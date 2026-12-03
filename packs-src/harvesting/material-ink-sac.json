@@ -1,0 +1,51 @@
+{
+  "_id": "blt24aba3405b0b2",
+  "_key": "!items!blt24aba3405b0b2",
+  "name": "Ink Sac",
+  "type": "loot",
+  "img": "icons/consumables/potions/bottle-round-label-cork-purple.webp",
+  "folder": "blte898fe6b5e1a7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Ink for scrolls.</p><p><em>Extract Venom: octopus, squid.</em></p>",
+      "chat": ""
+    },
+    "identifier": "ink-sac",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom"
+    }
+  }
+}

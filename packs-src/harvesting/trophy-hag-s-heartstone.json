@@ -1,0 +1,52 @@
+{
+  "_id": "blt1d93b2164f2cc",
+  "_key": "!items!blt1d93b2164f2cc",
+  "name": "Hag's Heartstone",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-round-black.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Etherealness and dream magic.</p><p><em>Take Trophies: Night Hag (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "hag-s-heartstone",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

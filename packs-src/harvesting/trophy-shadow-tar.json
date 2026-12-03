@@ -1,0 +1,52 @@
+{
+  "_id": "bltd5cc3185a2220",
+  "_key": "!items!bltd5cc3185a2220",
+  "name": "Shadow Tar",
+  "type": "loot",
+  "img": "icons/commodities/materials/slime-purple.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Shadow magic, darkness.</p><p><em>Draw Essence: Banderhobb (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "shadow-tar",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

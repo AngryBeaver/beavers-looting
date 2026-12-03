@@ -1,0 +1,98 @@
+{
+  "_id": "blt2dffe91d4a987",
+  "_key": "!items!blt2dffe91d4a987",
+  "name": "Butcher",
+  "type": "loot",
+  "img": "icons/tools/hand/cleaver.webp",
+  "folder": "bltbd0b4a15d5be0",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Meat: one kind per body, more portions the larger it is.</li>\n<li>One try per body: Survival, DC by size (Tiny 8, Small 10, Medium 10, Large 12, Huge 14, Gargantuan 16). Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
+      "chat": ""
+    },
+    "identifier": "butcher",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "Recipe",
+      "recipe": {
+        "required": {
+          "1": {
+            "body": {
+              "id": "bltc4e9e1e07e3ea",
+              "uuid": "Compendium.beavers-looting.harvesting.Item.bltc4e9e1e07e3ea",
+              "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+              "name": "A dead creature to butcher",
+              "type": "AnyOf",
+              "quantity": 1,
+              "itemType": "loot",
+              "flags": {
+                "beavers-crafting": {
+                  "anyOfTarget": "actors"
+                }
+              }
+            }
+          }
+        },
+        "input": {},
+        "output": {},
+        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"butcher\", component, recipeData, preview);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
+        "folder": "Loot",
+        "instruction": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Meat: one kind per body, more portions the larger it is.</li>\n<li>One try per body: Survival, DC by size (Tiny 8, Small 10, Medium 10, Large 12, Huge 14, Gargantuan 16). Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
+        "activation": [
+          "tokenContext"
+        ],
+        "beaversTests": {
+          "fails": 1,
+          "consume": true,
+          "failsInARow": false,
+          "ands": {
+            "1": {
+              "hits": 1,
+              "ors": {
+                "1": {
+                  "type": "SkillTest",
+                  "data": {
+                    "dc": 10,
+                    "skill": "sur"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

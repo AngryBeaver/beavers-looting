@@ -1,0 +1,52 @@
+{
+  "_id": "blt63065612d1e0d",
+  "_key": "!items!blt63065612d1e0d",
+  "name": "Flail Snail Shell",
+  "type": "loot",
+  "img": "icons/commodities/biological/shell-snail.brown.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>A shield that turns spells aside.</p><p><em>Skin: Flail Snail (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "flail-snail-shell",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "blt987654de7beea",
+  "_key": "!items!blt987654de7beea",
+  "name": "Brass Spyhole",
+  "type": "loot",
+  "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 800,
+  "system": {
+    "description": {
+      "value": "<p>A small tube with a lens; it shows things a bit closer.</p>",
+      "chat": ""
+    },
+    "identifier": "brass-spyhole",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

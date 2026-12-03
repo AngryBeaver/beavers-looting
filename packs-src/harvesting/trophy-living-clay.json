@@ -1,0 +1,52 @@
+{
+  "_id": "blt65f8a191f7f26",
+  "_key": "!items!blt65f8a191f7f26",
+  "name": "Living Clay",
+  "type": "loot",
+  "img": "icons/commodities/stone/clay-handprint.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Constructs, regeneration.</p><p><em>Draw Essence: Clay Golem (CR 9).</em></p>",
+      "chat": ""
+    },
+    "identifier": "living-clay",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

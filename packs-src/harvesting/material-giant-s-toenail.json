@@ -1,0 +1,51 @@
+{
+  "_id": "blt1f9a5e39fc281",
+  "_key": "!items!blt1f9a5e39fc281",
+  "name": "Giant's Toenail",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-worn-beige.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>The size of a buckler, and almost as hard.</p><p><em>Take Trophies: giants.</em></p>",
+      "chat": ""
+    },
+    "identifier": "giant-s-toenail",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "bltd0aec6b8556d1",
+  "_key": "!items!bltd0aec6b8556d1",
+  "name": "Gargoyle Heartstone",
+  "type": "loot",
+  "img": "icons/commodities/stone/stone-chunk-moss-grey.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Stoneskin.</p><p><em>Take Trophies: Gargoyle (CR 2).</em></p>",
+      "chat": ""
+    },
+    "identifier": "gargoyle-heartstone",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blt844eac6ee7ac5",
+  "_key": "!items!blt844eac6ee7ac5",
+  "name": "Jeweled Skull",
+  "type": "loot",
+  "img": "icons/commodities/bones/skull-white-purple.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Soul-trapping gems, legendary crafting.</p><p><em>Take Trophies: Demilich (CR 18, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "jeweled-skull",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

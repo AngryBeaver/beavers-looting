@@ -1,0 +1,52 @@
+{
+  "_id": "blt060aaab36fe51",
+  "_key": "!items!blt060aaab36fe51",
+  "name": "Kyuss Worm",
+  "type": "loot",
+  "img": "icons/commodities/bones/fossil-larva.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Keep it sealed. Really.</p><p><em>Extract Venom: Spawn Of Kyuss, Rot Grub (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "kyuss-worm",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "blta7287670c8954",
+  "_key": "!items!blta7287670c8954",
+  "name": "Turtle Shell",
+  "type": "loot",
+  "img": "icons/commodities/biological/shell-turtle-grey.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Shields.</p><p><em>Take Trophies: archelon, turtle.</em></p>",
+      "chat": ""
+    },
+    "identifier": "turtle-shell",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

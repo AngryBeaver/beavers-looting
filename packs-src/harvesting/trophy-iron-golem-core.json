@@ -1,0 +1,52 @@
+{
+  "_id": "blta8b848d10d08a",
+  "_key": "!items!blta8b848d10d08a",
+  "name": "Iron Golem Core",
+  "type": "loot",
+  "img": "icons/commodities/metal/ingot-worn-iron.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Constructs, poison breath.</p><p><em>Draw Essence: Iron Golem (CR 16).</em></p>",
+      "chat": ""
+    },
+    "identifier": "iron-golem-core",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

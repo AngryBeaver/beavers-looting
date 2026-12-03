@@ -1,0 +1,47 @@
+{
+  "_id": "blt280e36f1b4710",
+  "_key": "!items!blt280e36f1b4710",
+  "name": "Silver Ring",
+  "type": "loot",
+  "img": "icons/equipment/finger/ring-band-engraved-silver.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 100,
+  "system": {
+    "description": {
+      "value": "<p>A plain band with a worn inscription.</p>",
+      "chat": ""
+    },
+    "identifier": "silver-ring",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

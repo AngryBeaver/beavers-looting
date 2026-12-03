@@ -1,0 +1,52 @@
+{
+  "_id": "blt30993cd79e73e",
+  "_key": "!items!blt30993cd79e73e",
+  "name": "Wyvern Stinger",
+  "type": "loot",
+  "img": "icons/commodities/biological/stinger-insect-yellow.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Strong poison.</p><p><em>Extract Venom: Wyvern (CR 6).</em></p>",
+      "chat": ""
+    },
+    "identifier": "wyvern-stinger",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

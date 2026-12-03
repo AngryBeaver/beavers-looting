@@ -1,0 +1,47 @@
+{
+  "_id": "blt43e253989318b",
+  "_key": "!items!blt43e253989318b",
+  "name": "Gold Tooth",
+  "type": "loot",
+  "img": "icons/commodities/bones/tooth-molar-yellow.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Pulled, not given.</p>",
+      "chat": ""
+    },
+    "identifier": "gold-tooth",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

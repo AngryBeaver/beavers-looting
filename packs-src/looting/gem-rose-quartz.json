@@ -1,0 +1,47 @@
+{
+  "_id": "blt6af46f4f8a74d",
+  "_key": "!items!blt6af46f4f8a74d",
+  "name": "Rose Quartz",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-rough-heart-pink.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 400,
+  "system": {
+    "description": {
+      "value": "<p>A rose quartz worth 10 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "rose-quartz",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

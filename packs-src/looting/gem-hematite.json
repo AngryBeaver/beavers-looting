@@ -1,0 +1,47 @@
+{
+  "_id": "blt1cf6ab719298c",
+  "_key": "!items!blt1cf6ab719298c",
+  "name": "Hematite",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-rough-cushion-red-white.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 200,
+  "system": {
+    "description": {
+      "value": "<p>A hematite worth 10 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "hematite",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

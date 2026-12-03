@@ -1,0 +1,55 @@
+{
+  "_id": "blt4fd35c44fc618",
+  "_key": "!items!blt4fd35c44fc618",
+  "name": "A dead creature to search",
+  "type": "loot",
+  "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+  "folder": "blte66a5fed4d609",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Any dead creature next to you that carries something and was not searched yet:</p><ul>\n<li>humanoids</li>\n<li>creatures with individual treasure (dnd5e 2024)</li>\n<li>kobolds, goblins, orcs and other folk</li>\n</ul>",
+      "chat": ""
+    },
+    "identifier": "a-dead-creature-to-search",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "AnyOf",
+      "anyOf": {
+        "macro": "return game.modules.get(\"beavers-looting\")?.api?.canLoot(actor, token) ?? false;",
+        "target": "actors"
+      }
+    }
+  }
+}

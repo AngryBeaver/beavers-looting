@@ -1,0 +1,52 @@
+{
+  "_id": "blt5151d08f38e30",
+  "_key": "!items!blt5151d08f38e30",
+  "name": "Graystaff Splinter",
+  "type": "loot",
+  "img": "icons/commodities/wood/kindling-stick-grey.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Flying, winter magic.</p><p><em>Take Trophies: Bheur Hag (CR 7).</em></p>",
+      "chat": ""
+    },
+    "identifier": "graystaff-splinter",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 250,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blt365c1e311f3d1",
+  "_key": "!items!blt365c1e311f3d1",
+  "name": "Glow Gland",
+  "type": "loot",
+  "img": "icons/magic/light/orb-container-orange.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Glows for days after the beetle died.</p><p><em>Extract Venom: Giant Fire Beetle, Fire Beetle (CR 0).</em></p>",
+      "chat": ""
+    },
+    "identifier": "glow-gland",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "venom",
+      "trophy": true
+    }
+  }
+}

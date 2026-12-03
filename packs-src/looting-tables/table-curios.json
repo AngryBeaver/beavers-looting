@@ -1,0 +1,178 @@
+{
+  "_id": "blt630dbf58d18b3",
+  "_key": "!tables!blt630dbf58d18b3",
+  "name": "Curios",
+  "img": "icons/commodities/treasure/trinket-totem-bone-green.webp",
+  "description": "<p>A random curio.</p>",
+  "formula": "1d10",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "results": [
+    {
+      "_id": "bltc691b141c6b13",
+      "_key": "!tables.results!blt630dbf58d18b3.bltc691b141c6b13",
+      "type": "document",
+      "name": "Gold Tooth",
+      "img": "icons/commodities/bones/tooth-molar-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt43e253989318b",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltf689092ff7e51",
+      "_key": "!tables.results!blt630dbf58d18b3.bltf689092ff7e51",
+      "type": "document",
+      "name": "Silver Ring",
+      "img": "icons/equipment/finger/ring-band-engraved-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt280e36f1b4710",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltce13e4179ceda",
+      "_key": "!tables.results!blt630dbf58d18b3.bltce13e4179ceda",
+      "type": "document",
+      "name": "Copper Locket",
+      "img": "icons/equipment/neck/pendant-bronze-gem-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt55b8ff2bf4f88",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt459ff5ce51ecc",
+      "_key": "!tables.results!blt630dbf58d18b3.blt459ff5ce51ecc",
+      "type": "document",
+      "name": "Bone Dice",
+      "img": "icons/sundries/gaming/dice-pair-white-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt7afa3ab92dc0d",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt1ca74ec539e3b",
+      "_key": "!tables.results!blt630dbf58d18b3.blt1ca74ec539e3b",
+      "type": "document",
+      "name": "Silk Kerchief",
+      "img": "icons/commodities/cloth/cloth-patterned-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt4c59cffb9dcd7",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltde8a886335eed",
+      "_key": "!tables.results!blt630dbf58d18b3.bltde8a886335eed",
+      "type": "document",
+      "name": "Ivory Comb",
+      "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.bltd04d7575cc59d",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt430990e5c2ca2",
+      "_key": "!tables.results!blt630dbf58d18b3.blt430990e5c2ca2",
+      "type": "document",
+      "name": "Signet Seal",
+      "img": "icons/commodities/treasure/token-gold-cross.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt2080ff1e664a9",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt636a652bdb895",
+      "_key": "!tables.results!blt630dbf58d18b3.blt636a652bdb895",
+      "type": "document",
+      "name": "Lucky Charm",
+      "img": "icons/commodities/treasure/trinket-totem-bone-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.bltb541575d7fdcb",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltd40a71e849e79",
+      "_key": "!tables.results!blt630dbf58d18b3.bltd40a71e849e79",
+      "type": "document",
+      "name": "Brass Spyhole",
+      "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt987654de7beea",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "bltc8ec3840e143e",
+      "_key": "!tables.results!blt630dbf58d18b3.bltc8ec3840e143e",
+      "type": "document",
+      "name": "Love Letter",
+      "img": "icons/sundries/documents/envelope-sealed-red-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt7c8e5cf007e9a",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ]
+}

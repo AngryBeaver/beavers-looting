@@ -1,0 +1,52 @@
+{
+  "_id": "bltd4ccea76e134c",
+  "_key": "!items!bltd4ccea76e134c",
+  "name": "Empyrean Ichor",
+  "type": "loot",
+  "img": "icons/magic/holy/chalice-glowing-gold.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>The blood of a god's child. Legendary crafting.</p><p><em>Draw Essence: Empyrean (CR 23, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "empyrean-ichor",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 20000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

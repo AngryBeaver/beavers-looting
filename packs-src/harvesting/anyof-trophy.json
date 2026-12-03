@@ -1,0 +1,55 @@
+{
+  "_id": "blt98943351c3647",
+  "_key": "!items!blt98943351c3647",
+  "name": "A dead creature to take trophies",
+  "type": "loot",
+  "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+  "folder": "bltbd0b4a15d5be0",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Any dead creature next to you that gives something to take trophies and was not yet.</p>",
+      "chat": ""
+    },
+    "identifier": "a-dead-creature-to-take-trophies",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-crafting": {
+      "subtype": "AnyOf",
+      "anyOf": {
+        "macro": "return game.modules.get(\"beavers-looting\")?.api?.canHarvest(\"trophy\", actor, token) ?? false;",
+        "target": "actors"
+      }
+    }
+  }
+}

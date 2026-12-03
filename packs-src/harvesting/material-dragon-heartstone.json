@@ -1,0 +1,51 @@
+{
+  "_id": "blt7464a340c3a05",
+  "_key": "!items!blt7464a340c3a05",
+  "name": "Dragon Heartstone",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-rough-heart-teal.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Grows in the heart of old dragons. Legendary crafting.</p><p><em>Take Trophies: adult black dragon, adult blue dragon, adult green dragon, adult red dragon, adult white dragon, adult brass dragon, adult bronze dragon, adult copper dragon, adult gold dragon, adult silver dragon, ancient black dragon, ancient blue dragon, ancient green dragon, ancient red dragon, ancient white dragon, ancient brass dragon, ancient bronze dragon, ancient copper dragon, ancient gold dragon, ancient silver dragon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dragon-heartstone",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

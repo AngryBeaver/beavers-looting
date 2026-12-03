@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.0.0
+### Search and harvest dead creatures
+The first version. Right-click a dead creature next to your token and choose what to do: search the body, butcher,
+skin, take trophies, extract venom or draw its essence. Only what fits the creature is offered.
+
+![token-menu.png](media/token-menu.png)
+
+- **Search the Body**: coins by challenge rating, sometimes one of 20 gems or a curio.
+- **Harvesting**: five recipes with one try each and a check (Survival, Medicine, Nature, Arcana, Religion or the
+  Poisoner's Kit), 79 materials and the trophies of 111 special monsters (dnd5e SRD, Monster Manual 2014, Volo's
+  Guide to Monsters, Mordenkainen's Tome of Foes), each with a price and a rarity.
+- Dragons give more scales the older they are; adult and ancient dragons may carry a heartstone.
+- Each body can be searched once and harvested once per kind, also by players on the Gamemaster's creatures.
+- The recipes are in the crafting folder "Loot" and are only started from a token.
+- Needs Beaver's Crafting 4.20.0 (recipes started from a token).
+
+![chat-search.png](media/chat-search.png)
+
+See the [README](README.md).

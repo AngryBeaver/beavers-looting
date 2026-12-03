@@ -1,0 +1,52 @@
+{
+  "_id": "blt26265dd6251f6",
+  "_key": "!items!blt26265dd6251f6",
+  "name": "Redcap's Cap",
+  "type": "loot",
+  "img": "icons/equipment/head/hat-belted-simple-brown.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>It never quite dries.</p><p><em>Take Trophies: Redcap (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "redcap-s-cap",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

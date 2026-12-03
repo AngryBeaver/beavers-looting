@@ -1,0 +1,51 @@
+{
+  "_id": "blt93458d50855fa",
+  "_key": "!items!blt93458d50855fa",
+  "name": "Small Pelt",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-pelt-brown.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Leatherwork.</p><p><em>Skin: badger, weasel, cat, rat, otter, fox.</em></p>",
+      "chat": ""
+    },
+    "identifier": "small-pelt",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "sp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "bltbfa7e560f854a",
+  "_key": "!items!bltbfa7e560f854a",
+  "name": "Angel Tear",
+  "type": "loot",
+  "img": "icons/commodities/materials/liquid-droplet-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Resurrection, holy water.</p><p><em>Draw Essence: Deva, Planetar, Solar (CR 10).</em></p>",
+      "chat": ""
+    },
+    "identifier": "angel-tear",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

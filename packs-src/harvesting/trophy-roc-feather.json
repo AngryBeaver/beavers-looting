@@ -1,0 +1,52 @@
+{
+  "_id": "bltc9626ec9eccc1",
+  "_key": "!items!bltc9626ec9eccc1",
+  "name": "Roc Feather",
+  "type": "loot",
+  "img": "icons/commodities/materials/feather-orange.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Flying carpets, wind magic.</p><p><em>Skin: Roc (CR 11).</em></p>",
+      "chat": ""
+    },
+    "identifier": "roc-feather",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 750,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

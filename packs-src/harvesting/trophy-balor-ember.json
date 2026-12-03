@@ -1,0 +1,52 @@
+{
+  "_id": "blt1546f99f8a0d8",
+  "_key": "!items!blt1546f99f8a0d8",
+  "name": "Balor Ember",
+  "type": "loot",
+  "img": "icons/magic/earth/orb-ringed-lava-black-orange.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Fire and flame weapons.</p><p><em>Draw Essence: Balor (CR 19, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "balor-ember",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

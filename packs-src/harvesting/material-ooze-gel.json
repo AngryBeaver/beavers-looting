@@ -1,0 +1,51 @@
+{
+  "_id": "blt64ffa16474856",
+  "_key": "!items!blt64ffa16474856",
+  "name": "Ooze Gel",
+  "type": "loot",
+  "img": "icons/commodities/materials/slime-green.webp",
+  "folder": "blt5ee4c1bff5ff1",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Alchemy, glue and acid.</p><p><em>Draw Essence: oozes.</em></p>",
+      "chat": ""
+    },
+    "identifier": "ooze-gel",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence"
+    }
+  }
+}

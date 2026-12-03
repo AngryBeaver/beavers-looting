@@ -1,0 +1,52 @@
+{
+  "_id": "blt427ae2a4ab4ce",
+  "_key": "!items!blt427ae2a4ab4ce",
+  "name": "Bulette Back Plate",
+  "type": "loot",
+  "img": "icons/commodities/metal/armor-plate-reticulated.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Shields, burrowing boots.</p><p><em>Skin: Bulette (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "bulette-back-plate",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

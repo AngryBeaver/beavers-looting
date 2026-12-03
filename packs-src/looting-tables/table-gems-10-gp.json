@@ -1,0 +1,82 @@
+{
+  "_id": "blt00af90211b01e",
+  "_key": "!tables!blt00af90211b01e",
+  "name": "Gems (10 gp)",
+  "img": "icons/commodities/gems/gem-rough-oval-orange.webp",
+  "description": "<p>A random gem worth 10 gp.</p>",
+  "formula": "1d4",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "results": [
+    {
+      "_id": "blt7fe4517795f9a",
+      "_key": "!tables.results!blt00af90211b01e.blt7fe4517795f9a",
+      "type": "document",
+      "name": "Agate",
+      "img": "icons/commodities/gems/gem-rough-oval-orange.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.bltfd0346282480c",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt760403c6bbc19",
+      "_key": "!tables.results!blt00af90211b01e.blt760403c6bbc19",
+      "type": "document",
+      "name": "Hematite",
+      "img": "icons/commodities/gems/gem-rough-cushion-red-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt1cf6ab719298c",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt48b53be48a817",
+      "_key": "!tables.results!blt00af90211b01e.blt48b53be48a817",
+      "type": "document",
+      "name": "Malachite",
+      "img": "icons/commodities/gems/gem-rough-drop-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt334f3d139de83",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {}
+    },
+    {
+      "_id": "blt4b03d130d2145",
+      "_key": "!tables.results!blt00af90211b01e.blt4b03d130d2145",
+      "type": "document",
+      "name": "Rose Quartz",
+      "img": "icons/commodities/gems/gem-rough-heart-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.beavers-looting.looting.Item.blt6af46f4f8a74d",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {}
+    }
+  ]
+}

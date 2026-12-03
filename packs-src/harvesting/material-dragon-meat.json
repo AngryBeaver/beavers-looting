@@ -1,0 +1,51 @@
+{
+  "_id": "blt19b3880f62ba1",
+  "_key": "!items!blt19b3880f62ba1",
+  "name": "Dragon Meat",
+  "type": "loot",
+  "img": "icons/consumables/meat/steak-glowing-fatty-white.webp",
+  "folder": "blt6c74b5d8daf77",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>A feast that warms for days.</p><p><em>Butcher: dragons.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dragon-meat",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "butcher"
+    }
+  }
+}

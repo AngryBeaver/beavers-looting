@@ -1,0 +1,52 @@
+{
+  "_id": "bltaf3206b94fbec",
+  "_key": "!items!bltaf3206b94fbec",
+  "name": "Aboleth Mucus",
+  "type": "loot",
+  "img": "icons/commodities/materials/slime-thick-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Water breathing, mind control.</p><p><em>Draw Essence: Aboleth (CR 10, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "aboleth-mucus",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "bltcfafb9e41f43e",
+  "_key": "!items!bltcfafb9e41f43e",
+  "name": "Burrower Mandible",
+  "type": "loot",
+  "img": "icons/commodities/bones/bone-jaw-teeth-brown.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Digging tools that bite through rock.</p><p><em>Take Trophies: Umber Hulk (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "burrower-mandible",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "bltfc3ad051806c3",
+  "_key": "!items!bltfc3ad051806c3",
+  "name": "Moonstone",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-rough-oval-white.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 700,
+  "system": {
+    "description": {
+      "value": "<p>A moonstone worth 50 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "moonstone",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

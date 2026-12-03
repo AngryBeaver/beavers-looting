@@ -1,0 +1,51 @@
+{
+  "_id": "blt90b5521f1e225",
+  "_key": "!items!blt90b5521f1e225",
+  "name": "Spotted Pelt",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-pelt-spotted-tan.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Garments for nobles.</p><p><em>Skin: lion, tiger, panther, leopard, girallon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "spotted-pelt",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 8,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

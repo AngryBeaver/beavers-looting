@@ -1,0 +1,52 @@
+{
+  "_id": "blt0f390bb7bf3be",
+  "_key": "!items!blt0f390bb7bf3be",
+  "name": "Ki-rin Horn",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-twisted-beige.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Holy magic, legendary crafting.</p><p><em>Take Trophies: Ki-Rin (CR 12, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "ki-rin-horn",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2000,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

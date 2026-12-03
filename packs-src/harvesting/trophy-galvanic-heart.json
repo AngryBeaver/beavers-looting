@@ -1,0 +1,52 @@
+{
+  "_id": "blt96e35a072fb9e",
+  "_key": "!items!blt96e35a072fb9e",
+  "name": "Galvanic Heart",
+  "type": "loot",
+  "img": "icons/commodities/biological/organ-heart-pink.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Lightning and constructs.</p><p><em>Draw Essence: Flesh Golem (CR 5).</em></p>",
+      "chat": ""
+    },
+    "identifier": "galvanic-heart",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

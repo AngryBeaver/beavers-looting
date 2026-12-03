@@ -1,0 +1,51 @@
+{
+  "_id": "blt3c34cb25deecd",
+  "_key": "!items!blt3c34cb25deecd",
+  "name": "Antlers",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-antler-brown.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Tool handles and druid foci.</p><p><em>Take Trophies: deer, elk.</em></p>",
+      "chat": ""
+    },
+    "identifier": "antlers",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

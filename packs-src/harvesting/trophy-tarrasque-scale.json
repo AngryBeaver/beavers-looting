@@ -1,0 +1,52 @@
+{
+  "_id": "bltc3f346141510c",
+  "_key": "!items!bltc3f346141510c",
+  "name": "Tarrasque Scale",
+  "type": "loot",
+  "img": "icons/commodities/bones/fossil-chitin.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Legendary armor.</p><p><em>Skin: Tarrasque (CR 30, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "tarrasque-scale",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50000,
+      "denomination": "gp"
+    },
+    "rarity": "legendary",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin",
+      "trophy": true
+    }
+  }
+}

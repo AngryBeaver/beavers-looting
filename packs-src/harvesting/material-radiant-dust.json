@@ -1,0 +1,51 @@
+{
+  "_id": "bltb62a4b169b397",
+  "_key": "!items!bltb62a4b169b397",
+  "name": "Radiant Dust",
+  "type": "loot",
+  "img": "icons/commodities/materials/bowl-powder-gold.webp",
+  "folder": "blt5ee4c1bff5ff1",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Holy water and rites of returning.</p><p><em>Draw Essence: celestials.</em></p>",
+      "chat": ""
+    },
+    "identifier": "radiant-dust",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence"
+    }
+  }
+}

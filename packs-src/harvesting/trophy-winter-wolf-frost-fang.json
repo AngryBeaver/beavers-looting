@@ -1,0 +1,52 @@
+{
+  "_id": "blt77ff066ed9984",
+  "_key": "!items!blt77ff066ed9984",
+  "name": "Winter Wolf Frost Fang",
+  "type": "loot",
+  "img": "icons/commodities/bones/fossil-tooth.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cold weapons.</p><p><em>Take Trophies: Winter Wolf (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "winter-wolf-frost-fang",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "blt7745255e541ec",
+  "_key": "!items!blt7745255e541ec",
+  "name": "Captured Wisp Light",
+  "type": "loot",
+  "img": "icons/commodities/materials/glass-orb-blue-gold.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>A light that never needs oil; a lure.</p><p><em>Draw Essence: Will-O'-Wisp (CR 2).</em></p>",
+      "chat": ""
+    },
+    "identifier": "captured-wisp-light",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 50,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

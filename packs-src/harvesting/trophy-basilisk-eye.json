@@ -1,0 +1,52 @@
+{
+  "_id": "blt354894b6358e9",
+  "_key": "!items!blt354894b6358e9",
+  "name": "Basilisk Eye",
+  "type": "loot",
+  "img": "icons/commodities/biological/eye-lizard-green.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Flesh to stone and stone salve.</p><p><em>Take Trophies: Basilisk (CR 3).</em></p>",
+      "chat": ""
+    },
+    "identifier": "basilisk-eye",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 75,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

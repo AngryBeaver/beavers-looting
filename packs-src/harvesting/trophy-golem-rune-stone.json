@@ -1,0 +1,52 @@
+{
+  "_id": "blt86aae2d78ef6e",
+  "_key": "!items!blt86aae2d78ef6e",
+  "name": "Golem Rune Stone",
+  "type": "loot",
+  "img": "icons/commodities/treasure/token-runed-circles-grey.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Slowing magic, constructs.</p><p><em>Draw Essence: Stone Golem (CR 10).</em></p>",
+      "chat": ""
+    },
+    "identifier": "golem-rune-stone",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

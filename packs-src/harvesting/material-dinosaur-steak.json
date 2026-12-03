@@ -1,0 +1,51 @@
+{
+  "_id": "blt18cb953d8fec4",
+  "_key": "!items!blt18cb953d8fec4",
+  "name": "Dinosaur Steak",
+  "type": "loot",
+  "img": "icons/consumables/meat/steak-marbled.webp",
+  "folder": "blt6c74b5d8daf77",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Feeds a whole camp.</p><p><em>Butcher: allosaurus, ankylosaurus, triceratops, tyrannosaurus, plesiosaurus, pteranodon, brontosaurus, deinonychus, dimetrodon, hadrosaurus, quetzalcoatlus, stegosaurus, velociraptor.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dinosaur-steak",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "butcher"
+    }
+  }
+}

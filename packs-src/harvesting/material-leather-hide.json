@@ -1,0 +1,51 @@
+{
+  "_id": "bltcd5f62e8a678c",
+  "_key": "!items!bltcd5f62e8a678c",
+  "name": "Leather Hide",
+  "type": "loot",
+  "img": "icons/commodities/leather/leather-scrap-brown.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Leatherwork.</p><p><em>Skin: deer, elk, goat, horse, pony, mule, camel, cow, cattle, ape, baboon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "leather-hide",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

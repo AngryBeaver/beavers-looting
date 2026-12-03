@@ -1,0 +1,52 @@
+{
+  "_id": "blt8b8960d799ddd",
+  "_key": "!items!blt8b8960d799ddd",
+  "name": "Cranium Rat Brain",
+  "type": "loot",
+  "img": "icons/commodities/biological/organ-brain-pink.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Telepathy, a little.</p><p><em>Draw Essence: Cranium Rat (CR 0).</em></p>",
+      "chat": ""
+    },
+    "identifier": "cranium-rat-brain",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

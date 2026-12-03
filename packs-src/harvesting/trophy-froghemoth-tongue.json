@@ -1,0 +1,52 @@
+{
+  "_id": "bltd5eccff772559",
+  "_key": "!items!bltd5eccff772559",
+  "name": "Froghemoth Tongue",
+  "type": "loot",
+  "img": "icons/commodities/biological/tongue-pink.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Grappling lines, a feast for a village.</p><p><em>Take Trophies: Froghemoth (CR 10).</em></p>",
+      "chat": ""
+    },
+    "identifier": "froghemoth-tongue",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

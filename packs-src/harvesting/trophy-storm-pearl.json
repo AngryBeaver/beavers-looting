@@ -1,0 +1,52 @@
+{
+  "_id": "bltde9dfdb1769f4",
+  "_key": "!items!bltde9dfdb1769f4",
+  "name": "Storm Pearl",
+  "type": "loot",
+  "img": "icons/commodities/gems/pearl-storm.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Storms, legendary crafting.</p><p><em>Draw Essence: Elder Tempest (CR 23, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "storm-pearl",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 20000,
+      "denomination": "gp"
+    },
+    "rarity": "veryRare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "bltd3cf695928157",
+  "_key": "!items!bltd3cf695928157",
+  "name": "Wolf Pelt",
+  "type": "loot",
+  "img": "icons/commodities/leather/fur-brown.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Cloaks, leatherwork.</p><p><em>Skin: wolf, worg, hyena, mastiff, death dog, jackal, yeth hound, barghest.</em></p>",
+      "chat": ""
+    },
+    "identifier": "wolf-pelt",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

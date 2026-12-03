@@ -1,0 +1,52 @@
+{
+  "_id": "blt77747b7ed577a",
+  "_key": "!items!blt77747b7ed577a",
+  "name": "Cyclops Eye",
+  "type": "loot",
+  "img": "icons/commodities/biological/eye-simple-blue.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Omens and far sight.</p><p><em>Take Trophies: Cyclops (CR 6).</em></p>",
+      "chat": ""
+    },
+    "identifier": "cyclops-eye",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

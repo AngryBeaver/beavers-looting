@@ -1,0 +1,47 @@
+{
+  "_id": "blt8eea111661c4f",
+  "_key": "!items!blt8eea111661c4f",
+  "name": "Aquamarine",
+  "type": "loot",
+  "img": "icons/commodities/gems/gem-faceted-oval-blue.webp",
+  "folder": "blt0af26149c0747",
+  "sort": 1300,
+  "system": {
+    "description": {
+      "value": "<p>A aquamarine worth 500 gp.</p>",
+      "chat": ""
+    },
+    "identifier": "aquamarine",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "gem",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

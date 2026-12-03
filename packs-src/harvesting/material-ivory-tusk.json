@@ -1,0 +1,51 @@
+{
+  "_id": "blte229091537ab8",
+  "_key": "!items!blte229091537ab8",
+  "name": "Ivory Tusk",
+  "type": "loot",
+  "img": "icons/commodities/bones/horn-simple-white.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Carvings and art.</p><p><em>Take Trophies: elephant, mammoth, boar.</em></p>",
+      "chat": ""
+    },
+    "identifier": "ivory-tusk",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

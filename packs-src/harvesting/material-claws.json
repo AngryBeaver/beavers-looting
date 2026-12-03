@@ -1,0 +1,51 @@
+{
+  "_id": "blt22baee7ae780f",
+  "_key": "!items!blt22baee7ae780f",
+  "name": "Claws",
+  "type": "loot",
+  "img": "icons/commodities/claws/claws-plain-brown.webp",
+  "folder": "blt2c5599f9ef82e",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Charms and tools.</p><p><em>Take Trophies: bear, lion, tiger, panther, girallon, leucrotta, dire wolf, saber.</em></p>",
+      "chat": ""
+    },
+    "identifier": "claws",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5,
+      "denomination": "sp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy"
+    }
+  }
+}

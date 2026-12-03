@@ -1,0 +1,52 @@
+{
+  "_id": "blta938a2cac7832",
+  "_key": "!items!blta938a2cac7832",
+  "name": "Antimagic Eye",
+  "type": "loot",
+  "img": "icons/commodities/biological/eye-blue-gold.webp",
+  "folder": "blt01cc7b95d3d97",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>The great central eye: where it looks, magic fails.</p><p><em>Take Trophies: Beholder, Death Tyrant, Beholder Zombie (CR 13, legendary).</em></p>",
+      "chat": ""
+    },
+    "identifier": "antimagic-eye",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2500,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "trophy",
+      "trophy": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "blt4825985a6c76a",
+  "_key": "!items!blt4825985a6c76a",
+  "name": "Dragon Scale (Green)",
+  "type": "loot",
+  "img": "icons/commodities/leather/scales-green.webp",
+  "folder": "bltbf9597a84d0f7",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Armor that resists poison. Wyrmlings have none to spare; the older the dragon, the more scales.</p><p><em>Skin: green dragon.</em></p>",
+      "chat": ""
+    },
+    "identifier": "dragon-scale-green",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 100,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "skin"
+    }
+  }
+}

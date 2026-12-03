@@ -1,0 +1,51 @@
+{
+  "_id": "bltc1e07d7e4007f",
+  "_key": "!items!bltc1e07d7e4007f",
+  "name": "Bog Moss",
+  "type": "loot",
+  "img": "icons/consumables/plants/fern-lady-green.webp",
+  "folder": "blt5ee4c1bff5ff1",
+  "sort": 0,
+  "system": {
+    "description": {
+      "value": "<p>Healing poultices.</p><p><em>Draw Essence: shambling mound.</em></p>",
+      "chat": ""
+    },
+    "identifier": "bog-moss",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 1,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "material",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "beavers-looting": {
+      "kind": "essence"
+    }
+  }
+}

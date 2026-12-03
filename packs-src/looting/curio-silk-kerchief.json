@@ -1,0 +1,47 @@
+{
+  "_id": "blt4c59cffb9dcd7",
+  "_key": "!items!blt4c59cffb9dcd7",
+  "name": "Silk Kerchief",
+  "type": "loot",
+  "img": "icons/commodities/cloth/cloth-patterned-pink.webp",
+  "folder": "blt67d6223d1db6f",
+  "sort": 400,
+  "system": {
+    "description": {
+      "value": "<p>Embroidered with initials that are not the owner's.</p>",
+      "chat": ""
+    },
+    "identifier": "silk-kerchief",
+    "source": {
+      "custom": "Beaver's Looting",
+      "rules": "2024",
+      "book": "",
+      "license": ""
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 2,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "type": {
+      "value": "treasure",
+      "subtype": ""
+    },
+    "properties": []
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
