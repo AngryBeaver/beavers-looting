@@ -15,7 +15,8 @@
     "release": "node build.mjs zip",
     "generate": "node tools/generate.ts",
     "report": "node tools/report.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "readme:foundry": "node tools/readme-foundry.ts"
   },
   "prettier": {
     "tabWidth": 2,

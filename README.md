@@ -23,11 +23,13 @@ Three compendiums in the folder "Beaver's Looting":
 
 | Compendium | Folder | Contents |
 |---|---|---|
-| **Looting** | Recipes | 1 recipe: Search the Body (and its AnyOf "a dead creature to search") |
+| **Looting** | Recipes | 1 recipe: Search the Body |
+| | AnyOf | 1 AnyOf: a dead creature to search (what the recipe needs) |
 | | Loot / Gems | 20 gems in five values: 10, 50, 100, 500 and 1000 gp |
 | | Loot / Curios | 10 curios: small things people carry |
 | **Loot Tables** | | 6 roll tables: a gem of each value, a curio |
-| **Harvesting** | Recipes | 5 recipes: Butcher, Skin, Take Trophies, Extract Venom, Draw Essence (and their AnyOfs) |
+| **Harvesting** | Recipes | 5 recipes: Butcher, Skin, Take Trophies, Extract Venom, Draw Essence |
+| | AnyOf | 5 AnyOfs: a dead creature to butcher, to skin … (what the recipes need) |
 | | Trinkets / Meat | 11 kinds of meat |
 | | Trinkets / Hides, Furs and Scales | 23 hides, furs, feathers and scales (10 dragon colours) |
 | | Trinkets / Bones, Horns and Teeth | 16 bones, teeth, claws, horns and tusks, the dragon heartstone |
@@ -35,7 +37,8 @@ Three compendiums in the folder "Beaver's Looting":
 | | Trinkets / Essences | 23 motes of the elements, ichor, dust and blood |
 | | Trinkets / Monster Trophies | 111 trophies of special monsters |
 
-In all: 6 recipes, 6 roll tables, 220 items (30 loot, 190 trinkets), each with a price and a rarity.
+In all: 6 recipes, 6 AnyOfs, 6 roll tables, 220 items (30 loot, 190 trinkets), each with a price and a rarity.
+The recipes use the AnyOfs from the compendium: import only the folders **Recipes**.
 
 ## Getting started
 1. Install and enable Beaver's Crafting and Beaver's Looting.

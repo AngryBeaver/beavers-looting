@@ -150,13 +150,15 @@ const cap = (s: string): string => s.replace(/(^|[\s(-])([a-z])/g, (m, a: string
 /* ---------------- looting ---------------- */
 const looting = pack("looting");
 const L_RECIPES = looting.folder("Recipes", 100);
+// what the recipes need ("a dead creature to …"): not recipes, their own folder; the recipes use them from here
+const L_ANYOF = looting.folder("AnyOf", 150);
 // the items in their own folder: Loot / Gems, Loot / Curios
 const L_LOOT = looting.folder("Loot", 200);
 const L_GEMS = looting.folder("Gems", 100, "Item", L_LOOT);
 const L_CURIOS = looting.folder("Curios", 200, "Item", L_LOOT);
 
 const lootBody = anyOf({
-  packName: "looting", name: "A dead creature to search", folder: L_RECIPES,
+  packName: "looting", name: "A dead creature to search", folder: L_ANYOF,
   macro: `return game.modules.get("${NS}")?.api?.canLoot(actor, token) ?? false;`,
   description: `<p>Any dead creature next to you that carries something and was not searched yet:</p>${list([
     "humanoids", "creatures with individual treasure (dnd5e 2024)", "kobolds, goblins, orcs and other folk",
@@ -220,6 +222,7 @@ console.log(`looting-tables: ${Object.keys(gemTables).length + 1} tables`);
 /* ---------------- harvesting ---------------- */
 const harvesting = pack("harvesting");
 const H_RECIPES = harvesting.folder("Recipes", 100);
+const H_ANYOF = harvesting.folder("AnyOf", 150);
 // the items in their own folder: Trinkets / Meat, …, Trinkets / Monster Trophies
 const H_TRINKETS = harvesting.folder("Trinkets", 200);
 const KIND_FOLDERS: Record<HarvestKind, string> = {
@@ -253,7 +256,7 @@ const WHAT: Record<HarvestKind, string> = {
 const materials = allMaterials();
 for (const [kind, harvest] of Object.entries(HARVESTS) as [HarvestKind, (typeof HARVESTS)[HarvestKind]][]) {
   const body = anyOf({
-    packName: "harvesting", name: `A dead creature to ${harvest.name.toLowerCase()}`, folder: H_RECIPES,
+    packName: "harvesting", name: `A dead creature to ${harvest.name.toLowerCase()}`, folder: H_ANYOF,
     macro: `return game.modules.get("${NS}")?.api?.canHarvest("${kind}", actor, token) ?? false;`,
     description: `<p>Any dead creature next to you that gives something to ${harvest.name.toLowerCase()} and was not yet.</p>`,
   });
