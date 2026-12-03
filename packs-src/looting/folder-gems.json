@@ -3,9 +3,9 @@
   "_key": "!folders!blt0af26149c0747",
   "name": "Gems",
   "type": "Item",
-  "folder": null,
+  "folder": "blt0587df1fa2866",
   "sorting": "a",
-  "sort": 200,
+  "sort": 100,
   "color": null,
   "description": "",
   "flags": {}

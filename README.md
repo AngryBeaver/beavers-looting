@@ -18,6 +18,25 @@ silk; a fire elemental a fire mote; a bandit coins. Each body can be searched on
 Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (4.20.0 or newer): every action is a
 recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
 
+## Contents
+Three compendiums in the folder "Beaver's Looting":
+
+| Compendium | Folder | Contents |
+|---|---|---|
+| **Looting** | Recipes | 1 recipe: Search the Body (and its AnyOf "a dead creature to search") |
+| | Loot / Gems | 20 gems in five values: 10, 50, 100, 500 and 1000 gp |
+| | Loot / Curios | 10 curios: small things people carry |
+| **Loot Tables** | | 6 roll tables: a gem of each value, a curio |
+| **Harvesting** | Recipes | 5 recipes: Butcher, Skin, Take Trophies, Extract Venom, Draw Essence (and their AnyOfs) |
+| | Trinkets / Meat | 11 kinds of meat |
+| | Trinkets / Hides, Furs and Scales | 23 hides, furs, feathers and scales (10 dragon colours) |
+| | Trinkets / Bones, Horns and Teeth | 16 bones, teeth, claws, horns and tusks, the dragon heartstone |
+| | Trinkets / Venoms, Glands and Silk | 6 venoms, glands, silk and ink |
+| | Trinkets / Essences | 23 motes of the elements, ichor, dust and blood |
+| | Trinkets / Monster Trophies | 111 trophies of special monsters |
+
+In all: 6 recipes, 6 roll tables, 220 items (30 loot, 190 trinkets), each with a price and a rarity.
+
 ## Getting started
 1. Install and enable Beaver's Crafting and Beaver's Looting.
 2. Import the recipes into your world: open the compendiums **Looting** and **Harvesting** (folder "Beaver's
@@ -92,7 +111,7 @@ antenna, a troll's regrowing hand, a unicorn's horn, a vampire's fang, a beetle'
 
 ![compendium-trophies.png](media/compendium-trophies.png) ![compendium-harvesting.png](media/compendium-harvesting.png)
 
-All 190 materials are in the compendium **Harvesting**, sorted by what gives them. Each has a price and a rarity,
+All 190 trinkets are in the compendium **Harvesting**, folder **Trinkets**, sorted by what gives them. Each has a price and a rarity,
 says what it is good for and which creatures give it: ingredients for your own recipes. The value of a trophy
 follows the challenge rating of its monster, doubled for legendary ones; the rarity follows the value.
 
@@ -120,10 +139,11 @@ game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 ## Development
 ```bash
 pnpm install
-pnpm generate     # writes packs-src from the rules in src/data.js
+pnpm typecheck    # TypeScript check (src and tools)
+pnpm generate     # writes packs-src from the rules in src/data.ts (Node runs the .ts tools directly)
 pnpm build        # into dist
 pnpm devbuild     # into the Foundry modules folder set as "devDir" in package.json
-node tools/report.mjs [more-monsters.json] [--all]   # what every SRD monster gives
+node tools/report.ts [more-monsters.json] [--all]   # what every SRD monster gives
 ```
 
 ## License

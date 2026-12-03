@@ -1,12 +1,83 @@
-// The rules of Beaver's Looting: what a dead creature gives. Used by the generator (tools/generate.mjs, writes the
-// items of the compendiums) and at runtime (src/main.js, decides what a body gives).
+// The rules of Beaver's Looting: what a dead creature gives. Used by the generator (tools/generate.ts, writes the
+// items of the compendiums) and at runtime (src/main.ts, decides what a body gives).
 // Our own numbers, items and words; nothing is copied from a book.
+// Plain TypeScript (types only, no enums): Node runs it directly for the tools.
 //
 // A creature is matched by its name (actor or token, case-insensitive, whole words), its type (dnd5e
 // system.details.type.value), its size and its challenge rating.
 
+/** the harvests; "loot" is searching the body */
+export type HarvestKind = "butcher" | "skin" | "trophy" | "venom" | "essence";
+export type Kind = HarvestKind | "loot";
+
+export interface Harvest {
+  name: string;
+  img: string;
+  /** what the DC depends on */
+  check: "size" | "cr" | "venom";
+  /** dnd5e skill abbreviations */
+  skills: string[];
+  /** the Poisoner's Kit is an alternative */
+  tool?: boolean;
+}
+
+/** a challenge rating band: coins, gem and curio chances, DC */
+export interface Band {
+  max: number;
+  dc: number;
+  coins: { formula: string; currency: string };
+  gem: { chance: number; table: number };
+  curio: number;
+}
+
+/** which creatures fit: any of the names (whole words) or types, none of "not" */
+export interface Match {
+  names?: string[];
+  types?: string[];
+  not?: string[];
+}
+
+export interface Material {
+  name: string;
+  /** below icons/, or a full path */
+  img: string;
+  /** gp */
+  value: number;
+  kind: HarvestKind;
+  /** of all materials of a slot only the first that fits is given */
+  slot?: string;
+  /** number, "size" (meat), "cr" (1 + CR/5) or "dragon" (by age) */
+  qty?: number | "size" | "cr" | "dragon";
+  /** 0..1, or "heartstone" (by the dragon's age) */
+  chance?: number | "heartstone";
+  match: Match;
+  use: string;
+  // trophies of one monster
+  cr?: number;
+  legendary?: boolean;
+  trophy?: boolean;
+}
+
+/** [name, icon, kind, monsters (names), CR, legendary, use] */
+export type TrophyRow = [string, string, HarvestKind, string[], number, boolean, string];
+
+export interface DragonAge {
+  word: string;
+  scales: { chance: number; formula: string } | null;
+  heartstone: number;
+}
+
+/** what the rules know of a body: lower case names ("|" separated), type, size, challenge rating, treasure */
+export interface Info {
+  names: string;
+  type: string;
+  size: string;
+  cr: number;
+  treasure: string[];
+}
+
 /** the harvesting recipes, each can be done once per body; skill: abbreviations of dnd5e */
-export const HARVESTS = {
+export const HARVESTS: Record<HarvestKind, Harvest> = {
   butcher: { name: "Butcher", img: "icons/tools/hand/cleaver.webp", check: "size", skills: ["sur"] },
   skin: { name: "Skin", img: "icons/tools/hand/knife-paring.webp", check: "size", skills: ["sur"] },
   trophy: { name: "Take Trophies", img: "icons/commodities/bones/skull-hollow-white.webp", check: "cr", skills: ["sur", "med"] },
@@ -18,18 +89,18 @@ export const HARVESTS = {
 export const LOOT = { name: "Search the Body", img: "icons/containers/bags/pouch-simple-leather-tan.webp" };
 
 /** challenge rating bands, the same for coins, gems and the DCs */
-export const BANDS = [
+export const BANDS: Band[] = [
   { max: 4, dc: 10, coins: { formula: "2d8", currency: "gp" }, gem: { chance: 0.15, table: 10 }, curio: 0.3 },
   { max: 10, dc: 13, coins: { formula: "3d6*10", currency: "gp" }, gem: { chance: 0.25, table: 50 }, curio: 0.3 },
   { max: 16, dc: 16, coins: { formula: "3d6*10", currency: "pp" }, gem: { chance: 0.35, table: 100 }, curio: 0.2 },
   { max: Infinity, dc: 19, coins: { formula: "3d6*100", currency: "pp" }, gem: { chance: 0.5, table: 500 }, curio: 0.1 },
 ];
-export const bandOf = (cr) => BANDS.find((b) => (Number(cr) || 0) <= b.max);
+export const bandOf = (cr: number): Band => BANDS.find((b) => (Number(cr) || 0) <= b.max) ?? BANDS[BANDS.length - 1];
 
 /** DC of the checks that depend on the size (butcher, skin) */
-export const SIZE_DC = { tiny: 8, sm: 10, med: 10, lg: 12, huge: 14, grg: 16 };
+export const SIZE_DC: Record<string, number> = { tiny: 8, sm: 10, med: 10, lg: 12, huge: 14, grg: 16 };
 /** how many portions of meat, by size */
-export const SIZE_QTY = { tiny: 1, sm: 1, med: 2, lg: 4, huge: 8, grg: 16 };
+export const SIZE_QTY: Record<string, number> = { tiny: 1, sm: 1, med: 2, lg: 4, huge: 8, grg: 16 };
 
 /** who can be searched: humanoids and creatures with individual treasure (dnd5e 2024; "any" means a hoard) */
 export const LOOT_TYPES = ["humanoid"];
@@ -46,7 +117,8 @@ export const NO_LOOT_TYPES = ["dragon", "beast", "plant", "construct", "ooze", "
 /*  Loot: gems and curios (pack "Loot")                               */
 /* ---------------------------------------------------------------- */
 
-export const GEMS = {
+/** value in gp → [name, icon] */
+export const GEMS: Record<number, [string, string][]> = {
   10: [
     ["Agate", "icons/commodities/gems/gem-rough-oval-orange.webp"],
     ["Hematite", "icons/commodities/gems/gem-rough-cushion-red-white.webp"],
@@ -80,10 +152,10 @@ export const GEMS = {
 };
 
 /** names of the roll tables (pack "Loot Tables"): looked up by name, never translated */
-export const TABLE_NAMES = { gems: (value) => `Gems (${value} gp)`, curios: "Curios" };
+export const TABLE_NAMES = { gems: (value: number | string) => `Gems (${value} gp)`, curios: "Curios" };
 
 /** small things people carry: [name, img, value gp, description] */
-export const CURIOS = [
+export const CURIOS: [string, string, number, string][] = [
   ["Gold Tooth", "icons/commodities/bones/tooth-molar-yellow.webp", 5, "Pulled, not given."],
   ["Silver Ring", "icons/equipment/finger/ring-band-engraved-silver.webp", 10, "A plain band with a worn inscription."],
   ["Copper Locket", "icons/equipment/neck/pendant-bronze-gem-blue.webp", 5, "It holds a faded portrait of someone."],
@@ -114,7 +186,7 @@ const BUGS = ["spider", "scorpion", "centipede", "wasp", "fly", "insect", "beetl
 const INCORPOREAL = ["ghost", "specter", "wraith", "shadow", "will-o'-wisp", "allip", "banshee", "poltergeist",
   "vampiric mist", "eidolon"];
 
-export const MATERIALS = [
+export const MATERIALS: Material[] = [
   // ---- butcher: meat, one per body
   { name: "Dragon Meat", img: "consumables/meat/steak-glowing-fatty-white", value: 10, kind: "butcher", slot: "meat", qty: "size",
     match: { types: ["dragon"], not: ["kobold"] }, use: "A feast that warms for days." },
@@ -181,7 +253,7 @@ export const MATERIALS = [
     ["Copper", "commodities/metal/plating-metal-copper", "acid"],
     ["Gold", "commodities/metal/plate-round-steel-gold", "fire"],
     ["Silver", "commodities/metal/plate-steel", "cold"],
-  ].map(([color, img, damage]) => ({
+  ].map(([color, img, damage]): Material => ({
     name: `Dragon Scale (${color})`, img, value: 100, kind: "skin", slot: "scale", qty: "dragon",
     match: { names: [`${color.toLowerCase()} dragon`] },
     use: `Armor that resists ${damage}. Wyrmlings have none to spare; the older the dragon, the more scales.`,
@@ -293,7 +365,7 @@ export const MATERIALS = [
 /*  Trophies of one monster: [name, icon, kind, monsters, CR, legendary, use]
 /*  monsters: names that fit (whole words). The value follows the CR (see trophyValue).
 /* ---------------------------------------------------------------- */
-export const TROPHIES = [
+export const TROPHIES: TrophyRow[] = [
   // SRD 5.2
   ["Aboleth Mucus", "commodities/materials/slime-thick-blue", "essence", ["aboleth"], 10, true, "Water breathing, mind control."],
   ["Nothic's Weeping Eye", "commodities/biological/eye-purple", "trophy", ["nothic"], 2, false, "Arcane sight and divination."],
@@ -417,12 +489,12 @@ export const TROPHIES = [
 const CR_VALUE = [[0, 5], [0.125, 5], [0.25, 10], [0.5, 15], [1, 25], [2, 50], [3, 75], [4, 100], [5, 150], [6, 200],
   [7, 250], [8, 300], [9, 400], [10, 500], [11, 750], [12, 1000], [13, 1250], [14, 1500], [15, 2000], [16, 2500],
   [17, 3000], [18, 4000], [19, 5000], [20, 6000], [21, 7500], [22, 9000], [23, 10000], [24, 12500], [30, 25000]];
-export function trophyValue(cr, legendary) {
+export function trophyValue(cr: number, legendary: boolean): number {
   const value = [...CR_VALUE].reverse().find(([c]) => cr >= c)?.[1] ?? 5;
   return legendary ? value * 2 : value;
 }
 /** rarity of an item by its value (dnd5e rarity keys): everything has one, the cheap ones are common */
-export function rarityOf(value) {
+export function rarityOf(value: number): string {
   if (value < 100) return "common";
   if (value < 500) return "uncommon";
   if (value < 5000) return "rare";
@@ -431,15 +503,15 @@ export function rarityOf(value) {
 }
 
 /** all harvest materials, trophies included, with their final value and full icon path */
-export function allMaterials() {
-  const trophies = TROPHIES.map(([name, img, kind, names, cr, legendary, use]) => ({
+export function allMaterials(): Material[] {
+  const trophies = TROPHIES.map(([name, img, kind, names, cr, legendary, use]): Material => ({
     name, img, kind, value: trophyValue(cr, legendary), cr, legendary, trophy: true, match: { names }, use,
   }));
   return [...MATERIALS, ...trophies].map((m) => ({ ...m, img: m.img.startsWith("icons/") ? m.img : `icons/${m.img}.webp` }));
 }
 
 /** dragon age from the name: how many scales, and the chance of a heartstone */
-export const DRAGON_AGE = [
+export const DRAGON_AGE: DragonAge[] = [
   { word: "wyrmling", scales: null, heartstone: 0 },
   { word: "young", scales: { chance: 0.5, formula: "1d4" }, heartstone: 0 },
   { word: "adult", scales: { chance: 0.75, formula: "2d6" }, heartstone: 0.25 },
