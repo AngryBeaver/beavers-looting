@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2
+### The Poisoner's Kit only when you carry one
+- Extract Venom offers the Poisoner's Kit as a check only when your character carries one. Without a kit there is no
+  choice to make: the check is Nature.
+- Before, the kit was offered to everyone and showed "tool not found": it was the 2024 kit, while the tool list of
+  Beaver's System Adaptation dnd5e has the 2014 kits. The check now uses the Poisoner's Kit of that list, and a 2014 or
+  2024 kit in the inventory both count.
+- A kit renamed on your character is offered, but its check fails: the roll looks for the kit by its name.
+- **Import the recipes again** (folders **Recipes** of the compendiums Looting and Harvesting): the recipes already in
+  your world don't know who crafts and offer Nature only.
+
 ## 1.0.1
 ### No recommended modules
 - The module no longer recommends installing another module. That recommendation is gone from the README and the

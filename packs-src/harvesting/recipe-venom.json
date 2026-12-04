@@ -67,7 +67,7 @@
         },
         "input": {},
         "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"venom\", component, recipeData, preview);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
+        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"venom\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Venom, glands, silk or ink: one dose.</li>\n<li>One try per body: Nature or the Poisoner's Kit, DC by challenge rating + 2. Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
         "activation": [

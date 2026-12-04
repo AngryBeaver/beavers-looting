@@ -67,7 +67,7 @@
         },
         "input": {},
         "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"trophy\", component, recipeData, preview);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
+        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"trophy\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Bones, teeth, claws, horns, tusks, and the trophies of special monsters.</li>\n<li>One try per body: Survival or Medicine, DC by challenge rating (CR 0–4: 10, CR 5–10: 13, CR 11–16: 16, CR 17+: 19). Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
         "activation": [

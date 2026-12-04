@@ -67,7 +67,7 @@
         },
         "input": {},
         "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"butcher\", component, recipeData, preview);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
+        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"butcher\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Meat: one kind per body, more portions the larger it is.</li>\n<li>One try per body: Survival, DC by size (Tiny 8, Small 10, Medium 10, Large 12, Huge 14, Gargantuan 16). Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
         "activation": [

@@ -16,7 +16,6 @@ const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
 /** flag on the body's token: { loot: "<name of who did it>", butcher: … } */
 const DONE_FLAG = "done";
-const POISONERS_KIT = "Compendium.dnd5e.equipment24.Item.phbtulPoisonersK";
 const PACKS = { loot: `${MODULE}.looting`, tables: `${MODULE}.looting-tables`, harvest: `${MODULE}.harvesting` };
 
 // Foundry's documents (actors, tokens) of the versions this module runs on (13, 14) are newer than the types:
@@ -155,8 +154,21 @@ async function bodyOf(component: ComponentData): Promise<Body | undefined> {
   return actor ? { actor, token: tokenOf(actor) } : undefined;
 }
 
-/** the check of a harvest: its skills (and the Poisoner's Kit), its DC by size or challenge rating */
-function checkFor(kind: HarvestKind, info: Info) {
+/**
+ * The Poisoner's Kit as a choice of the check: the kit of bsa-dnd5e's tool list (settings, 2014 or 2024 items), and
+ * only when the crafter carries one, otherwise the choice can't be rolled.
+ */
+function poisonersKitOf(crafter: any): string | undefined {
+  const choices: Record<string, { text: string }> = (beaversSystemInterface as any).testClasses?.ToolTest?._choices ?? {};
+  const [uuid, kit] = Object.entries(choices).find(([, c]) => normalize(c.text).startsWith("poisoner")) ?? [];
+  if (!uuid || !kit || !crafter?.items) return undefined;
+  const carries = crafter.items.some((item: any) => item.type === "tool"
+    && (item.system?.type?.baseItem === "pois" || normalize(item.name) === normalize(kit.text)));
+  return carries ? uuid : undefined;
+}
+
+/** the check of a harvest: its skills (and the Poisoner's Kit when the crafter has it), its DC by size or challenge rating */
+function checkFor(kind: HarvestKind, info: Info, crafter: any) {
   const harvest = HARVESTS[kind];
   const band = bandOf(info.cr);
   const dc = harvest.check === "size" ? SIZE_DC[info.size] ?? 10 : harvest.check === "venom" ? band.dc + 2 : band.dc;
@@ -167,7 +179,8 @@ function checkFor(kind: HarvestKind, info: Info) {
       : ["plant", "ooze", "beast"].includes(info.type) ? ["nat"] : ["arc"];
   }
   const ors: SerializedCheck[] = skills.map((skill) => ({ type: "SkillTest", data: { dc, skill } }));
-  if (harvest.tool) ors.push({ type: "ToolTest", data: { dc, tool: POISONERS_KIT } });
+  const kit = harvest.tool ? poisonersKitOf(crafter) : undefined;
+  if (kit) ors.push({ type: "ToolTest", data: { dc, tool: kit } });
   return {
     fails: 1, consume: true, failsInARow: false,
     ands: { 1: { hits: 1, ors: Object.fromEntries(ors.map((o, i) => [String(i + 1), o])) } },
@@ -197,7 +210,7 @@ function startedMacro(kind: Kind, chosen: Chosen): string {
  * preview (crafting window): what it gives for sure, no dice; when it starts: rolled, and the macro of the crafting
  * becomes startedMacro.
  */
-async function prepare(kind: Kind, component: ComponentData, recipeData: any, preview: boolean): Promise<void> {
+async function prepare(kind: Kind, component: ComponentData, recipeData: any, preview: boolean, crafter?: any): Promise<void> {
   const body = await bodyOf(component);
   if (!body) return;
   const info = describe(body.actor, body.token);
@@ -215,7 +228,7 @@ async function prepare(kind: Kind, component: ComponentData, recipeData: any, pr
       const quantity = await quantityOf(material, info, preview);
       if (quantity > 0) results.push(await resultOf(PACKS.harvest, material.name, quantity));
     }
-    recipeData.beaversTests = checkFor(kind, info);
+    recipeData.beaversTests = checkFor(kind, info, crafter);
   }
   setResults(recipeData, results);
   if (!preview && chosen.body) recipeData.macro = startedMacro(kind, chosen);

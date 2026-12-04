@@ -67,7 +67,7 @@
         },
         "input": {},
         "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", component, recipeData, preview);\n  }\n  // when it starts, the module replaces this macro with one that marks the body and brings the coins\n}",
+        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body and brings the coins\n}",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating: 0–4: 2d8 gp, 5–10: 3d6*10 gp, 11–16: 3d6*10 pp, 17+: 3d6*100 pp.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
         "activation": [

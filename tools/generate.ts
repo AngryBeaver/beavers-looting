@@ -117,7 +117,7 @@ function recipe({ packName, name, img, folder, kind, body, tests, instruction }:
   const macro = `{
   // ${NS}: what the body gives, and the check, are decided when it is chosen
   async requiredChosen(component, preview) {
-    await ${api}.prepare("${kind}", component, recipeData, preview);
+    await ${api}.prepare("${kind}", component, recipeData, preview, actor);
   }
   // when it starts, the module replaces this macro with one that marks the body${kind === "loot" ? " and brings the coins" : ""}
 }`;

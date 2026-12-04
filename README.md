@@ -94,7 +94,7 @@ merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its
 | Butcher | meat, one kind per body; more portions the larger the creature | Survival, DC by size (Tiny 8 … Gargantuan 16) |
 | Skin | a hide, fur, feathers or chitin; dragons give scales | Survival, DC by size |
 | Take Trophies | bones, fangs, claws, horns, tusks, and the trophies of special monsters | Survival or Medicine, DC by challenge rating (10, 13, 16, 19) |
-| Extract Venom | venom, glands, silk, ink: one dose | Nature or the Poisoner's Kit, DC by challenge rating + 2 |
+| Extract Venom | venom, glands, silk, ink: one dose | Nature, or the Poisoner's Kit when you carry one, DC by challenge rating + 2 |
 | Draw Essence | motes of the elements, ichor, dust, dragon blood; more the higher the challenge rating | Arcana; fiends, celestials and undead Religion; plants, oozes and beasts Nature |
 
 Fail the check and that part of the body is ruined: it can't be tried again.
