@@ -432,8 +432,8 @@ export const TROPHIES: TrophyRow[] = [
   ["Lycanthrope Pelt", "commodities/leather/fur-pelt-off-white", "skin", ["werewolf", "werebear", "wereboar", "wererat", "weretiger"], 3, false, "Shapechanging, silver rites."],
   ["Sphinx Riddle Plume", "commodities/materials/feather-stained-glass-blue", "skin", ["sphinx", "androsphinx", "gynosphinx"], 11, true, "Legend lore and divination."],
   ["Angel Tear", "commodities/materials/liquid-droplet-blue", "essence", ["deva", "planetar", "solar"], 10, false, "Resurrection, holy water."],
-  // Volo's Guide to Monsters, Mordenkainen's Tome of Foes: when your world has these monsters (e.g. imported with
-  // Beaver's Beyond Parser), the trophies fit by name
+  // Volo's Guide to Monsters, Mordenkainen's Tome of Foes: when your world has these monsters, the trophies
+  // fit by name
   ["Cave Fisher Filament", "commodities/cloth/thread-spindle-white", "venom", ["cave fisher"], 3, false, "A sticky line as strong as rope."],
   ["Froghemoth Tongue", "commodities/biological/tongue-pink", "trophy", ["froghemoth"], 10, false, "Grappling lines, a feast for a village."],
   ["Catoblepas Eye", "commodities/biological/eye-brown-red", "trophy", ["catoblepas"], 5, false, "Necrotic rays."],

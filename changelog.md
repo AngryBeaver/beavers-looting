@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+### No recommended modules
+- The module no longer recommends installing another module. That recommendation is gone from the README and the
+  module manifest.
+- Nothing else changed: trophies still fit monsters by name, wherever the monsters in your world come from.
+
 ## 1.0.0
 ### Search and harvest dead creatures
 The first version. Right-click a dead creature next to your token and choose what to do: search the body, butcher,

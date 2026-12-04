@@ -116,14 +116,6 @@
           "minimum": "4.20.0"
         }
       }
-    ],
-    "recommends": [
-      {
-        "id": "beavers-beyond-parser",
-        "type": "module",
-        "manifest": "https://github.com/AngryBeaver/beavers-beyond-parser/releases/latest/download/module.json",
-        "reason": "Imports the monsters of the D&D Beyond books you own (Volo's, Mordenkainen's, …): their trophies fit by name"
-      }
     ]
   },
   "compatibility": {

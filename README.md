@@ -108,8 +108,7 @@ time, an ancient 3d6 + 3 always. Adult and ancient dragons may carry a **Dragon 
 antenna, a troll's regrowing hand, a unicorn's horn, a vampire's fang, a beetle's glow gland, a tarrasque's scale …
 - From the dnd5e SRD.
 - From the Monster Manual (2014), Volo's Guide to Monsters and Mordenkainen's Tome of Foes: when your world has those
-  monsters (e.g. imported with [Beaver's Beyond Parser](https://github.com/AngryBeaver/beavers-beyond-parser) from the
-  books you own on D&D Beyond), their trophies fit by name: the antimagic eye of a beholder, the shimmering hide of a
+  monsters, their trophies fit by name: the antimagic eye of a beholder, the shimmering hide of a
   displacer beast, a froghemoth's tongue, a redcap's cap, a flail snail's shell …
 
 ![compendium-trophies.png](media/compendium-trophies.png) ![compendium-harvesting.png](media/compendium-harvesting.png)
