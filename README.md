@@ -15,7 +15,7 @@ silk; a fire elemental a fire mote; a bandit coins. Each body can be searched on
 
 ![token-menu.png](media/token-menu.png)
 
-Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (4.20.0 or newer): every action is a
+Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.2 or newer): every action is a
 recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
 
 ## Contents
@@ -38,13 +38,15 @@ Three compendiums in the folder "Beaver's Looting":
 | | Trinkets / Monster Trophies | 111 trophies of special monsters |
 
 In all: 6 recipes, 6 AnyOfs, 6 roll tables, 220 items (30 loot, 190 trinkets), each with a price and a rarity.
-The recipes use the AnyOfs from the compendium: import only the folders **Recipes**.
+The recipes are used from the compendiums, nothing to import.
 
 ## Getting started
 1. Install and enable Beaver's Crafting and Beaver's Looting.
-2. Import the recipes into your world: open the compendiums **Looting** and **Harvesting** (folder "Beaver's
-   Looting"), right-click their folder **Recipes** and import it. The crafting only uses recipes of the world.
-3. Let your players see the imported recipes: permission **Limited** or **Observer** for players.
+2. Players can use the recipes when they may see the compendiums **Looting** and **Harvesting** (folder "Beaver's
+   Looting"; their ownership, set in the Compendium sidebar). Nothing to import.
+3. Upgrading from Beaver's Looting 1.x: **delete the recipes you imported into the world before** (Search the Body,
+   Butcher, Skin, Take Trophies, Extract Venom, Draw Essence). A world recipe with the same name replaces the
+   compendium's, also for players who can't see it: the old version would stay.
 4. A creature is dead when its hit points are 0 (or it has the status Dead). Stand next to it, right-click it and
    pick what to do. Who does it: your selected token, otherwise your character.
 
@@ -58,10 +60,8 @@ The crafting window opens with the recipe and the body filled in. It shows what 
 
 ![search-window.png](media/search-window.png)
 
-**When the loot arrives** depends on Beaver's Crafting's setting *Time to craft*:
-- **by interaction** (default): the action goes into the Crafting tab of your character; click its progress to roll
-  the check, then everything arrives, the coins too.
-- **instantly**: the check is rolled and everything arrives at once.
+**When the loot arrives**: at once. The check is rolled and everything arrives, the coins too, whatever Beaver's
+Crafting's setting *Time to craft* is.
 
 The body is marked the moment you start: it can't be searched (or harvested that way) again, by no one.
 

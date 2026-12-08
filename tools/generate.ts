@@ -108,30 +108,46 @@ function anyOf({ packName, name, folder, macro, description }: {
   };
 }
 
-/** a recipe started from a token: Required is the body, the macro asks this module for the rest */
-function recipe({ packName, name, img, folder, kind, body, tests, instruction }: {
-  packName: string; name: string; img: string; folder: string; kind: Kind; body: AnyOfDef; tests?: object; instruction: string;
+/** a recipe started from a token (crafting 5.0 shape): Required is the body, the code asks this module for the rest */
+function recipe({ packName, name, img, folder, kind, body, checks, instruction }: {
+  packName: string; name: string; img: string; folder: string; kind: Kind; body: AnyOfDef; checks?: object; instruction: string;
 }): Doc {
   const _id = id(`${packName}-recipe-${name}`);
   const api = `game.modules.get("${NS}").api`;
-  const macro = `{
-  // ${NS}: what the body gives, and the check, are decided when it is chosen
-  async requiredChosen(component, preview) {
-    await ${api}.prepare("${kind}", component, recipeData, preview, actor);
-  }
-  // when it starts, the module replaces this macro with one that marks the body${kind === "loot" ? " and brings the coins" : ""}
+  const code = `{
+  // ${NS}: what the body gives${kind === "loot" ? " is" : " and the check are"} decided when it is chosen
+  async chosen(ingredient, section, preview) {
+    if (section === "requires") await ${api}.prepare("${kind}", ctx, ingredient, preview);
+  },
+  // the body is marked: one try
+  async start() {
+    await ${api}.begin("${kind}", ctx);
+  }${kind === "loot" ? `,
+  // the coins
+  async finish(success) {
+    await ${api}.finish("${kind}", ctx, success);
+  }` : ""}
 }`;
   const data: Record<string, unknown> = {
-    required: { 1: { body: body.component } },
-    input: {},
-    output: {},
-    macro,
+    // name and image: the item's
+    version: 5,
+    kind: "recipe",
     // the crafting folder: these recipes are started from a token, not from the crafting window
     folder: "Loot",
     instruction,
     activation: ["tokenContext"],
+    // a search or a harvest simply happens, whatever the world setting "Time to craft" is
+    time: "instantly",
+    requires: [{ id: "1", options: [{
+      kind: "anyOf", ref: body.component.uuid, qty: 1, name: body.component.name, img: body.component.img,
+      data: { component: body.component },
+    }] }],
+    costs: [],
+    results: [],
+    consumeOnFail: true,
+    code,
   };
-  if (tests) data.beaversTests = tests;
+  if (checks) data.checks = checks;
   return {
     _id, _key: `!items!${_id}`, name, type: "loot", img, folder, sort: 0,
     system: {
@@ -263,11 +279,8 @@ for (const [kind, harvest] of Object.entries(HARVESTS) as [HarvestKind, (typeof 
   harvesting.write(`anyof-${kind}.json`, body.doc);
   harvesting.write(`recipe-${kind}.json`, recipe({
     packName: "harvesting", name: harvest.name, img: harvest.img, folder: H_RECIPES, kind, body,
-    // a placeholder: the real check is set for the body when the crafting starts
-    tests: {
-      fails: 1, consume: true, failsInARow: false,
-      ands: { 1: { hits: 1, ors: { 1: { type: "SkillTest", data: { dc: 10, skill: harvest.skills[0] } } } } },
-    },
+    // a placeholder: the real check is set for the body when it is chosen
+    checks: { steps: [{ hits: 1, options: [{ type: "SkillTest", data: { dc: 10, skill: harvest.skills[0] } }] }], fails: 1, failsInARow: false },
     instruction: `<p>Right-click a dead creature next to you.</p>${list([
       WHAT[kind],
       `One try per body: ${CHECK_TEXT[kind]} Fail and it is ruined.`,

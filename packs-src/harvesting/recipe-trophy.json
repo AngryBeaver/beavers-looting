@@ -47,50 +47,65 @@
     "beavers-crafting": {
       "subtype": "Recipe",
       "recipe": {
-        "required": {
-          "1": {
-            "body": {
-              "id": "blt98943351c3647",
-              "uuid": "Compendium.beavers-looting.harvesting.Item.blt98943351c3647",
-              "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
-              "name": "A dead creature to take trophies",
-              "type": "AnyOf",
-              "quantity": 1,
-              "itemType": "loot",
-              "flags": {
-                "beavers-crafting": {
-                  "anyOfTarget": "actors"
-                }
-              }
-            }
-          }
-        },
-        "input": {},
-        "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"trophy\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body\n}",
+        "version": 5,
+        "kind": "recipe",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you.</p><ul>\n<li>Bones, teeth, claws, horns, tusks, and the trophies of special monsters.</li>\n<li>One try per body: Survival or Medicine, DC by challenge rating (CR 0–4: 10, CR 5–10: 13, CR 11–16: 16, CR 17+: 19). Fail and it is ruined.</li>\n<li>What it gives is shown when the body is chosen; chances (scales, heartstones) are rolled when you start.</li>\n</ul>",
         "activation": [
           "tokenContext"
         ],
-        "beaversTests": {
-          "fails": 1,
-          "consume": true,
-          "failsInARow": false,
-          "ands": {
-            "1": {
+        "time": "instantly",
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "anyOf",
+                "ref": "Compendium.beavers-looting.harvesting.Item.blt98943351c3647",
+                "qty": 1,
+                "name": "A dead creature to take trophies",
+                "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+                "data": {
+                  "component": {
+                    "id": "blt98943351c3647",
+                    "uuid": "Compendium.beavers-looting.harvesting.Item.blt98943351c3647",
+                    "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+                    "name": "A dead creature to take trophies",
+                    "type": "AnyOf",
+                    "quantity": 1,
+                    "itemType": "loot",
+                    "flags": {
+                      "beavers-crafting": {
+                        "anyOfTarget": "actors"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [],
+        "results": [],
+        "consumeOnFail": true,
+        "code": "{\n  // beavers-looting: what the body gives and the check are decided when it is chosen\n  async chosen(ingredient, section, preview) {\n    if (section === \"requires\") await game.modules.get(\"beavers-looting\").api.prepare(\"trophy\", ctx, ingredient, preview);\n  },\n  // the body is marked: one try\n  async start() {\n    await game.modules.get(\"beavers-looting\").api.begin(\"trophy\", ctx);\n  }\n}",
+        "checks": {
+          "steps": [
+            {
               "hits": 1,
-              "ors": {
-                "1": {
+              "options": [
+                {
                   "type": "SkillTest",
                   "data": {
                     "dc": 10,
                     "skill": "sur"
                   }
                 }
-              }
+              ]
             }
-          }
+          ],
+          "fails": 1,
+          "failsInARow": false
         }
       }
     }

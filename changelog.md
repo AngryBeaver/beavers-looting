@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.0.0
+### On Beaver's Crafting 5.0
+- Needs Beaver's Crafting 5.1.2 or newer: the recipes are used from the compendiums, nothing to import.
+- The recipes are stored in the shape of Beaver's Crafting 5.0 and their code uses its API (`ctx`). The setting
+  "Code on the 4.x API" of Beaver's Crafting no longer lists them.
+- What was decided when the body was chosen (the coins) is kept with the crafting; the recipe code is no longer
+  rewritten when a search starts.
+
+### Upgrading
+- **Delete the recipes you imported before** (Search the Body, Butcher, Skin, Take Trophies, Extract Venom, Draw
+  Essence in your world). They are the old version, and a world recipe with the same name replaces the
+  compendium's, also for players who can't see it.
+- After an update the Gamemaster is told when the world has older copies of the compendium recipes
+  and can delete them with one click; asked at every login until "Delete them" or "Keep them" is chosen.
+
+### The loot arrives at once
+- Searching and harvesting happen instantly: the check is rolled and everything arrives at once, whatever the
+  setting *Time to craft* is. Nothing waits in the Crafting tab any more.
+- A search started with 1.x that still waits in the Crafting tab can be finished: the coins come.
+
 ## 1.0.2
 ### The Poisoner's Kit only when you carry one
 - Extract Venom offers the Poisoner's Kit as a check only when your character carries one. Without a kit there is no

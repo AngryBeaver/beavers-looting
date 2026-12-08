@@ -1,16 +1,17 @@
 // Beaver's Looting (dnd5e): search dead creatures and harvest them, with recipes of Beaver's Crafting.
 // The recipes of the compendiums are started from a token (right-click a dead creature). They are thin: their AnyOf
-// asks this module whether a body fits, their macro asks it what the body gives (src/data.ts, src/rules.ts).
+// asks this module whether a body fits, their code (crafting 5.0 ctx) asks it what the body gives (src/data.ts, src/rules.ts).
 // - each kind (search, butcher, skin, …) can be done once per body: a flag on the body's token (not its actor: on an
 //   unlinked token that would reset the token's changes, e.g. its hit points, Foundry 14); players can't change the
 //   GM's tokens, so the GM's client sets it (socket)
 // - search: coins (rolled by challenge rating) come with the other results, gems and curios are rolled from tables
 // - harvest: the skill check and the results are set when the crafting starts
-// The AnyOfs and recipe macros of the compendiums call game.modules.get("beavers-looting").api.
+// The AnyOfs and the recipe code of the compendiums call game.modules.get("beavers-looting").api.
 
 import { HARVESTS, TABLE_NAMES, bandOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize } from "./rules.ts";
+import { checkOutdatedRecipes } from "./outdated.js";
 
 const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
@@ -21,7 +22,7 @@ const PACKS = { loot: `${MODULE}.looting`, tables: `${MODULE}.looting-tables`, h
 // Foundry's documents (actors, tokens) of the versions this module runs on (13, 14) are newer than the types:
 // "game as any", read when it is used (the module is loaded before Foundry creates game)
 
-/** what was decided when the body was chosen; it travels in the macro of the crafting */
+/** what was decided when the body was chosen; kept in ctx.data of the crafting */
 interface Chosen {
   /** uuid of the body's token document */
   body?: string;
@@ -123,7 +124,7 @@ function canHarvest(kind: HarvestKind, actor: any, token?: any): boolean {
 }
 
 /* ---------------------------------------------------------------- */
-/*  Recipe macro: requiredChosen → prepare, start → begin, finish     */
+/*  Recipe code (crafting 5.0 ctx): chosen → prepare, start, finish   */
 /* ---------------------------------------------------------------- */
 
 const indexes: Record<string, Promise<any[]>> = {};
@@ -132,25 +133,18 @@ async function indexOf(packId: string): Promise<any[]> {
   return indexes[packId];
 }
 
-/** a result line for the recipe: an item or a roll table of our compendiums, by name */
-async function resultOf(packId: string, name: string, quantity: number, type: "Item" | "RollTable" = "Item"): Promise<Component> {
+/** a result: an item or a roll table of our compendiums, by name; added to the crafting */
+async function addResult(ctx: any, packId: string, name: string, qty: number, type: "Item" | "RollTable" = "Item"): Promise<void> {
   const entry = (await indexOf(packId)).find((e) => e.name === name);
   if (!entry) throw new Error(i18n("missing", { name, pack: packId }));
-  const uuid = entry.uuid ?? `Compendium.${packId}.${type}.${entry._id}`;
-  return beaversSystemInterface.componentCreate({
-    id: entry._id, uuid, name: entry.name, img: entry.img, type, quantity, itemType: entry.type ?? "loot",
-  } as ComponentData);
-}
-
-/** every result its own line (lines are "and", entries of a line "or") */
-function setResults(recipeData: any, components: Component[]): void {
-  recipeData.output = Object.fromEntries(components.map((c, i) => [String(i + 1), { [`r${i + 1}`]: c }]));
+  const ref = entry.uuid ?? `Compendium.${packId}.${type}.${entry._id}`;
+  ctx.results.add({ kind: type === "RollTable" ? "table" : "item", ref, name: entry.name, img: entry.img, qty });
 }
 
 /** the body chosen in Required: the token's actor (unlinked tokens: the token's own actor) */
-async function bodyOf(component: ComponentData): Promise<Body | undefined> {
-  if (component?.type !== "Actor" || !component.uuid) return undefined;
-  const actor: any = await fromUuid(component.uuid);
+async function bodyOf(ingredient: any): Promise<Body | undefined> {
+  if (ingredient?.kind !== "actor" || !ingredient.ref) return undefined;
+  const actor: any = await fromUuid(ingredient.ref);
   return actor ? { actor, token: tokenOf(actor) } : undefined;
 }
 
@@ -178,69 +172,55 @@ function checkFor(kind: HarvestKind, info: Info, crafter: any) {
     skills = ["fiend", "celestial", "undead"].includes(info.type) ? ["rel"]
       : ["plant", "ooze", "beast"].includes(info.type) ? ["nat"] : ["arc"];
   }
-  const ors: SerializedCheck[] = skills.map((skill) => ({ type: "SkillTest", data: { dc, skill } }));
+  const options: SerializedCheck[] = skills.map((skill) => ({ type: "SkillTest", data: { dc, skill } }));
   const kit = harvest.tool ? poisonersKitOf(crafter) : undefined;
-  if (kit) ors.push({ type: "ToolTest", data: { dc, tool: kit } });
-  return {
-    fails: 1, consume: true, failsInARow: false,
-    ands: { 1: { hits: 1, ors: Object.fromEntries(ors.map((o, i) => [String(i + 1), o])) } },
-  };
+  if (kit) options.push({ type: "ToolTest", data: { dc, tool: kit } });
+  return { steps: [{ hits: 1, options }], fails: 1, failsInARow: false };
 }
 
 /**
- * The macro of a started crafting: what was decided when the body was chosen travels in it. Crafting keeps only its
- * own fields of a recipe when it waits for the player (setting "Time to craft: by interaction"), the macro is one.
+ * code "chosen", for the body in Required: sets the results (and for a harvest the check).
+ * preview (crafting window): what it gives for sure, no dice; when it starts: rolled. What was decided is kept in
+ * ctx.data for start and finish.
  */
-function startedMacro(kind: Kind, chosen: Chosen): string {
-  const api = `game.modules.get("${MODULE}").api`;
-  const data = JSON.stringify(chosen);
-  return `{
-  // ${MODULE}: decided when the body was chosen
-  async start() {
-    await ${api}.begin("${kind}", ${data}, actor);
-  },
-  async finish(success) {
-    await ${api}.finish("${kind}", ${data}, actor, success);
-  }
-}`;
-}
-
-/**
- * macro "requiredChosen": the body is known. Sets the results (and for a harvest the check).
- * preview (crafting window): what it gives for sure, no dice; when it starts: rolled, and the macro of the crafting
- * becomes startedMacro.
- */
-async function prepare(kind: Kind, component: ComponentData, recipeData: any, preview: boolean, crafter?: any): Promise<void> {
-  const body = await bodyOf(component);
+async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean): Promise<void> {
+  const body = await bodyOf(ingredient);
   if (!body) return;
   const info = describe(body.actor, body.token);
-  const results: Component[] = [];
   const chosen: Chosen = { body: body.token?.uuid, name: body.token?.name ?? body.actor.name };
   if (kind === "loot") {
     if (!preview) {
       const band = bandOf(info.cr);
       chosen.coins = { amount: await roll(band.coins.formula), currency: band.coins.currency };
-      if (chance(band.gem.chance)) results.push(await resultOf(PACKS.tables, TABLE_NAMES.gems(band.gem.table), 1, "RollTable"));
-      if (chance(band.curio)) results.push(await resultOf(PACKS.tables, TABLE_NAMES.curios, 1, "RollTable"));
+      if (chance(band.gem.chance)) await addResult(ctx, PACKS.tables, TABLE_NAMES.gems(band.gem.table), 1, "RollTable");
+      if (chance(band.curio)) await addResult(ctx, PACKS.tables, TABLE_NAMES.curios, 1, "RollTable");
     }
   } else {
     for (const material of materialsFor(kind, info)) {
       const quantity = await quantityOf(material, info, preview);
-      if (quantity > 0) results.push(await resultOf(PACKS.harvest, material.name, quantity));
+      if (quantity > 0) await addResult(ctx, PACKS.harvest, material.name, quantity);
     }
-    recipeData.beaversTests = checkFor(kind, info, crafter);
+    ctx.checks = checkFor(kind, info, ctx.actor);
   }
-  setResults(recipeData, results);
-  if (!preview && chosen.body) recipeData.macro = startedMacro(kind, chosen);
+  ctx.data[MODULE] = chosen;
 }
 
-/** macro "start": the crafting has started, the body is marked (one try) */
-async function begin(kind: Kind, chosen: Chosen, crafter: any): Promise<void> {
-  if (chosen?.body) await markDone(chosen.body, kind, crafter?.name ?? (game as any).user.name);
+/** code "start": the crafting has started, the body is marked (one try) */
+async function begin(kind: Kind, ctx: any): Promise<void> {
+  const chosen: Chosen | undefined = ctx.data?.[MODULE];
+  if (chosen?.body) await markDone(chosen.body, kind, ctx.actor?.name ?? (game as any).user.name);
 }
 
-/** macro "finish": a search that succeeded brings the coins, with the other results */
-async function finish(kind: Kind, chosen: Chosen, crafter: any, success: boolean): Promise<void> {
+/**
+ * code "finish": a search that succeeded brings the coins, with the other results.
+ * A search stored by looting 1.0 (time to craft "by interaction") calls finish(kind, chosen, actor, success).
+ */
+async function finish(kind: Kind, ctx: any, success: any, storedSuccess?: boolean): Promise<void> {
+  if (ctx?.data) return giveCoins(kind, ctx.data[MODULE], ctx.actor, success);
+  return giveCoins(kind, ctx, success, !!storedSuccess);
+}
+
+async function giveCoins(kind: Kind, chosen: Chosen | undefined, crafter: any, success: boolean): Promise<void> {
   if (kind !== "loot" || !success || !chosen?.coins) return;
   const { amount, currency } = chosen.coins;
   if (amount > 0) await beaversSystemInterface.actorCurrenciesAdd(crafter, { [currency]: amount }, false);
@@ -291,3 +271,6 @@ Hooks.once("ready", () => {
 Hooks.once("init", () => {
   (game as any).modules.get(MODULE).api = { canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead };
 });
+
+// after an update: asks the Gamemaster to delete older copies of the compendium recipes in the world
+checkOutdatedRecipes(MODULE, "beaversLooting");

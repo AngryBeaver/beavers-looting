@@ -47,32 +47,48 @@
     "beavers-crafting": {
       "subtype": "Recipe",
       "recipe": {
-        "required": {
-          "1": {
-            "body": {
-              "id": "blt4fd35c44fc618",
-              "uuid": "Compendium.beavers-looting.looting.Item.blt4fd35c44fc618",
-              "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
-              "name": "A dead creature to search",
-              "type": "AnyOf",
-              "quantity": 1,
-              "itemType": "loot",
-              "flags": {
-                "beavers-crafting": {
-                  "anyOfTarget": "actors"
-                }
-              }
-            }
-          }
-        },
-        "input": {},
-        "output": {},
-        "macro": "{\n  // beavers-looting: what the body gives, and the check, are decided when it is chosen\n  async requiredChosen(component, preview) {\n    await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", component, recipeData, preview, actor);\n  }\n  // when it starts, the module replaces this macro with one that marks the body and brings the coins\n}",
+        "version": 5,
+        "kind": "recipe",
         "folder": "Loot",
         "instruction": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating: 0–4: 2d8 gp, 5–10: 3d6*10 gp, 11–16: 3d6*10 pp, 17+: 3d6*100 pp.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
         "activation": [
           "tokenContext"
-        ]
+        ],
+        "time": "instantly",
+        "requires": [
+          {
+            "id": "1",
+            "options": [
+              {
+                "kind": "anyOf",
+                "ref": "Compendium.beavers-looting.looting.Item.blt4fd35c44fc618",
+                "qty": 1,
+                "name": "A dead creature to search",
+                "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+                "data": {
+                  "component": {
+                    "id": "blt4fd35c44fc618",
+                    "uuid": "Compendium.beavers-looting.looting.Item.blt4fd35c44fc618",
+                    "img": "icons/magic/death/grave-tombstone-glow-tan.webp",
+                    "name": "A dead creature to search",
+                    "type": "AnyOf",
+                    "quantity": 1,
+                    "itemType": "loot",
+                    "flags": {
+                      "beavers-crafting": {
+                        "anyOfTarget": "actors"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "costs": [],
+        "results": [],
+        "consumeOnFail": true,
+        "code": "{\n  // beavers-looting: what the body gives is decided when it is chosen\n  async chosen(ingredient, section, preview) {\n    if (section === \"requires\") await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", ctx, ingredient, preview);\n  },\n  // the body is marked: one try\n  async start() {\n    await game.modules.get(\"beavers-looting\").api.begin(\"loot\", ctx);\n  },\n  // the coins\n  async finish(success) {\n    await game.modules.get(\"beavers-looting\").api.finish(\"loot\", ctx, success);\n  }\n}"
       }
     }
   }
