@@ -11,7 +11,6 @@
 import { HARVESTS, TABLE_NAMES, bandOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize } from "./rules.ts";
-import { checkOutdatedRecipes } from "./outdated.js";
 
 const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
@@ -272,5 +271,3 @@ Hooks.once("init", () => {
   (game as any).modules.get(MODULE).api = { canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead };
 });
 
-// after an update: asks the Gamemaster to delete older copies of the compendium recipes in the world
-checkOutdatedRecipes(MODULE, "beaversLooting");

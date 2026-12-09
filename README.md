@@ -15,7 +15,7 @@ silk; a fire elemental a fire mote; a bandit coins. Each body can be searched on
 
 ![token-menu.png](media/token-menu.png)
 
-Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.2 or newer): every action is a
+Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.4 or newer): every action is a
 recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
 
 ## Contents
