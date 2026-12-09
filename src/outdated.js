@@ -9,6 +9,11 @@ const SETTING = "recipesCheckedFor";
 const isRecipe = (data) => foundry.utils.getProperty(data, `flags.${CRAFTING}.subtype`) === "Recipe";
 const recipeOf = (data) => foundry.utils.getProperty(data, `flags.${CRAFTING}.recipe`) ?? {};
 const sourceOf = (item) => item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? "";
+/** Compendium.<package>.<pack>.Item.<id> (sourceId of Foundry 11: without "Item") -> <package>.<pack>.<id> */
+const sourceKey = (source) => {
+  const parts = source.split(".");
+  return `${parts[1]}.${parts[2]}.${parts.at(-1)}`;
+};
 
 /**
  * module: the module id; prefix: of its lang strings (prefix.outdated.*).
@@ -24,27 +29,36 @@ export function checkOutdatedRecipes(module, prefix) {
   });
 }
 
-/** the recipes of the module's compendiums (those of this world's system), by name */
-function packRecipes(module) {
+/**
+ * the recipes of the module's compendiums (those of this world's system), by name and by source (pack and id). Right after the login
+ * the index of a compendium has no flags: indexed here with the recipe flag (small packs, once).
+ */
+async function packRecipes(module) {
   const byName = new Map();
+  const bySource = new Map();
   for (const pack of game.packs) {
     if (pack.metadata.packageName !== module || pack.documentName !== "Item") continue;
-    for (const entry of pack.index) if (isRecipe(entry)) byName.set(entry.name, { pack, id: entry._id });
+    const index = await pack.getIndex({ fields: [`flags.${CRAFTING}.subtype`] });
+    const ids = index.filter(isRecipe).map((entry) => entry._id);
+    if (!ids.length) continue;
+    for (const doc of await pack.getDocuments({ _id__in: ids })) {
+      byName.set(doc.name, doc);
+      bySource.set(`${pack.collection}.${doc.id}`, doc);
+    }
   }
-  return byName;
+  return { byName, bySource };
 }
 
 /** the items that are older copies: imported from these compendiums (or of the same name) and not the same recipe */
-async function olderCopies(items, module, recipes) {
+function olderCopies(items, module, recipes) {
   const out = [];
   for (const item of items) {
     if (!isRecipe(item)) continue;
     const source = sourceOf(item);
     const fromModule = source.startsWith(`Compendium.${module}.`);
-    const entry = recipes.get(item.name);
     // imported from another compendium (another module): not ours
-    if (!fromModule && (source.startsWith("Compendium.") || !entry)) continue;
-    const original = fromModule ? await fromUuid(source) : await entry.pack.getDocument(entry.id);
+    if (!fromModule && source.startsWith("Compendium.")) continue;
+    const original = fromModule ? recipes.bySource.get(sourceKey(source)) : recipes.byName.get(item.name);
     if (!original) continue; // no longer in the compendium: not ours to judge
     if (!foundry.utils.objectsEqual(recipeOf(item), recipeOf(original))) out.push(item);
   }
@@ -55,10 +69,10 @@ async function ask(module, prefix) {
   const version = game.modules.get(module).version;
   if (game.settings.get(module, SETTING) === version) return;
   const done = () => game.settings.set(module, SETTING, version);
-  const recipes = packRecipes(module);
-  const world = await olderCopies(game.items, module, recipes);
+  const recipes = await packRecipes(module);
+  const world = olderCopies(game.items, module, recipes);
   if (!world.length) return done();
-  const onActors = (await olderCopies(game.actors.contents.flatMap((a) => [...a.items]), module, recipes)).length;
+  const onActors = (olderCopies(game.actors.contents.flatMap((a) => [...a.items]), module, recipes)).length;
 
   const t = (key, data) => game.i18n.format(`${prefix}.outdated.${key}`, data ?? {});
   const escape = foundry.utils.escapeHTML;
@@ -69,11 +83,11 @@ async function ask(module, prefix) {
   const answer = await foundry.applications.api.DialogV2.wait({
     window: { title: t("title", { module: title }) },
     position: { width: 480 },
-    content: `<p>${t(world.length === 1 ? "introOne" : "intro", { count: world.length, module: title, version })}</p><ul>${list}</ul>`
+    content: `<p>${t(world.length === 1 ? "introOne" : "intro", { count: world.length, module: title, version })}</p><ul style="max-height: 40vh; overflow-y: auto; margin: 0.5em 0;">${list}</ul>`
       + (onActors ? `<p>${t(onActors === 1 ? "actorsOne" : "actors", { count: onActors })}</p>` : ""),
     buttons: [
-      { action: "delete", label: t("delete"), icon: "fas fa-trash", default: true },
-      { action: "keep", label: t("keep"), icon: "fas fa-check" },
+      { action: "delete", label: t(world.length === 1 ? "deleteOne" : "delete"), icon: "fas fa-trash", default: true },
+      { action: "keep", label: t(world.length === 1 ? "keepOne" : "keep"), icon: "fas fa-check" },
     ],
     rejectClose: false,
   });

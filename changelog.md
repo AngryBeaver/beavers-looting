@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+### Older recipes in your world
+- Also finds older copies that have no record of the compendium they came from (made by hand or imported long ago):
+  by their name. Copies imported with Foundry 11 are recognized as well.
+- A long list scrolls in the dialog: the buttons stay on screen, also when every recipe is an older copy.
+- "Delete it" / "Keep it" when there is only one.
+
 ## 2.0.0
 ### On Beaver's Crafting 5.0
 - Needs Beaver's Crafting 5.1.2 or newer: the recipes are used from the compendiums, nothing to import.
