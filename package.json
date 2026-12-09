@@ -1,7 +1,7 @@
 {
   "name": "beavers-looting",
   "title": "Beaver's Looting",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "<p>Search and harvest dead creatures (dnd5e): right-click a body next to you to search it for coins, gems and curios, or to butcher, skin and harvest it for meat, hides, venom, essences and the trophies of special monsters. Recipes for Beaver's Crafting.</p>",
   "devDir": "c:/vtts/v14.368/Data/modules",
   "type": "module",
