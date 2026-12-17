@@ -10,7 +10,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
-  HARVESTS, LOOT, GEMS, CURIOS, TABLE_NAMES, allMaterials, rarityOf, BANDS, SIZE_DC,
+  HARVESTS, LOOT, GEMS, CURIOS, TABLE_NAMES, allMaterials, rarityOf, BANDS, SIZE_DC, worthOf,
 } from "../src/data.ts";
 import type { HarvestKind, Kind, Material } from "../src/data.ts";
 
@@ -122,11 +122,11 @@ function recipe({ packName, name, img, folder, kind, body, checks, instruction }
   // the body is marked: one try
   async start() {
     await ${api}.begin("${kind}", ctx);
-  }${kind === "loot" ? `,
-  // the coins
+  },
+  // ${kind === "loot" ? "the coins (and what other modules add: gear)" : "what other modules add to the body's loot (essences)"}
   async finish(success) {
     await ${api}.finish("${kind}", ctx, success);
-  }` : ""}
+  }
 }`;
   const data: Record<string, unknown> = {
     // name and image: the item's
@@ -185,7 +185,7 @@ looting.write("recipe-search.json", recipe({
   packName: "looting", name: LOOT.name, img: LOOT.img, folder: L_RECIPES, kind: "loot", body: lootBody,
   instruction: `<p>Right-click a dead creature next to you: search its pockets and pouches.</p>${list([
     "Each body can be searched once.",
-    `Coins by challenge rating: ${BANDS.map((b, i) => `${i ? `${BANDS[i - 1].max + 1}` : "0"}${b.max === Infinity ? "+" : `–${b.max}`}: ${b.coins.formula} ${b.coins.currency}`).join(", ")}.`,
+    `Coins by challenge rating, growing with each one up to 30 (about ${[1, 5, 10, 17, 24, 30].map((cr) => `CR ${cr}: ${Math.round(worthOf(cr)).toLocaleString("en")} gp`).join(", ")}; the DMG 2024 on average), times the luck of the body (1d6 × 1d6 / 12.25: nearly nothing to almost three times as much), in mixed coins.`,
     "Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.",
     "Their own gear stays on the body: take it as you like.",
   ])}`,

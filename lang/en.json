@@ -5,6 +5,11 @@
     "coins": {
       "found": "{actor} searched {body} and found {amount} {currency}.",
       "none": "{actor} searched {body}: no coins."
-    }
+    },
+    "items": {
+      "found": "{actor} took from {body}: {items}."
+    },
+    "nothing": "Nothing found.",
+    "maybe": "{name} (maybe)"
   }
 }

@@ -116,6 +116,14 @@
           "minimum": "5.1.4"
         }
       }
+    ],
+    "recommends": [
+      {
+        "id": "beavers-imbued-gear",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-imbued-gear/releases/latest/download/module.json",
+        "reason": "Bodies also drop gear with sockets, and part of the coins come as essences (Draw Essence)."
+      }
     ]
   },
   "compatibility": {

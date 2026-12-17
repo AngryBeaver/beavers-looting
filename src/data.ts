@@ -21,11 +21,11 @@ export interface Harvest {
   tool?: boolean;
 }
 
-/** a challenge rating band: coins, gem and curio chances, DC */
+/** a challenge rating band: gem and curio chances, DC (the coins grow by the challenge rating: worthOf) */
 export interface Band {
+  min: number;
   max: number;
   dc: number;
-  coins: { formula: string; currency: string };
   gem: { chance: number; table: number };
   curio: number;
 }
@@ -88,14 +88,80 @@ export const HARVESTS: Record<HarvestKind, Harvest> = {
 /** looting: "Search the Body" */
 export const LOOT = { name: "Search the Body", img: "icons/containers/bags/pouch-simple-leather-tan.webp" };
 
-/** challenge rating bands, the same for coins, gems and the DCs */
+/** challenge rating bands for gems, curios and the DCs */
 export const BANDS: Band[] = [
-  { max: 4, dc: 10, coins: { formula: "2d8", currency: "gp" }, gem: { chance: 0.15, table: 10 }, curio: 0.3 },
-  { max: 10, dc: 13, coins: { formula: "3d6*10", currency: "gp" }, gem: { chance: 0.25, table: 50 }, curio: 0.3 },
-  { max: 16, dc: 16, coins: { formula: "3d6*10", currency: "pp" }, gem: { chance: 0.35, table: 100 }, curio: 0.2 },
-  { max: Infinity, dc: 19, coins: { formula: "3d6*100", currency: "pp" }, gem: { chance: 0.5, table: 500 }, curio: 0.1 },
+  { min: 0, max: 4, dc: 10, gem: { chance: 0.15, table: 10 }, curio: 0.3 },
+  { min: 5, max: 10, dc: 13, gem: { chance: 0.25, table: 50 }, curio: 0.3 },
+  { min: 11, max: 16, dc: 16, gem: { chance: 0.35, table: 100 }, curio: 0.2 },
+  { min: 17, max: Infinity, dc: 19, gem: { chance: 0.5, table: 500 }, curio: 0.1 },
 ];
 export const bandOf = (cr: number): Band => BANDS.find((b) => (Number(cr) || 0) <= b.max) ?? BANDS[BANDS.length - 1];
+/* ---------------------------------------------------------------- */
+/*  Coins (decided 2026-12-17)                                       */
+/* ---------------------------------------------------------------- */
+
+/**
+ * what a creature is worth on average, in gp, by its challenge rating: through the averages of the DMG 2024
+ * (Random Individual Treasure: 3d6 gp, 2d8×10 gp, 2d10×10 pp, 2d8×100 pp) at the middle of their ranges, growing
+ * evenly from one challenge rating to the next; above them ×1.25 per challenge rating, up to 30
+ */
+export const WORTH_ANCHORS: [number, number][] = [[0, 4.8], [2, 10.5], [7.5, 90], [13.5, 1100], [20.5, 9000]];
+export const WORTH_GROWTH = 1.25;
+export const MAX_CR = 30;
+export function worthOf(cr: number): number {
+  const c = Math.min(MAX_CR, Math.max(0, Number(cr) || 0));
+  const [lastCr, lastGp] = WORTH_ANCHORS[WORTH_ANCHORS.length - 1];
+  if (c >= lastCr) return lastGp * Math.pow(WORTH_GROWTH, c - lastCr);
+  const i = WORTH_ANCHORS.findIndex(([x]) => x >= c);
+  if (i <= 0) return WORTH_ANCHORS[0][1];
+  const [x0, y0] = WORTH_ANCHORS[i - 1], [x1, y1] = WORTH_ANCHORS[i];
+  return y0 * Math.pow(y1 / y0, (c - x0) / (x1 - x0));
+}
+
+/** the luck of a body: 1d6 × 1d6 / 12.25 (0.08 … 2.9, 1 on average): empty pockets to a fat purse */
+export function luck(random: () => number = Math.random): number {
+  const d6 = () => 1 + Math.floor(random() * 6);
+  return (d6() * d6()) / 12.25;
+}
+
+/** the coins, worth in gp each */
+export const COINS: [string, number][] = [["pp", 10], ["gp", 1], ["sp", 0.1], ["cp", 0.01]];
+
+/**
+ * a purse worth gp, in mixed coins: most in the largest coin that fits (pp from 200 gp, gp from 2, sp from 0.2), the
+ * next coin (up to about 200 of them), some small change (up to about 40) in the one after
+ */
+export function purseOf(gp: number, random: () => number = Math.random): Record<string, number> {
+  const top = gp >= 200 ? 0 : gp >= 2 ? 1 : gp >= 0.2 ? 2 : 3;
+  const purse: Record<string, number> = {};
+  const put = (i: number, n: number) => { if (n > 0) purse[COINS[i][0]] = (purse[COINS[i][0]] ?? 0) + n; };
+  const [, v0] = COINS[top];
+  let rest = Math.max(0, gp);
+  const first = top === 3 ? Math.round(rest / v0) : Math.floor((rest * (0.6 + random() * 0.35)) / v0);
+  put(top, first);
+  rest -= first * v0;
+  if (top === 3) return purse;
+  const [, v1] = COINS[top + 1];
+  if (top === 2) { put(3, Math.round(rest / v1)); return purse; }
+  const [, v2] = COINS[top + 2];
+  const change = Math.min(rest, (1 + Math.floor(random() * 30)) * v2);
+  // the next coin: up to about 200 of them, what is more goes back into the largest coin
+  const second = Math.min(Math.floor((rest - change) / v1 + 1e-9), 20 + Math.floor(random() * 181));
+  put(top + 1, second);
+  rest -= second * v1;
+  const more = Math.floor((rest - change) / v0 + 1e-9);
+  put(top, more);
+  rest -= more * v0;
+  const fill = Math.floor((rest - change) / v1 + 1e-9);
+  put(top + 1, fill);
+  rest -= fill * v1;
+  put(top + 2, Math.round(rest / v2 + 1e-9));
+  return purse;
+}
+
+/** a purse in gp */
+export const gpOf = (purse: Record<string, number>): number =>
+  Object.entries(purse ?? {}).reduce((s, [c, n]) => s + (COINS.find(([k]) => k === c)?.[1] ?? 1) * (Number(n) || 0), 0);
 
 /** DC of the checks that depend on the size (butcher, skin) */
 export const SIZE_DC: Record<string, number> = { tiny: 8, sm: 10, med: 10, lg: 12, huge: 14, grg: 16 };

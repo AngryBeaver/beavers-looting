@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.0
+- Recommends Beaver's Imbued Gear (README): with it a body also drops gear with sockets, and Draw Essence gives
+  essences.
+- Coins: what a body is worth grows with each challenge rating, up to 30, through the averages of the DMG 2024 (Random
+  Individual Treasure) and a quarter more for each CR above 20; times the body's luck (1d6 × 1d6 / 12.25: nearly
+  nothing to almost three times as much); in mixed coins (most in the largest that fits, some of the next, small
+  change). Before, one formula per range of challenge ratings (the values of 2014), in one coin.
+- A body's loot is rolled once, by its first search or harvest, and kept on its token (a reset rolls it anew).
+- For modules: the hooks `beavers-looting.loot` (add to a body's loot: take from its worth, items for the search, essences for
+  Draw Essence) and `beavers-looting.offer` (offer the search or a harvest on more creatures); `api.lootOf`. Every
+  recipe of the compendiums gives what modules added when it succeeds (the code `finish`).
+- All a search gives is a result of the crafting: the coins, gems, curios and what modules add show on its chat card
+  and with the crafting on the actor; a body with nothing says "Nothing found" there. Before, the coins came in a
+  chat message of their own. The crafting window shows a "?" before the search (it is rolled when it starts).
+- The crafting window shows all a harvest can give, a chance marked "(maybe)" (an adult dragon's scales, 75 %);
+  before, only what it gives for sure, so a skin of an adult dragon showed nothing.
+
 ## 2.0.2
 - Needs Beaver's Crafting 5.1.4 or newer: it tells the Gamemaster about old copies of the recipes in the world, for
   all Beaver's modules in one short dialog (before, each module asked on its own). It also finds copies without a

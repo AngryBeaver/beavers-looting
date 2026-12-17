@@ -8,7 +8,7 @@
   "sort": 0,
   "system": {
     "description": {
-      "value": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating: 0–4: 2d8 gp, 5–10: 3d6*10 gp, 11–16: 3d6*10 pp, 17+: 3d6*100 pp.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
+      "value": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating, growing with each one up to 30 (about CR 1: 7 gp, CR 5: 34 gp, CR 10: 255 gp, CR 17: 3,146 gp, CR 24: 19,653 gp, CR 30: 74,970 gp; the DMG 2024 on average), times the luck of the body (1d6 × 1d6 / 12.25: nearly nothing to almost three times as much), in mixed coins.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
       "chat": ""
     },
     "identifier": "search-the-body",
@@ -50,7 +50,7 @@
         "version": 5,
         "kind": "recipe",
         "folder": "Loot",
-        "instruction": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating: 0–4: 2d8 gp, 5–10: 3d6*10 gp, 11–16: 3d6*10 pp, 17+: 3d6*100 pp.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
+        "instruction": "<p>Right-click a dead creature next to you: search its pockets and pouches.</p><ul>\n<li>Each body can be searched once.</li>\n<li>Coins by challenge rating, growing with each one up to 30 (about CR 1: 7 gp, CR 5: 34 gp, CR 10: 255 gp, CR 17: 3,146 gp, CR 24: 19,653 gp, CR 30: 74,970 gp; the DMG 2024 on average), times the luck of the body (1d6 × 1d6 / 12.25: nearly nothing to almost three times as much), in mixed coins.</li>\n<li>Sometimes a gem (the higher the challenge rating, the more often and the more precious) or a curio.</li>\n<li>Their own gear stays on the body: take it as you like.</li>\n</ul>",
         "activation": [
           "tokenContext"
         ],
@@ -88,7 +88,7 @@
         "costs": [],
         "results": [],
         "consumeOnFail": true,
-        "code": "{\n  // beavers-looting: what the body gives is decided when it is chosen\n  async chosen(ingredient, section, preview) {\n    if (section === \"requires\") await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", ctx, ingredient, preview);\n  },\n  // the body is marked: one try\n  async start() {\n    await game.modules.get(\"beavers-looting\").api.begin(\"loot\", ctx);\n  },\n  // the coins\n  async finish(success) {\n    await game.modules.get(\"beavers-looting\").api.finish(\"loot\", ctx, success);\n  }\n}"
+        "code": "{\n  // beavers-looting: what the body gives is decided when it is chosen\n  async chosen(ingredient, section, preview) {\n    if (section === \"requires\") await game.modules.get(\"beavers-looting\").api.prepare(\"loot\", ctx, ingredient, preview);\n  },\n  // the body is marked: one try\n  async start() {\n    await game.modules.get(\"beavers-looting\").api.begin(\"loot\", ctx);\n  },\n  // the coins (and what other modules add: gear)\n  async finish(success) {\n    await game.modules.get(\"beavers-looting\").api.finish(\"loot\", ctx, success);\n  }\n}"
       }
     }
   }

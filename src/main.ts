@@ -6,9 +6,14 @@
 //   GM's tokens, so the GM's client sets it (socket)
 // - search: coins (rolled by challenge rating) come with the other results, gems and curios are rolled from tables
 // - harvest: the skill check and the results are set when the crafting starts
+// - the loot of a body (coins, and what other modules add: gear, essences) is rolled once, by the first search or
+//   harvest that takes from it, and kept on the body's token; search gives its coins and items, Draw Essence its
+//   essences. Other modules join in by two hooks (README "For module developers"):
+//     Hooks.on("beavers-looting.loot", (body, loot, waitFor) => …)    fill a body's loot when it is rolled
+//     Hooks.on("beavers-looting.offer", (kind, body, answer) => …)    answer.offer = true: offer the search or a harvest
 // The AnyOfs and the recipe code of the compendiums call game.modules.get("beavers-looting").api.
 
-import { HARVESTS, TABLE_NAMES, bandOf, SIZE_DC, SIZE_QTY } from "./data.ts";
+import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize } from "./rules.ts";
 
@@ -16,6 +21,8 @@ const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
 /** flag on the body's token: { loot: "<name of who did it>", butcher: … } */
 const DONE_FLAG = "done";
+/** flag on the body's token: its loot, rolled once (Loot) */
+const LOOT_FLAG = "loot";
 const PACKS = { loot: `${MODULE}.looting`, tables: `${MODULE}.looting-tables`, harvest: `${MODULE}.harvesting` };
 
 // Foundry's documents (actors, tokens) of the versions this module runs on (13, 14) are newer than the types:
@@ -27,6 +34,26 @@ interface Chosen {
   body?: string;
   name: string;
   coins?: { amount: number; currency: string };
+  /** item data (no reference) of other modules' loot: created when it succeeds */
+  items?: any[];
+}
+
+/**
+ * the loot of a body, rolled once and kept on its token. worth: what the body is worth in gp (by its challenge rating
+ * and luck); carries: it carries coins (a humanoid: yes, a wolf: no). Modules may take from the worth and add items
+ * (given by the search) and essences (given by Draw Essence) in the hook "beavers-looting.loot"; what is left of the
+ * worth becomes the coins, in mixed coins (a body that carries none: none).
+ */
+export interface Loot {
+  worth: number;
+  /** the coins the search gives: { pp: 3, gp: 14, sp: 6 } */
+  coins: Record<string, number>;
+  carries: boolean;
+  /** the token it was rolled for: a copy of the token rolls its own */
+  token?: string;
+  /** a reference { uuid, name, img, qty, flags? } (a result of the crafting, shown on its card) or item data */
+  items: any[];
+  essences: any[];
 }
 
 interface Body {
@@ -106,6 +133,22 @@ async function quantityOf(material: Material, info: Info, preview: boolean): Pro
   return Number(material.qty) || 1;
 }
 
+/**
+ * what the crafting window shows before the harvest: what it can give, at least (dice: their least, "2d6" → 2) and
+ * whether it is only a chance ("maybe")
+ */
+function previewOf(material: Material, info: Info): { qty: number; maybe: boolean } {
+  const p = material.chance === "heartstone" ? dragonAge(info).heartstone : material.chance ?? 1;
+  if (material.qty === "dragon") {
+    const scales = dragonAge(info).scales;
+    if (!scales) return { qty: 0, maybe: false };
+    return { qty: Number(/^(d+)d/.exec(String(scales.formula))?.[1]) || 1, maybe: scales.chance < 1 };
+  }
+  if (p <= 0) return { qty: 0, maybe: false };
+  const qty = material.qty === "size" ? SIZE_QTY[info.size] ?? 1 : material.qty === "cr" ? 1 + Math.floor(info.cr / 5) : Number(material.qty) || 1;
+  return { qty, maybe: p < 1 };
+}
+
 /* ---------------------------------------------------------------- */
 /*  AnyOf: which bodies fit a recipe                                  */
 /* ---------------------------------------------------------------- */
@@ -113,13 +156,26 @@ async function quantityOf(material: Material, info: Info, preview: boolean): Pro
 /** "Search the Body": a dead creature that carries something, not searched yet */
 function canLoot(actor: any, token?: any): boolean {
   if (!isDead(actor) || doneBy(actor, token, "loot")) return false;
-  return isLootable(describe(actor, token));
+  const info = describe(actor, token);
+  return isLootable(info) || offeredByOthers("loot", actor, token, info);
+}
+
+/** another module offers it (hook "beavers-looting.offer"), e.g. gear on a troll, essences of a wolf */
+function offeredByOthers(kind: Kind, actor: any, token: any, info: Info): boolean {
+  const answer = { offer: false };
+  try {
+    Hooks.callAll(`${MODULE}.offer`, kind, { actor, token: tokenOf(actor, token), info }, answer);
+  } catch (e) {
+    console.error("Beaver's Looting | hook offer", e);
+  }
+  return answer.offer === true;
 }
 
 /** a harvest: a dead creature that gives something of this kind, not harvested this way yet */
 function canHarvest(kind: HarvestKind, actor: any, token?: any): boolean {
   if (!isDead(actor) || doneBy(actor, token, kind)) return false;
-  return canGive(kind, describe(actor, token));
+  const info = describe(actor, token);
+  return canGive(kind, info) || offeredByOthers(kind, actor, token, info);
 }
 
 /* ---------------------------------------------------------------- */
@@ -132,12 +188,64 @@ async function indexOf(packId: string): Promise<any[]> {
   return indexes[packId];
 }
 
-/** a result: an item or a roll table of our compendiums, by name; added to the crafting */
-async function addResult(ctx: any, packId: string, name: string, qty: number, type: "Item" | "RollTable" = "Item"): Promise<void> {
+/** what a body gives is rolled when the search starts: the window shows a "?" (a result only of the preview) */
+function addUnknown(ctx: any) {
+  ctx.results.add({ kind: "item", ref: "", name: "?", img: "icons/magic/symbols/question-stone-yellow.webp", qty: 1 });
+}
+
+/** does another module add to a body's loot (hook "beavers-looting.loot")? */
+const othersAddLoot = (): boolean => !!(Hooks as any).events?.[`${MODULE}.loot`]?.length;
+
+/**
+ * the items of a body's loot as results: a reference ({ uuid, name, img, qty, flags }) is a result of the crafting;
+ * item data (no uuid) is created when it succeeds (finish). How many there are.
+ */
+function addLoot(ctx: any, entries: any[], chosen: Chosen): number {
+  for (const e of entries) {
+    if (e?.uuid) ctx.results.add({ kind: "item", ref: e.uuid, name: e.name, img: e.img, qty: Number(e.qty) || 1, ...(e.flags ? { data: { flags: e.flags } } : {}) });
+    else if (e) (chosen.items ??= []).push(e);
+  }
+  return entries.filter(Boolean).length;
+}
+
+/** a result: an item or a roll table of our compendiums, by name; added to the crafting (1) */
+async function addResult(ctx: any, packId: string, name: string, qty: number, type: "Item" | "RollTable" = "Item", label?: string): Promise<number> {
   const entry = (await indexOf(packId)).find((e) => e.name === name);
   if (!entry) throw new Error(i18n("missing", { name, pack: packId }));
   const ref = entry.uuid ?? `Compendium.${packId}.${type}.${entry._id}`;
-  ctx.results.add({ kind: type === "RollTable" ? "table" : "item", ref, name: entry.name, img: entry.img, qty });
+  ctx.results.add({ kind: type === "RollTable" ? "table" : "item", ref, name: label ?? entry.name, img: entry.img, qty });
+  return 1;
+}
+
+/** what a body is worth in gp: its challenge rating (worthOf) times its luck */
+const rollWorth = (info: Info): number => worthOf(info.cr) * luck();
+
+/** loot kept by a development build of 2.1.0: coins { amount, currency }, no worth */
+function upgraded(kept: any): Loot {
+  const loot = (foundry.utils as any).deepClone(kept);
+  if (loot.coins && typeof loot.coins.currency === "string") loot.coins = loot.coins.amount > 0 ? { [loot.coins.currency]: loot.coins.amount } : {};
+  loot.coins ??= {};
+  return loot;
+}
+
+/** the loot of a body: kept on its token, else rolled now (other modules fill it in the hook) and kept */
+async function lootOf(body: Body): Promise<Loot> {
+  const token = tokenOf(body.actor, body.token);
+  // kept for this token; a copy of a token (pasted, duplicated) carries the flag but rolls its own
+  const kept = token?.getFlag?.(MODULE, LOOT_FLAG);
+  if (kept && (!kept.token || kept.token === token?.id)) return upgraded(kept);
+  const info = describe(body.actor, body.token);
+  const loot: Loot = { worth: rollWorth(info), coins: {}, carries: isLootable(info), items: [], essences: [] };
+  const waits: Promise<unknown>[] = [];
+  try {
+    Hooks.callAll(`${MODULE}.loot`, { actor: body.actor, token, info }, loot, (p: unknown) => { waits.push(Promise.resolve(p)); });
+    await Promise.all(waits);
+  } catch (e) {
+    console.error("Beaver's Looting | hook loot", e);
+  }
+  loot.coins = loot.carries ? purseOf(loot.worth) : {};
+  if (token?.uuid) await setOnBody(token.uuid, { [LOOT_FLAG]: { ...loot, token: token.id } });
+  return loot;
 }
 
 /** the body chosen in Required: the token's actor (unlinked tokens: the token's own actor) */
@@ -188,16 +296,37 @@ async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean):
   const info = describe(body.actor, body.token);
   const chosen: Chosen = { body: body.token?.uuid, name: body.token?.name ?? body.actor.name };
   if (kind === "loot") {
-    if (!preview) {
+    if (preview) addUnknown(ctx);
+    else {
+      // all of it is a result of the crafting: its chat card and the crafting stored on the actor show it
       const band = bandOf(info.cr);
-      chosen.coins = { amount: await roll(band.coins.formula), currency: band.coins.currency };
-      if (chance(band.gem.chance)) await addResult(ctx, PACKS.tables, TABLE_NAMES.gems(band.gem.table), 1, "RollTable");
-      if (chance(band.curio)) await addResult(ctx, PACKS.tables, TABLE_NAMES.curios, 1, "RollTable");
+      const loot = await lootOf(body);
+      let found = 0;
+      for (const [currency, amount] of Object.entries(loot.coins ?? {})) {
+        if (!(amount > 0)) continue;
+        ctx.results.money(currency, amount);
+        found++;
+      }
+      found += addLoot(ctx, loot.items, chosen);
+      if (loot.carries && chance(band.gem.chance)) found += await addResult(ctx, PACKS.tables, TABLE_NAMES.gems(band.gem.table), 1, "RollTable");
+      if (loot.carries && chance(band.curio)) found += await addResult(ctx, PACKS.tables, TABLE_NAMES.curios, 1, "RollTable");
+      if (!found) ctx.note(i18n("nothing"));
     }
   } else {
     for (const material of materialsFor(kind, info)) {
-      const quantity = await quantityOf(material, info, preview);
+      if (preview) {
+        // all it can give; a chance is marked "(maybe)"
+        const p = previewOf(material, info);
+        if (p.qty > 0) await addResult(ctx, PACKS.harvest, material.name, p.qty, "Item", p.maybe ? i18n("maybe", { name: material.name }) : undefined);
+        continue;
+      }
+      const quantity = await quantityOf(material, info, false);
       if (quantity > 0) await addResult(ctx, PACKS.harvest, material.name, quantity);
+    }
+    // what other modules add to the body's loot (Imbued Gear: essences)
+    if (kind === "essence") {
+      if (!preview) addLoot(ctx, (await lootOf(body)).essences, chosen);
+      else if (othersAddLoot()) addUnknown(ctx);
     }
     ctx.checks = checkFor(kind, info, ctx.actor);
   }
@@ -215,21 +344,31 @@ async function begin(kind: Kind, ctx: any): Promise<void> {
  * A search stored by looting 1.0 (time to craft "by interaction") calls finish(kind, chosen, actor, success).
  */
 async function finish(kind: Kind, ctx: any, success: any, storedSuccess?: boolean): Promise<void> {
-  if (ctx?.data) return giveCoins(kind, ctx.data[MODULE], ctx.actor, success);
-  return giveCoins(kind, ctx, success, !!storedSuccess);
+  if (ctx?.data) return give(kind, ctx.data[MODULE], ctx.actor, success);
+  return give(kind, ctx, success, !!storedSuccess);
 }
 
-async function giveCoins(kind: Kind, chosen: Chosen | undefined, crafter: any, success: boolean): Promise<void> {
-  if (kind !== "loot" || !success || !chosen?.coins) return;
-  const { amount, currency } = chosen.coins;
-  if (amount > 0) await beaversSystemInterface.actorCurrenciesAdd(crafter, { [currency]: amount }, false);
+/**
+ * a search or a harvest that succeeded: item data of other modules' loot (references are results of the crafting);
+ * a search stored by looting 1.x: its coins
+ */
+async function give(kind: Kind, chosen: Chosen | undefined, crafter: any, success: boolean): Promise<void> {
+  if (!success || !chosen) return;
   const escape = (s: string): string => (foundry.utils as any).escapeHTML(s);
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor: crafter }),
-    content: `<p>${i18n(amount > 0 ? "coins.found" : "coins.none", {
-      actor: escape(crafter.name), body: escape(chosen.name), amount, currency,
-    })}</p>`,
-  });
+  const lines: string[] = [];
+  if (kind === "loot" && chosen.coins) {
+    const { amount, currency } = chosen.coins;
+    if (amount > 0) await beaversSystemInterface.actorCurrenciesAdd(crafter, { [currency]: amount }, false);
+    lines.push(i18n(amount > 0 ? "coins.found" : "coins.none", { actor: escape(crafter.name), body: escape(chosen.name), amount, currency }));
+  }
+  const items = (chosen.items ?? []).filter(Boolean);
+  if (items.length) {
+    const made = await crafter.createEmbeddedDocuments("Item", items.map((d: any) => { const c = { ...d }; delete c._id; return c; }));
+    const names = made.map((i: any) => `@UUID[${i.uuid}]{${escape(i.name)}${(Number(i.system?.quantity) || 1) > 1 ? ` ×${i.system.quantity}` : ""}}`).join(", ");
+    lines.push(i18n("items.found", { actor: escape(crafter.name), body: escape(chosen.name), items: names }));
+  }
+  if (!lines.length) return;
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: crafter }), content: lines.map((l) => `<p>${l}</p>`).join("") });
 }
 
 /* ---------------------------------------------------------------- */
@@ -240,6 +379,18 @@ async function setDone(uuid: string, kind: Kind, by: string): Promise<void> {
   const token: any = await fromUuid(uuid);
   if (!token) return;
   await token.setFlag(MODULE, DONE_FLAG, { ...(token.getFlag(MODULE, DONE_FLAG) ?? {}), [kind]: by });
+}
+
+/** flags of this module on a body's token (its loot); by the GM's client when the user may not */
+async function setOnBody(uuid: string, flags: Record<string, unknown>): Promise<void> {
+  const token: any = await fromUuid(uuid);
+  if (!token) return;
+  if (token.isOwner) {
+    await token.update({ [`flags.${MODULE}`]: flags });
+    return;
+  }
+  if (!(game as any).users.activeGM) return;
+  (game as any).socket.emit(SOCKET, { action: "flags", uuid, flags });
 }
 
 /** uuid: of the body's token document */
@@ -258,16 +409,22 @@ async function reset(body: any): Promise<void> {
   const isActor = body?.documentName === "Actor";
   const token = tokenOf(isActor ? body : undefined, isActor ? undefined : body);
   if (token?.getFlag(MODULE, DONE_FLAG)) await token.unsetFlag(MODULE, DONE_FLAG);
+  if (token?.getFlag(MODULE, LOOT_FLAG)) await token.unsetFlag(MODULE, LOOT_FLAG);
 }
 
 Hooks.once("ready", () => {
-  (game as any).socket.on(SOCKET, (data: { action?: string; uuid: string; kind: Kind; by: string }) => {
-    if (data?.action !== "done" || !(game as any).users.activeGM?.isSelf) return;
-    setDone(data.uuid, data.kind, data.by).catch((e) => console.error("Beaver's Looting |", e));
+  (game as any).socket.on(SOCKET, (data: { action?: string; uuid: string; kind: Kind; by: string; flags?: Record<string, unknown> }) => {
+    if (!(game as any).users.activeGM?.isSelf) return;
+    if (data?.action === "done") setDone(data.uuid, data.kind, data.by).catch((e) => console.error("Beaver's Looting |", e));
+    if (data?.action === "flags" && data.flags) setOnBody(data.uuid, data.flags).catch((e) => console.error("Beaver's Looting |", e));
   });
 });
 
 Hooks.once("init", () => {
-  (game as any).modules.get(MODULE).api = { canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead };
+  (game as any).modules.get(MODULE).api = {
+    canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead,
+    /** the loot of a body (actor, token?): kept on its token, else rolled now */
+    lootOf: (actor: any, token?: any) => lootOf({ actor, token: tokenOf(actor, token) }),
+  };
 });
 

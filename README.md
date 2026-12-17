@@ -18,6 +18,21 @@ silk; a fire elemental a fire mote; a bandit coins. Each body can be searched on
 Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.4 or newer): every action is a
 recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
 
+## With Beaver's Imbued Gear (recommended)
+With [Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) enabled, bodies give more:
+- **Search the Body** also finds gear now and then: a creature of humanoid form drops a weapon, armor or a ring,
+  amulet, cloak, boots … that may come with sockets, rolled by the creature's challenge rating.
+  Search the Body is then also offered on creatures that carry gear but no coins (a troll, a medusa).
+- **Draw Essence** gives essences to put in those sockets, besides the motes and dusts, on any dead creature: part of
+  what a body is worth comes as essences of what the creature stands out for (a troll's Renewal, a red dragon's Fire
+  Ward). One try: a failed check loses them.
+- The loot of a body is rolled once, by whichever of the two comes first: Search the Body gives the coins left and the
+  gear, Draw Essence the essences; either order gives the same. The chat card shows the sockets of the gear found.
+
+![chat-search-gear.png](media/chat-search-gear.png) ![chat-essence.png](media/chat-essence.png)
+
+The rules and tables are in Imbued Gear's compendium journal "Rules".
+
 ## Contents
 Three compendiums in the folder "Beaver's Looting":
 
@@ -55,13 +70,15 @@ list them otherwise.
 
 ![token-menu-search.png](media/token-menu-search.png)
 
-The crafting window opens with the recipe and the body filled in. It shows what the body gives for sure; chances
-(gems, curios, dragon scales, heartstones) are rolled when you start.
+The crafting window opens with the recipe and the body filled in. A search shows a **?**: what the body carries is
+rolled when you start. A harvest shows all it can give, a chance marked *(maybe)* (an adult dragon's scales, a
+heartstone); the dice are rolled when you start.
 
 ![search-window.png](media/search-window.png)
 
 **When the loot arrives**: at once. The check is rolled and everything arrives, the coins too, whatever Beaver's
-Crafting's setting *Time to craft* is.
+Crafting's setting *Time to craft* is. The chat card lists all of it (or says *Nothing found*), and so does the
+crafting kept on the actor.
 
 The body is marked the moment you start: it can't be searched (or harvested that way) again, by no one.
 
@@ -73,14 +90,27 @@ Players can search and harvest the Gamemaster's creatures; a Gamemaster must be 
 Humanoids, creatures with individual treasure (dnd5e 2024), and folk of other types (kobolds, goblins, gnolls,
 merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its hoard, not in its pockets.
 
-| Challenge rating | Coins | Gem | Curio |
-|---|---|---|---|
-| 0–4 | 2d8 gp | 15%, worth 10 gp | 30% |
-| 5–10 | 3d6 × 10 gp | 25%, worth 50 gp | 30% |
-| 11–16 | 3d6 × 10 pp | 35%, worth 100 gp | 20% |
-| 17+ | 3d6 × 100 pp | 50%, worth 500 gp | 10% |
+| Challenge rating | Gem | Curio |
+|---|---|---|
+| 0–4 | 15%, worth 10 gp | 30% |
+| 5–10 | 25%, worth 50 gp | 30% |
+| 11–16 | 35%, worth 100 gp | 20% |
+| 17+ | 50%, worth 500 gp | 10% |
 
-- The coins go into the purse, a chat message tells how many.
+- **Coins**: what a body is worth grows with each challenge rating, up to 30, through the averages of the DMG's (2024)
+  Random Individual Treasure at the middle of its ranges; above CR 20 a quarter more for each. Then the body's luck:
+  1d6 × 1d6 / 12.25, from nearly nothing to almost three times as much. It comes in mixed coins: most in the largest
+  coin that fits, up to about 200 of the next, some small change.
+
+  | CR | 0 | 1 | 4 | 5 | 10 | 11 | 16 | 17 | 20 | 24 | 30 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | Worth on average (gp) | 5 | 7 | 23 | 34 | 255 | 388 | 2,330 | 3,146 | 7,745 | 19,653 | 74,970 |
+
+  Bodies of CR 1: "9 gp, 46 sp, 31 cp", "3 gp, 4 sp, 8 cp"; of CR 17: "630 pp, 119 gp, 23 sp", "67 pp, 100 gp, 6 sp".
+- The coins, gems, curios and what other modules add are the results of the search: its chat card lists them, or
+  says "Nothing found".
+- A body's loot is rolled once, by its first search or harvest that takes from it (other modules may add to it), and
+  kept on the token; a Gamemaster's reset rolls it anew.
 - **Gems**: 20 gems of our own in five values (10, 50, 100, 500, 1000 gp), rolled from the tables of the compendium
   **Loot Tables**.
 - **Curios**: small things people carry: a gold tooth, a love letter, a signet seal, bone dice …
@@ -99,7 +129,7 @@ merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its
 
 Fail the check and that part of the body is ruined: it can't be tried again.
 
-![trophy-window.png](media/trophy-window.png)
+![skin-window.png](media/skin-window.png) ![trophy-window.png](media/trophy-window.png)
 
 **Dragons**: no scales from a wyrmling; a young dragon gives 1d4 scales half of the time, an adult 2d6 most of the
 time, an ancient 3d6 + 3 always. Adult and ancient dragons may carry a **Dragon Heartstone**.
@@ -137,6 +167,28 @@ game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 - The marks (searched, butchered …) are on the token: a new token of the same actor is a new body.
 - The results are the items of this module's compendiums, found by name.
 - Icons are Foundry's own. Numbers, names and texts are our own, nothing is copied from a book.
+
+## For module developers
+`game.modules.get("beavers-looting").api`: `canLoot(actor, token)`, `canHarvest(kind, actor, token)`,
+`lootOf(actor, token)` (a body's loot: kept, else rolled now), `reset(token or actor)`, `describe(actor)`.
+
+Two hooks let a module add to what bodies give, without this module knowing it
+([Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) uses them):
+```js
+// a body's loot is rolled (once): take from its worth, add items (Search the Body gives them) and essences (Draw Essence)
+// loot = { worth, coins: {}, carries, items: [], essences: [] }; worth in gp: what is left of it becomes the coins
+// (mixed coins, after the hook); carries false: no coins
+// an entry: a reference { uuid, name, img, qty, flags? }, a result of the crafting (its chat card shows it; flags go
+// onto the created item, Beaver's Crafting 5.3.2), or item data (created when it succeeds)
+Hooks.on("beavers-looting.loot", (body, loot, waitFor) => {
+  // body = { actor, token, info }; waitFor(promise): the loot waits for it
+  if (body.info.type === "dragon") loot.items.push({ uuid: MY_DRAGON_TROPHY_UUID, name: "Dragon Trophy", img: "…", qty: 1 });
+});
+// offer the search or a harvest ("loot", "butcher", "skin", "trophy", "venom", "essence") on a body the rules don't
+Hooks.on("beavers-looting.offer", (kind, body, answer) => {
+  if (kind === "essence" && body.info.type === "beast") answer.offer = true;
+});
+```
 
 ## Development
 ```bash
