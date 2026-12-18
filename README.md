@@ -13,6 +13,7 @@ Search and harvest dead creatures (dnd5e). Right-click a dead creature next to y
 Only what fits the creature is offered: a bear gives meat, a pelt, bones, fangs and claws; a giant spider venom and
 silk; a fire elemental a fire mote; a bandit coins. Each body can be searched once, and each harvest gets one try.
 
+
 ![token-menu.png](media/token-menu.png)
 
 Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.4 or newer): every action is a
