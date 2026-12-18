@@ -74,6 +74,10 @@ export interface Info {
   size: string;
   cr: number;
   treasure: string[];
+  /** Intelligence score (unknown: not used) */
+  int?: number;
+  /** speaks at least one language */
+  speaks?: boolean;
 }
 
 /** the harvesting recipes, each can be done once per body; skill: abbreviations of dnd5e */
@@ -168,16 +172,24 @@ export const SIZE_DC: Record<string, number> = { tiny: 8, sm: 10, med: 10, lg: 1
 /** how many portions of meat, by size */
 export const SIZE_QTY: Record<string, number> = { tiny: 1, sm: 1, med: 2, lg: 4, huge: 8, grg: 16 };
 
-/** who can be searched: humanoids and creatures with individual treasure (dnd5e 2024; "any" means a hoard) */
+/** who can be searched: humanoids and creatures with a treasure of the Monster Manual 2024 (dnd5e: individual, arcana,
+ * armaments, implements, relics); "any" (mostly a hoard in the lair) only for thinking creatures */
 export const LOOT_TYPES = ["humanoid"];
-export const LOOT_TREASURE = ["individual"];
+export const LOOT_TREASURE = ["individual", "arcana", "armaments", "implements", "relics"];
+/** and thinking creatures: this Intelligence or more, or speaking a language */
+export const LOOT_MIN_INT = 8;
 /** and these by name: folk of other types, and creatures that walk among people */
 export const LOOT_NAMES = ["gnoll", "goblin", "hobgoblin", "bugbear", "orc", "duergar", "drow", "vampire", "werewolf",
   "wererat", "wereboar", "weretiger", "werebear"];
 /** folk whose type is never searched otherwise (kobolds are dragons in the 2024 rules) */
 export const LOOT_FOLK = ["kobold", "merfolk", "azer"];
-/** never searched for coins, whatever their treasure (a dragon's treasure is its hoard) */
-export const NO_LOOT_TYPES = ["dragon", "beast", "plant", "construct", "ooze", "elemental"];
+/** never searched for coins (humanoids are): animals, also when they talk or are clever (a giant eagle, a pegasus, a worg,
+ * a pseudodragon); creatures without a body to search (ghosts, wraiths, a will-o'-wisp) and swarms */
+export const NO_LOOT_NAMES = ["eagle", "owl", "elk", "vulture", "hawk", "wolf", "dog", "hound", "horse", "pegasus", "unicorn",
+  "nightmare", "worg", "pseudodragon",
+  "ghost", "specter", "spectre", "poltergeist", "wraith", "banshee", "allip", "will-o'-wisp", "swarm"];
+/** never searched for coins, whatever their treasure (dragons are: they think, many take the shape of people) */
+export const NO_LOOT_TYPES = ["beast", "plant", "construct", "ooze", "elemental"];
 
 /* ---------------------------------------------------------------- */
 /*  Loot: gems and curios (pack "Loot")                               */

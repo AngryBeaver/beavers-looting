@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.1
+- More creatures carry coins: besides humanoids and creatures with individual treasure, also every creature with a
+  treasure of the Monster Manual 2024 (Arcana, Armaments, Implements, Relics) and every thinking creature (Intelligence 8
+  or more, or speaking a language; "understands … but can't speak" is no language). Treasure "Any" (mostly the hoard of
+  a lair) counts only for thinking creatures. A Nothic, a Mind Flayer or a dragon (many take the shape of people) gives coins now; a
+  wyvern does not think, it does not. Never any coins: beasts,
+  plants, constructs, oozes, elementals; animals, also talking or clever ones (giant eagle, pegasus, worg, unicorn,
+  pseudodragon …); creatures without a body to search (ghost, specter, wraith, banshee, will-o'-wisp …) and swarms.
+
 ## 2.1.0
 - Recommends Beaver's Imbued Gear (README): with it a body also drops gear with sockets, and Draw Essence gives
   essences.

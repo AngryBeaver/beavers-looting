@@ -15,7 +15,7 @@
 
 import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
-import { isLootable, materialsFor, dragonAge, canGive, normalize } from "./rules.ts";
+import { isLootable, materialsFor, dragonAge, canGive, normalize, speaksOf } from "./rules.ts";
 
 const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
@@ -94,6 +94,8 @@ function describe(actor: any, token?: any): Info {
     size: actor?.system?.traits?.size ?? "med",
     cr: Number(details.cr) || 0,
     treasure: [...(details.treasure?.value ?? [])],
+    int: Number(actor?.system?.abilities?.int?.value) || undefined,
+    speaks: speaksOf(actor?.system?.traits?.languages),
   };
 }
 

@@ -18,6 +18,8 @@ interface Monster {
   size: string;
   cr: number;
   treasure: string[];
+  int?: number;
+  speaks?: boolean;
   /** SRD or the book of the extra list */
   source: string;
 }
@@ -27,7 +29,7 @@ interface Row {
   loot: boolean;
   harvests: Partial<Record<HarvestKind, string[]>>;
 }
-import { MATERIALS, materialsFor, isLootable, canGive, normalize } from "../src/rules.ts";
+import { MATERIALS, materialsFor, isLootable, canGive, normalize, speaksOf } from "../src/rules.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGE = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
@@ -43,7 +45,9 @@ async function srdMonsters(): Promise<Monster[]> {
       if (doc._key?.startsWith("!actors!") && doc.type === "npc" && doc.system.details.cr != null) {
         const d = doc.system.details;
         monsters.push({ name: doc.name, type: d.type?.value ?? "", size: doc.system.traits?.size ?? "med", cr: Number(d.cr) || 0,
-          treasure: [...(d.treasure?.value ?? [])], source: "SRD" });
+          treasure: [...(d.treasure?.value ?? [])], int: Number(doc.system.abilities?.int?.value) || undefined,
+          speaks: speaksOf(doc.system.traits?.languages),
+          source: "SRD" });
       }
       return false;
     },
@@ -68,7 +72,7 @@ const given = new Map<string, string[]>(MATERIALS.map((m) => [m.name, []]));
 const rows: Row[] = [];
 let lootable = 0, nothing = 0;
 for (const m of monsters) {
-  const info: Info = { names: normalize(m.name), type: m.type, size: m.size, cr: m.cr, treasure: m.treasure };
+  const info: Info = { names: normalize(m.name), type: m.type, size: m.size, cr: m.cr, treasure: m.treasure, int: m.int, speaks: m.speaks };
   const loot = isLootable(info);
   if (loot) lootable++;
   const harvests: Row["harvests"] = {};
