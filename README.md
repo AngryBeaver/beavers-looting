@@ -71,7 +71,7 @@ list them otherwise.
 
 ![token-menu-search.png](media/token-menu-search.png)
 
-The crafting window opens with the recipe and the body filled in. A search shows a **?**: what the body carries is
+The crafting window opens with the recipe and the body filled in. A search shows a **?** for what the body carries (none when it carries nothing but dropped items): it is
 rolled when you start. A harvest shows all it can give, a chance marked *(maybe)* (an adult dragon's scales, a
 heartstone); the dice are rolled when you start.
 
@@ -154,12 +154,30 @@ The loot lands in the inventory as dnd5e loot (gemstone, treasure, material):
 
 ![inventory.png](media/inventory.png)
 
+## The Loot section of the NPC sheet
+The Gamemaster sees a **Loot** section on every NPC sheet, under Treasure:
+- What a dead body of it allows: Search the Body, Butcher, Skin, Take Trophies, Extract Venom, Draw Essence (only
+  those it allows).
+- **Search the Body** is yours to decide: a click cycles *by the rules* → *always* → *never*, for every body of the
+  actor. *Always*: it is searched like a creature that carries coins (with Beaver's Imbued Gear: and gear).
+- **Drop items** onto the section: a search of the body finds them, besides what it rolls. They are known: the
+  crafting window lists them as soon as the body is picked, the search's chat card too. They don't go into the
+  NPC's inventory (its items are made for its stat block and are never looted). Dropped on a token's sheet (an
+  unlinked token): that body only; on the actor from the sidebar: every body of it. The complete item is kept: it is
+  found as it was dropped, even if the original is changed or deleted later. The ✕ removes
+  one. A body with items to find can always be searched.
+- **Reset Loot**, once a body was searched or harvested: it can be searched and harvested again, its loot is rolled
+  anew, and the dropped items are found again. Next to it who did what ("Searched by Aria"), unless the setting
+  *Loot section: who searched* is off.
+
+![loot-section.png](media/loot-section.png)
+
 ## How a creature is recognized
 By its name (actor and token, whole words: "Giant Wolf Spider" is a spider), its type, size and challenge rating.
 Renamed tokens keep the name of their actor. A creature the rules don't know gives what its type gives (beasts
 bones and meat, fiends brimstone, undead grave dust …).
 
-The Gamemaster can make a body searchable and harvestable again:
+The Gamemaster can make a body searchable and harvestable again with **Reset Loot** on its sheet, or by a macro:
 ```js
 game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 ```
@@ -171,7 +189,9 @@ game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 
 ## For module developers
 `game.modules.get("beavers-looting").api`: `canLoot(actor, token)`, `canHarvest(kind, actor, token)`,
-`lootOf(actor, token)` (a body's loot: kept, else rolled now), `reset(token or actor)`, `describe(actor)`.
+`lootOf(actor, token)` (a body's loot: kept, else rolled now), `reset(token or actor)`, `describe(actor)`,
+`searchable(actor, token)` (by the rules or the Gamemaster's pin), `searchPin(actor)` ("always", "never" or none),
+`fixedItems(actor, token)` (the items dropped on its sheet: BSI components with the complete item as `jsonData`). The pin is the flag `beavers-looting.search` of the actor.
 
 Two hooks let a module add to what bodies give, without this module knowing it
 ([Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) uses them):
@@ -179,8 +199,9 @@ Two hooks let a module add to what bodies give, without this module knowing it
 // a body's loot is rolled (once): take from its worth, add items (Search the Body gives them) and essences (Draw Essence)
 // loot = { worth, coins: {}, carries, items: [], essences: [] }; worth in gp: what is left of it becomes the coins
 // (mixed coins, after the hook); carries false: no coins
-// an entry: a reference { uuid, name, img, qty, flags? }, a result of the crafting (its chat card shows it; flags go
-// onto the created item, Beaver's Crafting 5.3.2), or item data (created when it succeeds)
+// an entry: a reference { uuid, name, img, qty, flags?, component? }, a result of the crafting (its chat card shows it;
+// flags go onto the created item, Beaver's Crafting 5.3.2; component: a BSI component, the item is created from its
+// jsonData, as for the items dropped on the sheet), or item data (created when it succeeds)
 Hooks.on("beavers-looting.loot", (body, loot, waitFor) => {
   // body = { actor, token, info }; waitFor(promise): the loot waits for it
   if (body.info.type === "dragon") loot.items.push({ uuid: MY_DRAGON_TROPHY_UUID, name: "Dragon Trophy", img: "…", qty: 1 });

@@ -10,6 +10,45 @@
       "found": "{actor} took from {body}: {items}."
     },
     "nothing": "Nothing found.",
-    "maybe": "{name} (maybe)"
+    "maybe": "{name} (maybe)",
+    "settings": {
+      "showWho": {
+        "name": "Loot section: who searched",
+        "hint": "The Loot section of an NPC sheet (Gamemaster only) shows who searched or harvested the body, next to Reset Loot."
+      }
+    },
+    "sheet": {
+      "title": "Loot",
+      "pin": {
+        "always": "always",
+        "never": "never"
+      },
+      "search": {
+        "auto": "Can be searched (by the rules). Click: always.",
+        "off": "Can't be searched by the rules. Click: always.",
+        "always": "Always searched: it carries coins (and gear) like a creature that carries them. Click: never.",
+        "never": "Never searched. Click: by the rules."
+      },
+      "harvest": "A dead body of it can be harvested this way.",
+      "items": {
+        "actor": "Found on every body of {name}.",
+        "token": "Found on this body only.",
+        "remove": "Remove"
+      },
+      "drop": {
+        "label": "Drop items here: a search finds them",
+        "actor": "Every body of this actor: the search finds a copy of each item. The NPC's inventory stays as it is.",
+        "token": "This body only (this token): the search finds a copy of each item. The NPC's inventory stays as it is."
+      },
+      "done": {
+        "loot": "Searched by {name}",
+        "butcher": "Butchered by {name}",
+        "skin": "Skinned by {name}",
+        "trophy": "Trophies taken by {name}",
+        "venom": "Venom extracted by {name}",
+        "essence": "Essence drawn by {name}"
+      },
+      "reset": "Reset Loot"
+    }
   }
 }

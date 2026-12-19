@@ -15,7 +15,7 @@ let PACKAGE = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "
 
 const DIST = path.join(__dirname, "dist");
 const BUNDLE_DIR = path.join(__dirname, "package");
-const ASSET_DIRS = ["lang", "packs"];
+const ASSET_DIRS = ["lang", "packs", "css"];
 const BUNDLE_JS_PATH = "src/main.js";
 // every folder in packs-src is compiled into a LevelDB pack of the same name in packs/
 const PACK_SOURCES = path.join(__dirname, "packs-src");

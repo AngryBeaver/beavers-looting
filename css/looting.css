@@ -1,0 +1,19 @@
+/* the Loot section of the NPC sheet (src/sheet.ts), under Treasure */
+.beavers-looting-section .pill.beavers-looting-search { cursor: pointer; }
+.beavers-looting-section .pill.beavers-looting-off { opacity: 0.5; }
+.beavers-looting-section .pill.beavers-looting-pinned { outline: 1px solid var(--dnd5e-color-gold, #9f9275); }
+.beavers-looting-items { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.beavers-looting-item { display: flex; align-items: center; gap: 6px; font-size: var(--font-size-12, 12px); }
+.beavers-looting-item img { width: 20px; height: 20px; border: none; border-radius: 3px; flex: none; }
+.beavers-looting-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.beavers-looting-remove { cursor: pointer; opacity: 0.6; }
+.beavers-looting-remove:hover { opacity: 1; }
+.beavers-looting-drop {
+  margin-top: 4px; padding: 4px; border: 1px dashed var(--dnd5e-color-faint, #8888); border-radius: 4px;
+  text-align: center; font-size: var(--font-size-11, 11px); opacity: 0.7;
+}
+.beavers-looting-section.beavers-looting-over .beavers-looting-drop { opacity: 1; border-style: solid; }
+.beavers-looting-section { padding-bottom: 12px; }
+.beavers-looting-done { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: var(--font-size-11, 11px); }
+.beavers-looting-done span { opacity: 0.8; }
+.beavers-looting-done button { font-size: var(--font-size-11, 11px); line-height: 22px; min-height: 0; height: auto; flex: none; }

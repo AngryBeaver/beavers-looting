@@ -1,11 +1,20 @@
 # Changelog
 
+## 2.2.0 Not released yet
+- The Loot section of the NPC sheet, for the Gamemaster, under Treasure: what a dead body of it allows (Search the Body,
+  Butcher, Skin …, only those). Search the Body by the rules, always or never (a click; for every body of the actor).
+  Items dropped onto the section are found by the search, besides what it rolls (known: the recipe's preview lists
+  them, a "?" only when something is rolled; the search's chat card lists them), never put in the NPC's inventory: on
+  a token's sheet for that body, on the actor for every body of it. **Reset Loot** once a body was searched or
+  harvested, with who did it (setting *Loot section: who searched*). A dropped item is kept as a BSI component with
+  the complete item (`jsonData`): found as it was dropped, even if the original is changed or deleted later.
+- API: `searchable`, `searchPin`, `fixedItems`. A loot entry may carry a BSI `component`.
+
 ## 2.1.1
 - More creatures carry coins: besides humanoids and creatures with individual treasure, also every creature with a
   treasure of the Monster Manual 2024 (Arcana, Armaments, Implements, Relics) and every thinking creature (Intelligence 8
   or more, or speaking a language; "understands … but can't speak" is no language). Treasure "Any" (mostly the hoard of
-  a lair) counts only for thinking creatures. A Nothic, a Mind Flayer or a dragon (many take the shape of people) gives coins now; a
-  wyvern does not think, it does not. Never any coins: beasts,
+  a lair) counts only for thinking creatures. A Nothic, a Mind Flayer or a dragon (many take the shape of people) gives coins now; a wyvern does not think. Never any coins: beasts,
   plants, constructs, oozes, elementals; animals, also talking or clever ones (giant eagle, pegasus, worg, unicorn,
   pseudodragon …); creatures without a body to search (ghost, specter, wraith, banshee, will-o'-wisp …) and swarms.
 

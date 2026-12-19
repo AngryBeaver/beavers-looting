@@ -11,11 +11,13 @@
 //   essences. Other modules join in by two hooks (README "For module developers"):
 //     Hooks.on("beavers-looting.loot", (body, loot, waitFor) => …)    fill a body's loot when it is rolled
 //     Hooks.on("beavers-looting.offer", (kind, body, answer) => …)    answer.offer = true: offer the search or a harvest
+// - the Gamemaster decides on the NPC sheet (src/sheet.ts): Search the Body always or never, items a search finds, a reset
 // The AnyOfs and the recipe code of the compendiums call game.modules.get("beavers-looting").api.
 
 import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize, speaksOf } from "./rules.ts";
+import { fixedItems, lootEntryOf, registerSheet, searchPin } from "./sheet.ts";
 
 const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
@@ -51,7 +53,8 @@ export interface Loot {
   carries: boolean;
   /** the token it was rolled for: a copy of the token rolls its own */
   token?: string;
-  /** a reference { uuid, name, img, qty, flags? } (a result of the crafting, shown on its card) or item data */
+  /** a reference { uuid, name, img, qty, flags?, component? } (a result of the crafting, shown on its card; component: a
+   *  BSI component, the item is created from its jsonData) or item data (created after, a chat message of its own) */
   items: any[];
   essences: any[];
 }
@@ -158,8 +161,33 @@ function previewOf(material: Material, info: Info): { qty: number; maybe: boolea
 /** "Search the Body": a dead creature that carries something, not searched yet */
 function canLoot(actor: any, token?: any): boolean {
   if (!isDead(actor) || doneBy(actor, token, "loot")) return false;
+  return searchable(actor, token);
+}
+
+/**
+ * can a body of this creature be searched (dead or alive, searched or not): the Gamemaster's pin (always, never) decides
+ * above all; items dropped on its sheet are found; else what it carries (coins, and what other modules offer: gear)
+ */
+function searchable(actor: any, token?: any): boolean {
+  const pin = searchPin(actor);
+  if (pin) return pin === "always";
+  if (fixedItems(actor, token?.document ?? token ?? actor?.token).length) return true;
+  const info = describe(actor, token);
+  return rollsLoot(actor, token);
+}
+
+/** does a search of this body find anything rolled (coins, gear), besides the items dropped on its sheet */
+function rollsLoot(actor: any, token?: any): boolean {
+  const pin = searchPin(actor);
+  if (pin) return pin === "always";
   const info = describe(actor, token);
   return isLootable(info) || offeredByOthers("loot", actor, token, info);
+}
+
+/** can a body of this creature be harvested this way (dead or alive, harvested or not) */
+function canGiveAny(kind: HarvestKind, actor: any, token?: any): boolean {
+  const info = describe(actor, token);
+  return canGive(kind, info) || offeredByOthers(kind, actor, token, info);
 }
 
 /** another module offers it (hook "beavers-looting.offer"), e.g. gear on a troll, essences of a wolf */
@@ -204,7 +232,12 @@ const othersAddLoot = (): boolean => !!(Hooks as any).events?.[`${MODULE}.loot`]
  */
 function addLoot(ctx: any, entries: any[], chosen: Chosen): number {
   for (const e of entries) {
-    if (e?.uuid) ctx.results.add({ kind: "item", ref: e.uuid, name: e.name, img: e.img, qty: Number(e.qty) || 1, ...(e.flags ? { data: { flags: e.flags } } : {}) });
+    // a BSI component (an item dropped on the sheet): the result is created from it (its jsonData), with the flags
+    if (e?.component) {
+      const data: any = { component: { ...e.component, quantity: Number(e.qty) || 1 } };
+      if (e.flags) data.flags = e.flags;
+      ctx.results.add({ kind: "item", ref: e.component.uuid || e.uuid || "", name: e.name, img: e.img, qty: Number(e.qty) || 1, data });
+    } else if (e?.uuid) ctx.results.add({ kind: "item", ref: e.uuid, name: e.name, img: e.img, qty: Number(e.qty) || 1, ...(e.flags ? { data: { flags: e.flags } } : {}) });
     else if (e) (chosen.items ??= []).push(e);
   }
   return entries.filter(Boolean).length;
@@ -237,7 +270,10 @@ async function lootOf(body: Body): Promise<Loot> {
   const kept = token?.getFlag?.(MODULE, LOOT_FLAG);
   if (kept && (!kept.token || kept.token === token?.id)) return upgraded(kept);
   const info = describe(body.actor, body.token);
-  const loot: Loot = { worth: rollWorth(info), coins: {}, carries: isLootable(info), items: [], essences: [] };
+  // the Gamemaster's pin "always": it carries coins; the items dropped on its sheet are found (a copy each)
+  const carries = searchPin(body.actor) === "always" || isLootable(info);
+  const fixed = fixedItems(body.actor, token).map((d) => lootEntryOf(d));
+  const loot: Loot = { worth: rollWorth(info), coins: {}, carries, items: fixed, essences: [] };
   const waits: Promise<unknown>[] = [];
   try {
     Hooks.callAll(`${MODULE}.loot`, { actor: body.actor, token, info }, loot, (p: unknown) => { waits.push(Promise.resolve(p)); });
@@ -298,7 +334,12 @@ async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean):
   const info = describe(body.actor, body.token);
   const chosen: Chosen = { body: body.token?.uuid, name: body.token?.name ?? body.actor.name };
   if (kind === "loot") {
-    if (preview) addUnknown(ctx);
+    if (preview) {
+      // the items the Gamemaster dropped on its sheet are known: shown as they are; what is rolled is a "?", only
+      // when there is something to roll (a wolf with a dropped sword: the sword only)
+      addLoot(ctx, fixedItems(body.actor, body.token).map((d) => lootEntryOf(d)), { name: chosen.name });
+      if (rollsLoot(body.actor, body.token)) addUnknown(ctx);
+    }
     else {
       // all of it is a result of the crafting: its chat card and the crafting stored on the actor show it
       const band = bandOf(info.cr);
@@ -423,8 +464,19 @@ Hooks.once("ready", () => {
 });
 
 Hooks.once("init", () => {
+  (game as any).settings.register(MODULE, "showWho", {
+    name: i18n("settings.showWho.name"),
+    hint: i18n("settings.showWho.hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+  registerSheet({ searchable: (actor) => searchable(actor), canGiveAny: (kind, actor) => canGiveAny(kind, actor), resetBody: reset });
   (game as any).modules.get(MODULE).api = {
-    canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead,
+    canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead, searchable, searchPin,
+    /** the items a search of this body always finds (dropped on its sheet by the Gamemaster) */
+    fixedItems: (actor: any, token?: any) => fixedItems(actor, tokenOf(actor, token)),
     /** the loot of a body (actor, token?): kept on its token, else rolled now */
     lootOf: (actor: any, token?: any) => lootOf({ actor, token: tokenOf(actor, token) }),
   };
