@@ -1,6 +1,21 @@
 # Changelog
 
-## 2.2.0 Not released yet
+## 2.3.0
+- Needs Beaver's Crafting 5.5.0 or newer.
+- A click starts it: every recipe (Search the Body, Butcher, Skin, Take Trophies, Extract
+  Venom, Draw Essence) starts the moment you pick it in the token menu, without the crafting window. The menu shows the
+  check under the name (with checks on). The window still opens when there is something to choose (with checks on,
+  Take Trophies: Survival or Medicine).
+- A harvest needs no check by default: it simply succeeds and gives what the body has, nothing is rolled. The checks
+  (Survival, Medicine, Nature, Arcana, Religion, the Poisoner's Kit) are opt-in: world setting *Harvest with a check*.
+  Before, every harvest had its check.
+
+  ![token-menu-atonce.png](media/token-menu-atonce.png) ![token-menu-checks.png](media/token-menu-checks.png)
+- The body is the token that was chosen (Beaver's Crafting names it): a search or harvest started on a client
+  without a canvas (a mobile with Beaver's Mobile Pawn, `craft(…, { token })`) marks the body; of a linked actor with
+  several tokens the chosen one, not the first.
+
+## 2.2.0
 - The Loot section of the NPC sheet, for the Gamemaster, under Treasure: what a dead body of it allows (Search the Body,
   Butcher, Skin …, only those). Search the Body by the rules, always or never (a click; for every body of the actor).
   Items dropped onto the section are found by the search, besides what it rolls (known: the recipe's preview lists

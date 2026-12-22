@@ -15,6 +15,10 @@
       "showWho": {
         "name": "Loot section: who searched",
         "hint": "The Loot section of an NPC sheet (Gamemaster only) shows who searched or harvested the body, next to Reset Loot."
+      },
+      "checks": {
+        "name": "Harvest with a check",
+        "hint": "Butcher, Skin, Take Trophies, Extract Venom and Draw Essence need a check (Survival, Medicine, Nature, Arcana, Religion or the Poisoner's Kit; the DC by size or challenge rating); a failed check gives nothing. Off: a click on the body and the harvest succeeds, nothing is rolled."
       }
     },
     "sheet": {

@@ -13,10 +13,14 @@ Search and harvest dead creatures (dnd5e). Right-click a dead creature next to y
 Only what fits the creature is offered: a bear gives meat, a pelt, bones, fangs and claws; a giant spider venom and
 silk; a fire elemental a fire mote; a bandit coins. Each body can be searched once, and each harvest gets one try.
 
+A click starts it, no window, no dice: a harvest simply succeeds. **Checks are opt-in**: turn on the world setting
+*Harvest with a check* and every harvest asks for its check (Survival, Medicine, Nature, Arcana, Religion or the
+Poisoner's Kit); a failed check gives nothing.
+
 
 ![token-menu.png](media/token-menu.png)
 
-Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.1.4 or newer): every action is a
+Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.5.0 or newer): every action is a
 recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
 
 ## With Beaver's Imbued Gear (recommended)
@@ -26,7 +30,7 @@ With [Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) 
   Search the Body is then also offered on creatures that carry gear but no coins (a troll, a medusa).
 - **Draw Essence** gives essences to put in those sockets, besides the motes and dusts, on any dead creature: part of
   what a body is worth comes as essences of what the creature stands out for (a troll's Renewal, a red dragon's Fire
-  Ward). One try: a failed check loses them.
+  Ward). One try: with checks on, a failed check loses them.
 - The loot of a body is rolled once, by whichever of the two comes first: Search the Body gives the coins left and the
   gear, Draw Essence the essences; either order gives the same. The chat card shows the sockets of the gear found.
 
@@ -71,13 +75,22 @@ list them otherwise.
 
 ![token-menu-search.png](media/token-menu-search.png)
 
-The crafting window opens with the recipe and the body filled in. A search shows a **?** for what the body carries (none when it carries nothing but dropped items): it is
+**A click starts it**: picking one in the menu starts it at once, without the crafting window (a ⚡ in the menu).
+A harvest needs no check: it simply succeeds, nothing is rolled. Checks are yours to turn on: world setting *Harvest
+with a check*. Then the menu shows the check under each name, and the window opens when there is something to
+choose: Take Trophies asks for Survival or Medicine.
+
+![token-menu-atonce.png](media/token-menu-atonce.png) ![token-menu-checks.png](media/token-menu-checks.png)
+
+*Left: by default, no checks. Right: with Harvest with a check.*
+
+When it opens, the crafting window shows the recipe with the body filled in. A search shows a **?** for what the body carries (none when it carries nothing but dropped items): it is
 rolled when you start. A harvest shows all it can give, a chance marked *(maybe)* (an adult dragon's scales, a
 heartstone); the dice are rolled when you start.
 
 ![search-window.png](media/search-window.png)
 
-**When the loot arrives**: at once. The check is rolled and everything arrives, the coins too, whatever Beaver's
+**When the loot arrives**: at once. The check (if on) is rolled and everything arrives, the coins too, whatever Beaver's
 Crafting's setting *Time to craft* is. The chat card lists all of it (or says *Nothing found*), and so does the
 crafting kept on the actor.
 
@@ -120,7 +133,7 @@ merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its
 ![compendium-looting.png](media/compendium-looting.png) ![compendium-tables.png](media/compendium-tables.png)
 
 ## Harvesting
-| Recipe | Gives | Check (one try) |
+| Recipe | Gives | Check (one try; setting *Harvest with a check*) |
 |---|---|---|
 | Butcher | meat, one kind per body; more portions the larger the creature | Survival, DC by size (Tiny 8 … Gargantuan 16) |
 | Skin | a hide, fur, feathers or chitin; dragons give scales | Survival, DC by size |
@@ -128,7 +141,8 @@ merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its
 | Extract Venom | venom, glands, silk, ink: one dose | Nature, or the Poisoner's Kit when you carry one, DC by challenge rating + 2 |
 | Draw Essence | motes of the elements, ichor, dust, dragon blood; more the higher the challenge rating | Arcana; fiends, celestials and undead Religion; plants, oozes and beasts Nature |
 
-Fail the check and that part of the body is ruined: it can't be tried again.
+Without the setting there is no check: the harvest succeeds. With it, fail the check and that part of the body is
+ruined: it can't be tried again.
 
 ![skin-window.png](media/skin-window.png) ![trophy-window.png](media/trophy-window.png)
 

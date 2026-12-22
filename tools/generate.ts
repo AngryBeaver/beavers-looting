@@ -136,6 +136,9 @@ function recipe({ packName, name, img, folder, kind, body, checks, instruction }
     folder: "Loot",
     instruction,
     activation: ["tokenContext"],
+    // a click on the body starts it, no crafting window (Beaver's Crafting 5.5.0; the window opens when there is something
+    // to choose: the check of Take Trophies)
+    activationOptions: { tokenContext: { atOnce: true } },
     // a search or a harvest simply happens, whatever the world setting "Time to craft" is
     time: "instantly",
     requires: [{ id: "1", options: [{

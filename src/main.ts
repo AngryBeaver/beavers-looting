@@ -286,11 +286,17 @@ async function lootOf(body: Body): Promise<Loot> {
   return loot;
 }
 
-/** the body chosen in Required: the token's actor (unlinked tokens: the token's own actor) */
+/**
+ * the body chosen in Required: the token's actor (unlinked tokens: the token's own actor) and its token. Crafting 5.5.0
+ * names the token of the choice: found without a canvas (Beaver's Mobile Pawn: a mobile), of a linked actor the right one
+ */
 async function bodyOf(ingredient: any): Promise<Body | undefined> {
   if (ingredient?.kind !== "actor" || !ingredient.ref) return undefined;
   const actor: any = await fromUuid(ingredient.ref);
-  return actor ? { actor, token: tokenOf(actor) } : undefined;
+  if (!actor) return undefined;
+  const tokenUuid = ingredient.data?.component?.flags?.["beavers-crafting"]?.token;
+  const token: any = tokenUuid ? await fromUuid(tokenUuid).catch(() => undefined) : undefined;
+  return { actor, token: token ?? tokenOf(actor) };
 }
 
 /**
@@ -371,7 +377,8 @@ async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean):
       if (!preview) addLoot(ctx, (await lootOf(body)).essences, chosen);
       else if (othersAddLoot()) addUnknown(ctx);
     }
-    ctx.checks = checkFor(kind, info, ctx.actor);
+    // the world setting "Harvest with a check" (opt-in): without it a harvest simply succeeds, nothing is rolled
+    ctx.checks = (game as any).settings.get(MODULE, "checks") ? checkFor(kind, info, ctx.actor) : undefined;
   }
   ctx.data[MODULE] = chosen;
 }
@@ -471,6 +478,14 @@ Hooks.once("init", () => {
     config: true,
     type: Boolean,
     default: true,
+  });
+  (game as any).settings.register(MODULE, "checks", {
+    name: i18n("settings.checks.name"),
+    hint: i18n("settings.checks.hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
   });
   registerSheet({ searchable: (actor) => searchable(actor), canGiveAny: (kind, actor) => canGiveAny(kind, actor), resetBody: reset });
   (game as any).modules.get(MODULE).api = {

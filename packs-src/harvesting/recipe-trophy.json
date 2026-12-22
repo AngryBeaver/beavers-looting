@@ -54,6 +54,11 @@
         "activation": [
           "tokenContext"
         ],
+        "activationOptions": {
+          "tokenContext": {
+            "atOnce": true
+          }
+        },
         "time": "instantly",
         "requires": [
           {
