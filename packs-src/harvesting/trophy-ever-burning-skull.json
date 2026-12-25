@@ -24,10 +24,10 @@
       "units": "lb"
     },
     "price": {
-      "value": 100,
+      "value": 8,
       "denomination": "gp"
     },
-    "rarity": "uncommon",
+    "rarity": "common",
     "identified": true,
     "unidentified": {
       "description": ""

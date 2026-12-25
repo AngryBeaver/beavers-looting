@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.4.0
+- **Trophies are worth far less plain:** 2 gp a CR (1 gp at least), doubled for a legendary creature (were 5 gp to
+  50,000 gp). A trophy is priced by the creature it was taken from, and its description says so: "Taken from Owlbear
+  (CR 3)." With Beaver's Imbued Gear a magical one costs its power on top.
+- A trophy taken from a body is never stacked onto another of its kind (each has its own creature and price).
+- With Beaver's Imbued Gear 1.6.0 or newer: a trophy taken from a body (Take Trophies, Skin, Draw Essence) carries the
+  body's challenge rating and whether it was met alone (`flags["beavers-imbued-gear"].cr`, `.solo`). Imbued Gear rolls
+  by them whether the trophy is magical; before, it went by the trophy's own monster and the Gamemaster typed the CR.
+- **Slaad Tongue** (was Slaad Tadpole Tongue): the trophy of the grown slaads (Red, Blue, Green …), CR 8, no longer of
+  the tadpole. With Beaver's Imbued Gear it needs 1.6.1 or newer.
+- A trophy only from the monster it belongs to: a Troll Limb gives no Troll's Regrowing Hand, the Archfiend Essence
+  comes only from a creature of CR 20 or more (not from a Minotaur of Baphomet).
+
 ## 2.3.0
 - Needs Beaver's Crafting 5.5.0 or newer.
 - A click starts it: every recipe (Search the Body, Butcher, Skin, Take Trophies, Extract

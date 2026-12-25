@@ -23,8 +23,9 @@ const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** a whole word (or words) of the names: "imp" fits "imp", not "impact" */
 export const hasWord = (names: string, word: string): boolean => new RegExp(`(^|[^a-z'])${escape(word)}(e?s)?($|[^a-z'])`).test(names);
 
-/** match: { names, types, not } — any name or any type fits, none of "not" */
+/** match: { names, types, not, minCr } — any name or any type fits, none of "not", of CR minCr or more */
 export function fits(match: Match, info: Info): boolean {
+  if (match.minCr !== undefined && (Number(info.cr) || 0) < match.minCr) return false;
   if (match.not?.some((w) => hasWord(info.names, w))) return false;
   return (match.types ?? []).includes(info.type) || (match.names ?? []).some((w) => hasWord(info.names, w));
 }

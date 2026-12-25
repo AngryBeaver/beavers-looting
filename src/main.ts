@@ -14,7 +14,7 @@
 // - the Gamemaster decides on the NPC sheet (src/sheet.ts): Search the Body always or never, items a search finds, a reset
 // The AnyOfs and the recipe code of the compendiums call game.modules.get("beavers-looting").api.
 
-import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
+import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, rarityOf, trophyValue, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize, speaksOf } from "./rules.ts";
 import { fixedItems, lootEntryOf, registerSheet, searchPin } from "./sheet.ts";
@@ -244,12 +244,82 @@ function addLoot(ctx: any, entries: any[], chosen: Chosen): number {
 }
 
 /** a result: an item or a roll table of our compendiums, by name; added to the crafting (1) */
-async function addResult(ctx: any, packId: string, name: string, qty: number, type: "Item" | "RollTable" = "Item", label?: string): Promise<number> {
+async function addResult(ctx: any, packId: string, name: string, qty: number, type: "Item" | "RollTable" = "Item", label?: string, flags?: any): Promise<number> {
   const entry = (await indexOf(packId)).find((e) => e.name === name);
   if (!entry) throw new Error(i18n("missing", { name, pack: packId }));
   const ref = entry.uuid ?? `Compendium.${packId}.${type}.${entry._id}`;
-  ctx.results.add({ kind: type === "RollTable" ? "table" : "item", ref, name: label ?? entry.name, img: entry.img, qty });
+  ctx.results.add({ kind: type === "RollTable" ? "table" : "item", ref, name: label ?? entry.name, img: entry.img, qty, ...(flags ? { data: { flags } } : {}) });
   return 1;
+}
+
+const IMBUED_GEAR = "beavers-imbued-gear";
+
+/** a legendary creature: legendary actions or resistance (its trophy is worth twice as much) */
+function isLegendary(actor: any): boolean {
+  const r = actor?.system?.resources ?? {};
+  return (Number(r.legact?.max) || 0) > 0 || (Number(r.legres?.max) || 0) > 0;
+}
+
+/** 2.4.0: where a trophy came from (flags.beavers-looting.from): the creature, its CR, legendary; its price follows them */
+export interface From {
+  name: string;
+  cr: number;
+  legendary: boolean;
+  /** gp: trophyValue of the body */
+  price: number;
+}
+
+/**
+ * 2.4.0: the flags of a trophy taken from a body: where it came from (its price, the line "Taken from …"), and what
+ * Beaver's Imbued Gear rolls it by (is it magical): the CR and whether the creature was met alone (Imbued Gear's isSolo:
+ * legendary, a lair, the only one of its kind in the fight; only with Imbued Gear active)
+ */
+function trophyFlags(body: Body, info: Info): any {
+  const legendary = isLegendary(body.actor);
+  const from: From = { name: body.actor?.name ?? "", cr: info.cr, legendary, price: trophyValue(info.cr, legendary) };
+  const flags: any = { [MODULE]: { from } };
+  const imbued = (game as any).modules.get(IMBUED_GEAR);
+  if (imbued?.active) {
+    const isSolo = imbued.api?.isSolo;
+    flags[IMBUED_GEAR] = { cr: info.cr, ...(typeof isSolo === "function" ? { solo: !!isSolo(body.actor, body.token) } : {}) };
+  }
+  return flags;
+}
+
+const crText = (cr: number): string => (cr === 0.125 ? "1/8" : cr === 0.25 ? "1/4" : cr === 0.5 ? "1/2" : String(cr));
+const FROM_P = `${MODULE}-from`;
+
+/**
+ * preCreateItem: a trophy taken from a body gets its price (by the body) and the line "Taken from …". Beaver's Imbued
+ * Gear may have priced it already (a magical trophy costs its power on top; it reads the price from the same flag):
+ * then only the line.
+ */
+function trophyOnCreate(item: any) {
+  const from: From | undefined = item.flags?.[MODULE]?.from;
+  if (!from?.name && from?.price === undefined) return;
+  const update: Record<string, unknown> = {};
+  const description = String(item.system?.description?.value ?? "");
+  if (from.name && !description.includes(FROM_P)) {
+    const escape = (s: string): string => (foundry.utils as any).escapeHTML(s);
+    update["system.description.value"] = `${description}<p class="${FROM_P}"><em>${i18n("from", { name: escape(from.name), cr: crText(from.cr) })}</em></p>`;
+  }
+  if (item.flags?.[IMBUED_GEAR]?.plainPrice === undefined && Number.isFinite(from.price)) {
+    update["system.price.value"] = from.price;
+    update["system.price.denomination"] = "gp";
+    update["system.rarity"] = rarityOf(from.price);
+  }
+  if (Object.keys(update).length) item.updateSource(update);
+}
+
+/** a trophy that knows where it came from is never stacked onto another (its price, its magic are its own) */
+function registerNoStacking() {
+  const bsi = (globalThis as any).beaversSystemInterface;
+  if (!bsi?.addExtension) return;
+  const taken = (c: any) => !!c?.flags?.[MODULE]?.from;
+  bsi.addExtension(MODULE, {
+    componentAddFlags: ["from"],
+    componentIsSame: (a: any, b: any, same: boolean) => same && !taken(a) && !taken(b),
+  });
 }
 
 /** what a body is worth in gp: its challenge rating (worthOf) times its luck */
@@ -370,7 +440,7 @@ async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean):
         continue;
       }
       const quantity = await quantityOf(material, info, false);
-      if (quantity > 0) await addResult(ctx, PACKS.harvest, material.name, quantity);
+      if (quantity > 0) await addResult(ctx, PACKS.harvest, material.name, quantity, "Item", undefined, material.trophy ? trophyFlags(body, info) : undefined);
     }
     // what other modules add to the body's loot (Imbued Gear: essences)
     if (kind === "essence") {
@@ -462,7 +532,16 @@ async function reset(body: any): Promise<void> {
   if (token?.getFlag(MODULE, LOOT_FLAG)) await token.unsetFlag(MODULE, LOOT_FLAG);
 }
 
+Hooks.on("preCreateItem", (item: any) => {
+  try {
+    trophyOnCreate(item);
+  } catch (e) {
+    console.error("Beaver's Looting | trophy", e);
+  }
+});
+
 Hooks.once("ready", () => {
+  registerNoStacking();
   (game as any).socket.on(SOCKET, (data: { action?: string; uuid: string; kind: Kind; by: string; flags?: Record<string, unknown> }) => {
     if (!(game as any).users.activeGM?.isSelf) return;
     if (data?.action === "done") setDone(data.uuid, data.kind, data.by).catch((e) => console.error("Beaver's Looting |", e));

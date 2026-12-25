@@ -30,11 +30,13 @@ export interface Band {
   curio: number;
 }
 
-/** which creatures fit: any of the names (whole words) or types, none of "not" */
+/** which creatures fit: any of the names (whole words) or types, none of "not", of CR minCr or more */
 export interface Match {
   names?: string[];
   types?: string[];
   not?: string[];
+  /** 2.4.0: the least challenge rating (a lord's trophy: not from a minotaur named after it) */
+  minCr?: number;
 }
 
 export interface Material {
@@ -58,8 +60,8 @@ export interface Material {
   trophy?: boolean;
 }
 
-/** [name, icon, kind, monsters (names), CR, legendary, use] */
-export type TrophyRow = [string, string, HarvestKind, string[], number, boolean, string];
+/** [name, icon, kind, monsters (names), CR, legendary, use, more of the match (not, minCr)] */
+export type TrophyRow = [string, string, HarvestKind, string[], number, boolean, string, Omit<Match, "names" | "types">?];
 
 export interface DragonAge {
   word: string;
@@ -101,7 +103,7 @@ export const BANDS: Band[] = [
 ];
 export const bandOf = (cr: number): Band => BANDS.find((b) => (Number(cr) || 0) <= b.max) ?? BANDS[BANDS.length - 1];
 /* ---------------------------------------------------------------- */
-/*  Coins (decided 2026-12-17)                                       */
+/*  Coins                                                            */
 /* ---------------------------------------------------------------- */
 
 /**
@@ -440,15 +442,17 @@ export const MATERIALS: Material[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/*  Trophies of one monster: [name, icon, kind, monsters, CR, legendary, use]
-/*  monsters: names that fit (whole words). The value follows the CR (see trophyValue).
+/*  Trophies of one monster: [name, icon, kind, monsters, CR, legendary, use, more of the match]
+/*  monsters: names that fit (whole words); more: names that don't (not), the least CR (minCr). The value follows the
+/*  CR (see trophyValue).
 /* ---------------------------------------------------------------- */
 export const TROPHIES: TrophyRow[] = [
   // SRD 5.2
   ["Aboleth Mucus", "commodities/materials/slime-thick-blue", "essence", ["aboleth"], 10, true, "Water breathing, mind control."],
   ["Nothic's Weeping Eye", "commodities/biological/eye-purple", "trophy", ["nothic"], 2, false, "Arcane sight and divination."],
   ["Babbling Tongue", "commodities/biological/tongue-violet", "trophy", ["gibbering mouther"], 2, false, "Confusion, tongues."],
-  ["Slaad Tadpole Tongue", "commodities/biological/tongue-red", "trophy", ["slaad tadpole", "slaad"], 0.125, false, "Chaos magic, polymorph."],
+  // 2.4.0: the grown slaads' (Red 5, Blue 7, Green 8 …), no longer the tadpole's (CR 1/8)
+  ["Slaad Tongue", "commodities/biological/tongue-red", "trophy", ["slaad"], 8, false, "Chaos magic, polymorph.", { not: ["tadpole"] }],
   ["Cloaker Wing Membrane", "commodities/biological/wing-lizard-purple", "skin", ["cloaker"], 8, false, "Cloaks of shadow, gliding."],
   ["Basilisk Eye", "commodities/biological/eye-lizard-green", "trophy", ["basilisk"], 3, false, "Flesh to stone and stone salve."],
   ["Medusa's Serpent Lock", "commodities/biological/tail-scaled-green", "trophy", ["medusa"], 6, false, "Petrification, snake charming."],
@@ -461,7 +465,7 @@ export const TROPHIES: TrophyRow[] = [
   ["Purple Worm Stinger", "commodities/biological/stinger-insect-pink", "venom", ["purple worm"], 15, false, "Deadly poison."],
   ["Remorhaz Heat Plate", "commodities/stone/ore-chunk-magma-brown", "skin", ["remorhaz"], 11, false, "Armor that keeps you warm, forge fire."],
   ["Hydra Blood", "consumables/potions/bottle-bulb-corked-glowing-red", "essence", ["hydra"], 8, false, "Regeneration and healing."],
-  ["Troll's Regrowing Hand", "commodities/biological/hand-clawed-green", "trophy", ["troll"], 5, false, "Regeneration; keep it in a jar."],
+  ["Troll's Regrowing Hand", "commodities/biological/hand-clawed-green", "trophy", ["troll"], 5, false, "Regeneration; keep it in a jar.", { not: ["limb"] }],
   ["Unicorn Horn", "commodities/treasure/horn-spiral-pink", "trophy", ["unicorn"], 5, true, "Cures poison and disease. Taking it is a crime in many lands."],
   ["Pegasus Feather", "commodities/materials/feather-white", "skin", ["pegasus"], 2, false, "Flying, feather fall."],
   ["Couatl Rainbow Feather", "commodities/materials/feather-colored-green", "skin", ["couatl"], 4, false, "Truth and protection."],
@@ -540,7 +544,7 @@ export const TROPHIES: TrophyRow[] = [
   ["Frost Gland", "magic/water/heart-ice-freeze", "venom", ["frost salamander"], 9, false, "Cold weapons."],
   ["Archfiend Essence", "magic/unholy/orb-swirling-pink", "essence",
     ["baphomet", "demogorgon", "fraz-urb'luu", "graz'zt", "juiblex", "orcus", "yeenoghu", "zuggtmoy", "bael", "geryon", "hutijin", "moloch", "titivilus", "zariel"],
-    26, true, "The power of a lord of the Lower Planes. Legendary crafting."],
+    26, true, "The power of a lord of the Lower Planes. Legendary crafting.", { minCr: 20 }],
   ["Seasonal Blossom", "commodities/flowers/blooms-purple", "essence", ["eladrin"], 10, false, "Fey magic of the four seasons."],
   ["Giant Strider Fire Plume", "commodities/materials/feather-red", "skin", ["giant strider"], 1, false, "Fire resistance."],
   // Monster Manual (2014): monsters that are not in the SRD; neutral names for the items
@@ -563,12 +567,10 @@ export const TROPHIES: TrophyRow[] = [
   ["Empyrean Ichor", "magic/holy/chalice-glowing-gold", "essence", ["empyrean"], 23, true, "The blood of a god's child. Legendary crafting."],
 ];
 
-/** value of a trophy by CR, doubled for legendary or unique creatures */
-const CR_VALUE = [[0, 5], [0.125, 5], [0.25, 10], [0.5, 15], [1, 25], [2, 50], [3, 75], [4, 100], [5, 150], [6, 200],
-  [7, 250], [8, 300], [9, 400], [10, 500], [11, 750], [12, 1000], [13, 1250], [14, 1500], [15, 2000], [16, 2500],
-  [17, 3000], [18, 4000], [19, 5000], [20, 6000], [21, 7500], [22, 9000], [23, 10000], [24, 12500], [30, 25000]];
+/** 2.4.0: value of a plain trophy, 2 gp a CR (1 gp at least), doubled for legendary creatures: a curiosity like the
+ *  other materials (what a magical one is worth: Beaver's Imbued Gear) */
 export function trophyValue(cr: number, legendary: boolean): number {
-  const value = [...CR_VALUE].reverse().find(([c]) => cr >= c)?.[1] ?? 5;
+  const value = Math.max(1, Math.round(2 * (Number(cr) || 0)));
   return legendary ? value * 2 : value;
 }
 /** rarity of an item by its value (dnd5e rarity keys): everything has one, the cheap ones are common */
@@ -582,8 +584,8 @@ export function rarityOf(value: number): string {
 
 /** all harvest materials, trophies included, with their final value and full icon path */
 export function allMaterials(): Material[] {
-  const trophies = TROPHIES.map(([name, img, kind, names, cr, legendary, use]): Material => ({
-    name, img, kind, value: trophyValue(cr, legendary), cr, legendary, trophy: true, match: { names }, use,
+  const trophies = TROPHIES.map(([name, img, kind, names, cr, legendary, use, more]): Material => ({
+    name, img, kind, value: trophyValue(cr, legendary), cr, legendary, trophy: true, match: { names, ...more }, use,
   }));
   return [...MATERIALS, ...trophies].map((m) => ({ ...m, img: m.img.startsWith("icons/") ? m.img : `icons/${m.img}.webp` }));
 }

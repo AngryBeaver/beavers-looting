@@ -33,6 +33,10 @@ With [Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) 
   Ward). One try: with checks on, a failed check loses them.
 - The loot of a body is rolled once, by whichever of the two comes first: Search the Body gives the coins left and the
   gear, Draw Essence the essences; either order gives the same. The chat card shows the sockets of the gear found.
+- **Trophies** (Take Trophies, and a trophy from Skin or Draw Essence) carry the challenge rating of the body they came
+  from and whether it was met alone. Imbued Gear (1.6.0 or newer) rolls by them whether a trophy is magical: the
+  mightier the body, the likelier; a creature met alone (legendary, in its lair, or the only one of its kind in the
+  fight) more so.
 
 ![chat-search-gear.png](media/chat-search-gear.png) ![chat-essence.png](media/chat-essence.png)
 

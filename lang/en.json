@@ -10,6 +10,7 @@
       "found": "{actor} took from {body}: {items}."
     },
     "nothing": "Nothing found.",
+    "from": "Taken from {name} (CR {cr}).",
     "maybe": "{name} (maybe)",
     "settings": {
       "showWho": {

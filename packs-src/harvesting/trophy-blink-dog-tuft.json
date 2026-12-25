@@ -24,7 +24,7 @@
       "units": "lb"
     },
     "price": {
-      "value": 10,
+      "value": 1,
       "denomination": "gp"
     },
     "rarity": "common",
