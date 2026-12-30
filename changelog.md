@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.0
+- **Loot goes to the party:** with Beaver's Crafting 5.7.0 or newer and a shared inventory (Beaver's Party Stash, or a
+  party actor: Beaver's Crafting's setting *Shared inventory*), everything a search or harvest gives goes there: coins,
+  items, gems, curios, materials, trophies and essences. The recipes are set to *Results go to: The shared inventory*.
+  Without a shared inventory, or for a looter outside the party, it goes to the looter as before.
+- To keep loot with the looter: set *Results go to* of a recipe back to the crafter (a world copy of the recipe), or
+  set Beaver's Crafting's *Shared inventory* to *None*.
+- Recommends Beaver's Party Stash (1.1.0 or newer).
+
 ## 2.4.0
 - **Trophies are worth far less plain:** 2 gp a CR (1 gp at least), doubled for a legendary creature (were 5 gp to
   50,000 gp). A trophy is priced by the creature it was taken from, and its description says so: "Taken from Owlbear

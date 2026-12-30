@@ -141,6 +141,9 @@ function recipe({ packName, name, img, folder, kind, body, checks, instruction }
     activationOptions: { tokenContext: { atOnce: true } },
     // a search or a harvest simply happens, whatever the world setting "Time to craft" is
     time: "instantly",
+    // loot is the party's: into the shared inventory when there is one (Beaver's Crafting 5.7.0: a party stash or a
+    // party actor), else to the looter. The GM can set "Results go to" of a recipe back to the crafter.
+    resultsTo: "shared",
     requires: [{ id: "1", options: [{
       kind: "anyOf", ref: body.component.uuid, qty: 1, name: body.component.name, img: body.component.img,
       data: { component: body.component },

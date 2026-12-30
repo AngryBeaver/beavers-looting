@@ -464,26 +464,34 @@ async function begin(kind: Kind, ctx: any): Promise<void> {
  * A search stored by looting 1.0 (time to craft "by interaction") calls finish(kind, chosen, actor, success).
  */
 async function finish(kind: Kind, ctx: any, success: any, storedSuccess?: boolean): Promise<void> {
-  if (ctx?.data) return give(kind, ctx.data[MODULE], ctx.actor, success);
+  if (ctx?.data) return give(kind, ctx.data[MODULE], ctx.actor, success, receiverOf(ctx));
   return give(kind, ctx, success, !!storedSuccess);
 }
 
 /**
- * a search or a harvest that succeeded: item data of other modules' loot (references are results of the crafting);
- * a search stored by looting 1.x: its coins
+ * who gets what a search or harvest gives outside the crafting's results (item data of other modules): where the
+ * recipe sends its results ("Results go to: The shared inventory", Beaver's Crafting 5.7.0), else the looter
  */
-async function give(kind: Kind, chosen: Chosen | undefined, crafter: any, success: boolean): Promise<void> {
+function receiverOf(ctx: any): any {
+  return (ctx.recipe?.resultsTo === "shared" && ctx.sharedActor) || ctx.actor;
+}
+
+/**
+ * a search or a harvest that succeeded: item data of other modules' loot (references are results of the crafting);
+ * a search stored by looting 1.x: its coins. receiver: who gets them (the shared inventory or the crafter)
+ */
+async function give(kind: Kind, chosen: Chosen | undefined, crafter: any, success: boolean, receiver: any = crafter): Promise<void> {
   if (!success || !chosen) return;
   const escape = (s: string): string => (foundry.utils as any).escapeHTML(s);
   const lines: string[] = [];
   if (kind === "loot" && chosen.coins) {
     const { amount, currency } = chosen.coins;
-    if (amount > 0) await beaversSystemInterface.actorCurrenciesAdd(crafter, { [currency]: amount }, false);
+    if (amount > 0) await beaversSystemInterface.actorCurrenciesAdd(receiver, { [currency]: amount }, false);
     lines.push(i18n(amount > 0 ? "coins.found" : "coins.none", { actor: escape(crafter.name), body: escape(chosen.name), amount, currency }));
   }
   const items = (chosen.items ?? []).filter(Boolean);
   if (items.length) {
-    const made = await crafter.createEmbeddedDocuments("Item", items.map((d: any) => { const c = { ...d }; delete c._id; return c; }));
+    const made = await receiver.createEmbeddedDocuments("Item", items.map((d: any) => { const c = { ...d }; delete c._id; return c; }));
     const names = made.map((i: any) => `@UUID[${i.uuid}]{${escape(i.name)}${(Number(i.system?.quantity) || 1) > 1 ? ` ×${i.system.quantity}` : ""}}`).join(", ");
     lines.push(i18n("items.found", { actor: escape(crafter.name), body: escape(chosen.name), items: names }));
   }

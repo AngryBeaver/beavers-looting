@@ -123,6 +123,15 @@
         "type": "module",
         "manifest": "https://github.com/AngryBeaver/beavers-imbued-gear/releases/latest/download/module.json",
         "reason": "Bodies also drop gear with sockets, and part of the coins come as essences (Draw Essence)."
+      },
+      {
+        "id": "beavers-party-stash",
+        "type": "module",
+        "manifest": "https://github.com/AngryBeaver/beavers-party-stash/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "1.1.0"
+        },
+        "reason": "Loot goes into the party's stash (with Beaver's Crafting 5.7.0 or newer), the Gamemaster hands it out fairly."
       }
     ]
   },

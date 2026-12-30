@@ -60,6 +60,7 @@
           }
         },
         "time": "instantly",
+        "resultsTo": "shared",
         "requires": [
           {
             "id": "1",

@@ -200,6 +200,17 @@ The Gamemaster can make a body searchable and harvestable again with **Reset Loo
 game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 ```
 
+## Loot goes to the party
+With Beaver's Crafting 5.7.0 or newer and a shared inventory, all loot goes into it: the coins and items of a search,
+the materials, trophies and essences of a harvest. The shared inventory is [Beaver's Party
+Stash](https://github.com/AngryBeaver/beavers-party-stash), or a party actor, as Beaver's Crafting's setting *Shared
+inventory* says. The Gamemaster can then hand it out fairly. With Party Stash the stash's log shows who looted what
+("Anna added 7 Gold · Search the Body"); loot counts in no member's balance.
+
+- Without a shared inventory, or for a looter outside the party, it goes to the looter.
+- The recipes are set to *Results go to: The shared inventory*. To keep loot with the looter, set it back to the
+  crafter on a world copy of a recipe (only that recipe), or set *Shared inventory* to *None* (all of crafting).
+
 ## Good to know
 - The marks (searched, butchered …) are on the token: a new token of the same actor is a new body.
 - The results are the items of this module's compendiums, found by name.
