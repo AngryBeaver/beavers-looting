@@ -6,8 +6,7 @@
 //   is (its items are made for its stat block). Dropped on an unlinked token's sheet: that body only (flag "items" on
 //   the token); else on the actor: every body of it. Kept as a BSI component with the complete item (jsonData): a
 //   result of the search as it is, the item is created from that json
-// - Reset Loot, when a body was searched or harvested: searched and harvested again, its loot rolled anew; the line
-//   who did what (setting "showWho")
+// - who searched or harvested a body, and its reset: Beaver's Crafting's Crafting section on the same sheet (5.8.0)
 
 import { HARVESTS, LOOT } from "./data.ts";
 import type { HarvestKind, Kind } from "./data.ts";
@@ -20,7 +19,6 @@ export type Pin = "always" | "never";
 export interface SheetApi {
   searchable(actor: any): boolean;
   canGiveAny(kind: HarvestKind, actor: any): boolean;
-  resetBody(token: any): Promise<void>;
 }
 
 const i18n = (key: string, data?: Record<string, unknown>): string =>
@@ -73,13 +71,6 @@ export function lootEntryOf(stored: any): any {
   const flags = component.jsonData?.flags ?? {};
   return { uuid: component.uuid, name: component.name, img: component.img, qty: Number(component.quantity) || 1,
     ...(Object.keys(flags).length ? { flags: (foundry.utils as any).deepClone(flags) } : {}), component };
-}
-
-/** the body a sheet stands for: an unlinked token's, or a linked actor's token; none for an actor of the sidebar */
-function bodyToken(actor: any): any {
-  if (actor?.isToken) return actor.token;
-  if (!actor?.prototypeToken?.actorLink) return undefined;
-  return actor.getActiveTokens?.(true, true)?.[0];
 }
 
 /** the dropped item as a BSI component with the complete item (jsonData), without what belongs to where it came from */
@@ -139,20 +130,11 @@ function sectionHtml(actor: any, api: SheetApi): string {
     + `<a class="${MODULE}-remove" data-${MODULE}="remove" data-where="${where}" data-index="${i}" data-tooltip="${escape(i18n("sheet.items.remove"))}"><i class="fa-solid fa-xmark" inert></i></a></li>`;
   const items = [...own.map((d: any, i: number) => row(d, "actor", i)), ...body.map((d: any, i: number) => row(d, "token", i))];
 
-  const token = bodyToken(actor);
-  const done: Record<string, string> = token?.flags?.[MODULE]?.done ?? {};
-  const resettable = !!token && (Object.keys(done).length > 0 || !!token.flags?.[MODULE]?.loot);
-  let who = "";
-  if (resettable && (game as any).settings.get(MODULE, "showWho")) {
-    who = KINDS.filter((k) => done[k]).map((k) => escape(i18n(`sheet.done.${k}`, { name: done[k] }))).join(" · ");
-  }
-
   return `<div class="pills-group ${MODULE}-section">
     <h3 class="icon"><i class="fa-solid fa-sack-dollar"></i><span class="roboto-upper">${escape(i18n("sheet.title"))}</span></h3>
     <ul class="pills">${pills.join("")}</ul>
     ${items.length ? `<ul class="${MODULE}-items">${items.join("")}</ul>` : ""}
     <div class="${MODULE}-drop" data-tooltip="${escape(i18n(holder === actor?.token ? "sheet.drop.token" : "sheet.drop.actor"))}">${escape(i18n("sheet.drop.label"))}</div>
-    ${resettable ? `<div class="${MODULE}-done">${who ? `<span>${who}</span>` : ""}<button type="button" data-${MODULE}="reset"><i class="fa-solid fa-rotate-left" inert></i> ${escape(i18n("sheet.reset"))}</button></div>` : ""}
   </div>`;
 }
 
@@ -195,7 +177,8 @@ export function registerSheet(api: SheetApi) {
       return;
     }
     const section = holder.firstElementChild as HTMLElement;
-    sidebar.append(section);
+    // above Beaver's Crafting's Crafting section (who searched or harvested the body, its reset), when it is there
+    sidebar.insertBefore(section, sidebar.querySelector(":scope > .bc-body-section"));
     const rerender = () => app.render();
     const run = (fn: () => Promise<unknown>) => fn().then(rerender).catch((e) => console.error("Beaver's Looting | sheet", e));
 
@@ -207,7 +190,6 @@ export function registerSheet(api: SheetApi) {
       const what = target.dataset[MODULE.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
       if (what === "search") run(() => cyclePin(actor));
       if (what === "remove") run(() => removeItem(actor, target.dataset.where ?? "", Number(target.dataset.index)));
-      if (what === "reset") run(() => api.resetBody(bodyToken(actor)));
     });
     // a drop here is the loot's, never the sheet's (that would put the item in the NPC's inventory)
     section.addEventListener("dragover", (event) => {

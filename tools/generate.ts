@@ -10,7 +10,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
-  HARVESTS, LOOT, GEMS, CURIOS, TABLE_NAMES, allMaterials, rarityOf, BANDS, SIZE_DC, worthOf,
+  HARVESTS, LOOT, GEMS, CURIOS, TABLE_NAMES, allMaterials, rarityOf, BANDS, SIZE_DC, worthOf, bodyKey,
 } from "../src/data.ts";
 import type { HarvestKind, Kind, Material } from "../src/data.ts";
 
@@ -33,7 +33,7 @@ interface LootItemOptions {
   flags?: Record<string, unknown>;
 }
 
-/** an AnyOf item and its line in Required */
+/** an AnyOf item and its line in Cost (the body) */
 interface AnyOfDef {
   doc: Doc;
   component: Record<string, unknown>;
@@ -108,7 +108,12 @@ function anyOf({ packName, name, folder, macro, description }: {
   };
 }
 
-/** a recipe started from a token (crafting 5.0 shape): Required is the body, the code asks this module for the rest */
+/**
+ * a recipe started from a token (crafting 5.0 shape): the body is a cost used up once (Beaver's Crafting 5.8.0: the body's
+ * token is marked, the Gamemaster sees it on the sheet and resets it there), the code asks this module for the rest.
+ * once.id: the same in every copy of the recipe and the key of the mark (migration 2.6.0 writes it for older bodies);
+ * no shared name, so the Gamemaster reads the recipe's name. A failed harvest keeps the body used up (consumeOnFail).
+ */
 function recipe({ packName, name, img, folder, kind, body, checks, instruction }: {
   packName: string; name: string; img: string; folder: string; kind: Kind; body: AnyOfDef; checks?: object; instruction: string;
 }): Doc {
@@ -117,11 +122,7 @@ function recipe({ packName, name, img, folder, kind, body, checks, instruction }
   const code = `{
   // ${NS}: what the body gives${kind === "loot" ? " is" : " and the check are"} decided when it is chosen
   async chosen(ingredient, section, preview) {
-    if (section === "requires") await ${api}.prepare("${kind}", ctx, ingredient, preview);
-  },
-  // the body is marked: one try
-  async start() {
-    await ${api}.begin("${kind}", ctx);
+    if (section === "costs") await ${api}.prepare("${kind}", ctx, ingredient, preview);
   },
   // ${kind === "loot" ? "the coins (and what other modules add: gear)" : "what other modules add to the body's loot (essences)"}
   async finish(success) {
@@ -144,11 +145,11 @@ function recipe({ packName, name, img, folder, kind, body, checks, instruction }
     // loot is the party's: into the shared inventory when there is one (Beaver's Crafting 5.7.0: a party stash or a
     // party actor), else to the looter. The GM can set "Results go to" of a recipe back to the crafter.
     resultsTo: "shared",
-    requires: [{ id: "1", options: [{
+    requires: [],
+    costs: [{ id: "1", options: [{
       kind: "anyOf", ref: body.component.uuid, qty: 1, name: body.component.name, img: body.component.img,
-      data: { component: body.component },
+      data: { component: body.component, once: { id: bodyKey(kind) } },
     }] }],
-    costs: [],
     results: [],
     consumeOnFail: true,
     code,

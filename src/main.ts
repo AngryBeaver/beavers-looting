@@ -1,9 +1,9 @@
 // Beaver's Looting (dnd5e): search dead creatures and harvest them, with recipes of Beaver's Crafting.
 // The recipes of the compendiums are started from a token (right-click a dead creature). They are thin: their AnyOf
 // asks this module whether a body fits, their code (crafting 5.0 ctx) asks it what the body gives (src/data.ts, src/rules.ts).
-// - each kind (search, butcher, skin, …) can be done once per body: a flag on the body's token (not its actor: on an
-//   unlinked token that would reset the token's changes, e.g. its hit points, Foundry 14); players can't change the
-//   GM's tokens, so the GM's client sets it (socket)
+// - each kind (search, butcher, skin, …) can be done once per body: the body is a cost of the recipe used up once
+//   (Beaver's Crafting 5.8.0): crafting marks its token, offers it no more, shows the Gamemaster who did what on the
+//   sheet and resets it there; the hook "beavers-crafting.resetUsed" resets the loot kept on the body too
 // - search: coins (rolled by challenge rating) come with the other results, gems and curios are rolled from tables
 // - harvest: the skill check and the results are set when the crafting starts
 // - the loot of a body (coins, and what other modules add: gear, essences) is rolled once, by the first search or
@@ -11,17 +11,19 @@
 //   essences. Other modules join in by two hooks (README "For module developers"):
 //     Hooks.on("beavers-looting.loot", (body, loot, waitFor) => …)    fill a body's loot when it is rolled
 //     Hooks.on("beavers-looting.offer", (kind, body, answer) => …)    answer.offer = true: offer the search or a harvest
-// - the Gamemaster decides on the NPC sheet (src/sheet.ts): Search the Body always or never, items a search finds, a reset
+// - the Gamemaster decides on the NPC sheet (src/sheet.ts): Search the Body always or never, items a search finds
+// - bodies marked by looting before 2.6.0 (flag "done") get crafting's marks once (src/migrations.ts)
 // The AnyOfs and the recipe code of the compendiums call game.modules.get("beavers-looting").api.
 
 import { HARVESTS, TABLE_NAMES, bandOf, luck, purseOf, rarityOf, trophyValue, worthOf, SIZE_DC, SIZE_QTY } from "./data.ts";
 import type { HarvestKind, Info, Kind, Material } from "./data.ts";
 import { isLootable, materialsFor, dragonAge, canGive, normalize, speaksOf } from "./rules.ts";
 import { fixedItems, lootEntryOf, registerSheet, searchPin } from "./sheet.ts";
+import { migrateWorld, registerMigrations } from "./migrations.ts";
 
 const MODULE = "beavers-looting";
 const SOCKET = `module.${MODULE}`;
-/** flag on the body's token: { loot: "<name of who did it>", butcher: … } */
+/** flag on the body's token before 2.6.0: { loot: "<name of who did it>", butcher: … } (now crafting's marks) */
 const DONE_FLAG = "done";
 /** flag on the body's token: its loot, rolled once (Loot) */
 const LOOT_FLAG = "loot";
@@ -109,8 +111,6 @@ function isDead(actor: any): boolean {
   return hp?.max > 0 && (hp.value ?? 0) <= 0;
 }
 
-const doneBy = (actor: any, token: any, kind: Kind): string | undefined =>
-  tokenOf(actor, token)?.getFlag?.(MODULE, DONE_FLAG)?.[kind];
 
 /* ---------------------------------------------------------------- */
 /*  What a body gives                                                 */
@@ -158,9 +158,9 @@ function previewOf(material: Material, info: Info): { qty: number; maybe: boolea
 /*  AnyOf: which bodies fit a recipe                                  */
 /* ---------------------------------------------------------------- */
 
-/** "Search the Body": a dead creature that carries something, not searched yet */
+/** "Search the Body": a dead creature that carries something (searched already: crafting no longer offers the body) */
 function canLoot(actor: any, token?: any): boolean {
-  if (!isDead(actor) || doneBy(actor, token, "loot")) return false;
+  if (!isDead(actor)) return false;
   return searchable(actor, token);
 }
 
@@ -201,9 +201,9 @@ function offeredByOthers(kind: Kind, actor: any, token: any, info: Info): boolea
   return answer.offer === true;
 }
 
-/** a harvest: a dead creature that gives something of this kind, not harvested this way yet */
+/** a harvest: a dead creature that gives something of this kind (harvested this way already: crafting no longer offers it) */
 function canHarvest(kind: HarvestKind, actor: any, token?: any): boolean {
-  if (!isDead(actor) || doneBy(actor, token, kind)) return false;
+  if (!isDead(actor)) return false;
   const info = describe(actor, token);
   return canGive(kind, info) || offeredByOthers(kind, actor, token, info);
 }
@@ -453,11 +453,8 @@ async function prepare(kind: Kind, ctx: any, ingredient: any, preview: boolean):
   ctx.data[MODULE] = chosen;
 }
 
-/** code "start": the crafting has started, the body is marked (one try) */
-async function begin(kind: Kind, ctx: any): Promise<void> {
-  const chosen: Chosen | undefined = ctx.data?.[MODULE];
-  if (chosen?.body) await markDone(chosen.body, kind, ctx.actor?.name ?? (game as any).user.name);
-}
+/** code "start" of the recipes before 2.6.0 (a world copy): nothing to do, crafting marks the body (a cost since 2.6.0) */
+async function begin(_kind: Kind, _ctx: any): Promise<void> {}
 
 /**
  * code "finish": a search that succeeded brings the coins, with the other results.
@@ -500,14 +497,8 @@ async function give(kind: Kind, chosen: Chosen | undefined, crafter: any, succes
 }
 
 /* ---------------------------------------------------------------- */
-/*  Marking a body: by the GM's client when the user may not          */
+/*  The loot kept on a body: by the GM's client when the user may not */
 /* ---------------------------------------------------------------- */
-
-async function setDone(uuid: string, kind: Kind, by: string): Promise<void> {
-  const token: any = await fromUuid(uuid);
-  if (!token) return;
-  await token.setFlag(MODULE, DONE_FLAG, { ...(token.getFlag(MODULE, DONE_FLAG) ?? {}), [kind]: by });
-}
 
 /** flags of this module on a body's token (its loot); by the GM's client when the user may not */
 async function setOnBody(uuid: string, flags: Record<string, unknown>): Promise<void> {
@@ -521,24 +512,36 @@ async function setOnBody(uuid: string, flags: Record<string, unknown>): Promise<
   (game as any).socket.emit(SOCKET, { action: "flags", uuid, flags });
 }
 
-/** uuid: of the body's token document */
-async function markDone(uuid: string, kind: Kind, by: string): Promise<void> {
-  const token: any = await fromUuid(uuid);
-  if (token?.isOwner) return setDone(uuid, kind, by);
-  if (!(game as any).users.activeGM) {
-    ui.notifications?.warn(i18n("noGM"));
-    return;
-  }
-  (game as any).socket.emit(SOCKET, { action: "done", uuid, kind, by });
-}
-
-/** a GM can reset a body (token, its document or its actor): searched and harvested again */
+/**
+ * a GM can reset a body (token, its document or its actor): searched and harvested again. Beaver's Crafting takes its
+ * marks away (the same as Reset crafting on the sheet), the loot kept on the body goes (awaited here: the hook below
+ * does not wait)
+ */
 async function reset(body: any): Promise<void> {
   const isActor = body?.documentName === "Actor";
   const token = tokenOf(isActor ? body : undefined, isActor ? undefined : body);
-  if (token?.getFlag(MODULE, DONE_FLAG)) await token.unsetFlag(MODULE, DONE_FLAG);
-  if (token?.getFlag(MODULE, LOOT_FLAG)) await token.unsetFlag(MODULE, LOOT_FLAG);
+  if (!token?.uuid) return;
+  resetting.add(token.uuid);
+  try {
+    await (game as any)["beavers-crafting"].resetUsed(token.uuid);
+  } finally {
+    resetting.delete(token.uuid);
+  }
+  await resetKept(token);
 }
+/** bodies reset by reset() above: it clears their loot itself */
+const resetting = new Set<string>();
+
+/** crafting reset a body's marks: its loot is rolled anew by the next search or harvest (and a mark from before 2.6.0 goes) */
+async function resetKept(token: any): Promise<void> {
+  for (const flag of [LOOT_FLAG, DONE_FLAG]) {
+    if (token?.getFlag?.(MODULE, flag) !== undefined) await token.unsetFlag(MODULE, flag);
+  }
+}
+Hooks.on("beavers-crafting.resetUsed", (token: any) => {
+  if (resetting.has(token?.uuid)) return;
+  resetKept(token).catch((e) => console.error("Beaver's Looting | reset", e));
+});
 
 Hooks.on("preCreateItem", (item: any) => {
   try {
@@ -550,22 +553,15 @@ Hooks.on("preCreateItem", (item: any) => {
 
 Hooks.once("ready", () => {
   registerNoStacking();
-  (game as any).socket.on(SOCKET, (data: { action?: string; uuid: string; kind: Kind; by: string; flags?: Record<string, unknown> }) => {
+  (game as any).socket.on(SOCKET, (data: { action?: string; uuid: string; flags?: Record<string, unknown> }) => {
     if (!(game as any).users.activeGM?.isSelf) return;
-    if (data?.action === "done") setDone(data.uuid, data.kind, data.by).catch((e) => console.error("Beaver's Looting |", e));
     if (data?.action === "flags" && data.flags) setOnBody(data.uuid, data.flags).catch((e) => console.error("Beaver's Looting |", e));
   });
+  migrateWorld().catch((e) => console.error("Beaver's Looting | migration", e));
 });
 
 Hooks.once("init", () => {
-  (game as any).settings.register(MODULE, "showWho", {
-    name: i18n("settings.showWho.name"),
-    hint: i18n("settings.showWho.hint"),
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: true,
-  });
+  registerMigrations();
   (game as any).settings.register(MODULE, "checks", {
     name: i18n("settings.checks.name"),
     hint: i18n("settings.checks.hint"),
@@ -574,7 +570,7 @@ Hooks.once("init", () => {
     type: Boolean,
     default: false,
   });
-  registerSheet({ searchable: (actor) => searchable(actor), canGiveAny: (kind, actor) => canGiveAny(kind, actor), resetBody: reset });
+  registerSheet({ searchable: (actor) => searchable(actor), canGiveAny: (kind, actor) => canGiveAny(kind, actor) });
   (game as any).modules.get(MODULE).api = {
     canLoot, canHarvest, prepare, begin, finish, reset, describe, materialsFor, isLootable, isDead, searchable, searchPin,
     /** the items a search of this body always finds (dropped on its sheet by the Gamemaster) */

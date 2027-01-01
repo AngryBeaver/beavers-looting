@@ -10,6 +10,9 @@
 export type HarvestKind = "butcher" | "skin" | "trophy" | "venom" | "essence";
 export type Kind = HarvestKind | "loot";
 
+/** the key of a kind's mark on a body (Beaver's Crafting's body in Cost, 2.6.0): the once.id of the recipe's body line */
+export const bodyKey = (kind: Kind): string => `beavers-looting-${kind}`;
+
 export interface Harvest {
   name: string;
   img: string;

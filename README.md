@@ -20,8 +20,10 @@ Poisoner's Kit); a failed check gives nothing.
 
 ![token-menu.png](media/token-menu.png)
 
-Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.5.0 or newer): every action is a
-recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation).
+Built on [Beaver's Crafting](https://github.com/AngryBeaver/beavers-crafting) (5.8.0 or newer): every action is a
+recipe started from a token, see [Activation](https://github.com/AngryBeaver/beavers-crafting#activation). The body is
+a cost of the recipe used up once ([A body in Cost](https://github.com/AngryBeaver/beavers-crafting#a-body-in-cost)):
+crafting marks the token, so a searched or harvested body is no longer offered for that action.
 
 ## With Beaver's Imbued Gear (recommended)
 With [Beaver's Imbued Gear](https://github.com/AngryBeaver/beavers-imbued-gear) enabled, bodies give more:
@@ -128,7 +130,7 @@ merfolk, lycanthropes, vampires …). A dragon's or a basilisk's treasure is its
 - The coins, gems, curios and what other modules add are the results of the search: its chat card lists them, or
   says "Nothing found".
 - A body's loot is rolled once, by its first search or harvest that takes from it (other modules may add to it), and
-  kept on the token; a Gamemaster's reset rolls it anew.
+  kept on the token; a Gamemaster's reset (Reset crafting) rolls it anew.
 - **Gems**: 20 gems of our own in five values (10, 50, 100, 500, 1000 gp), rolled from the tables of the compendium
   **Loot Tables**.
 - **Curios**: small things people carry: a gold tooth, a love letter, a signet seal, bone dice …
@@ -184,18 +186,20 @@ The Gamemaster sees a **Loot** section on every NPC sheet, under Treasure:
   unlinked token): that body only; on the actor from the sidebar: every body of it. The complete item is kept: it is
   found as it was dropped, even if the original is changed or deleted later. The ✕ removes
   one. A body with items to find can always be searched.
-- **Reset Loot**, once a body was searched or harvested: it can be searched and harvested again, its loot is rolled
-  anew, and the dropped items are found again. Next to it who did what ("Searched by Aria"), unless the setting
-  *Loot section: who searched* is off.
 
 ![loot-section.png](media/loot-section.png)
+
+Who searched or harvested a body, and its reset, are in Beaver's Crafting's **Crafting** section on the same sheet
+(below Loot, once a body was searched or harvested): "Search the Body: Aria · Skin: Bram", and **Reset crafting**: the
+body can be searched and harvested again, its loot is rolled anew, and the dropped items are found again. Crafting's
+setting *Crafting section: who used a body* hides the names.
 
 ## How a creature is recognized
 By its name (actor and token, whole words: "Giant Wolf Spider" is a spider), its type, size and challenge rating.
 Renamed tokens keep the name of their actor. A creature the rules don't know gives what its type gives (beasts
 bones and meat, fiends brimstone, undead grave dust …).
 
-The Gamemaster can make a body searchable and harvestable again with **Reset Loot** on its sheet, or by a macro:
+The Gamemaster can make a body searchable and harvestable again with **Reset crafting** on its sheet, or by a macro:
 ```js
 game.modules.get("beavers-looting").api.reset(canvas.tokens.controlled[0])
 ```

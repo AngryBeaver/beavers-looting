@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.6.0
+- **Who looted a body is Beaver's Crafting's now** (needs Beaver's Crafting 5.8.0): the body is a cost of the six
+  recipes, used up once, no longer a requirement. Crafting marks the token, offers a searched or harvested body no more
+  for that action, and shows the Gamemaster on the NPC sheet, in its **Crafting** section below Loot, who did what
+  ("Search the Body: Aria · Skin: Bram"). A failed harvest still uses the body up (one try).
+- **Reset Loot** and the line "Searched by …" are gone from the Loot section, and the setting *Loot section: who
+  searched*: **Reset crafting** in the Crafting section resets the body (its loot is rolled anew, the dropped items
+  are found again), crafting's setting *Crafting section: who used a body* hides the names. `api.reset(body)` does the
+  same.
+- Bodies searched or harvested before keep being used up: their marks are moved to Beaver's Crafting once, when the
+  Gamemaster logs in. The looter is found by name among the actors; one not found stays used up without a name.
+- Your own copy of a recipe (a world item) still has the body in Required and no longer marks it: delete the copy, or
+  move its body line from Required to Cost.
+
 ## 2.5.0
 - **Loot goes to the party:** with Beaver's Crafting 5.7.0 or newer and a shared inventory (Beaver's Party Stash, or a
   party actor: Beaver's Crafting's setting *Shared inventory*), everything a search or harvest gives goes there: coins,
